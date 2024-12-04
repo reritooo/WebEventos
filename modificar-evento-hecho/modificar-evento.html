@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <div class="formulario-anadir">
+        <h1 class="titulo-principal">MODIFICAR EVENTO</h1>
+        <div class="grupo-titulo">
+            <div class="etiqueta-titulo">Título de la propuesta:</div>
+            <div class="descripcion-titulo">
+              Dale un título a la actividad. Podrás cambiar el título más adelante, asegúrate de que sea explicativo.
+            </div>
+            <div class="campo-titulo">
+              <input
+                type="text"
+                class="texto-placeholder"
+                placeholder="Escribir acá"
+                aria-label="Título de la propuesta"
+                required
+              />
+            </div>
+          </div>          
+          <div class="grupo-microdescripcion">
+            <label for="microdescripcion" class="etiqueta-microdescripcion">Micro-descripción</label>
+            <div class="descripcion-microdescripcion">
+              Danos una descripción atractiva tamaño Twitter.
+            </div>
+            <div class="campo-microdescripcion">
+              <input
+                type="text"
+                id="microdescripcion"
+                class="texto-placeholder"
+                placeholder="Escribir acá"
+                maxlength="280"
+                required
+              />
+            </div>
+          </div>
+          
+          <div class="grupo-descripcion">
+            <label for="descripcion" class="etiqueta-descripcion">Descripción</label>
+            <div class="descripcion-actividad">¿Qué pretendes con la actividad?</div>
+            <div class="campo-descripcion">
+              <textarea
+                id="descripcion"
+                class="area-texto"
+                placeholder="Escribir acá"
+                maxlength="400"
+                required
+              ></textarea>
+              <div class="limite-palabras">Límite: 400 palabras</div>
+            </div>
+          </div>
+          
+          <div class="grupo-mensajes-clave">
+            <label for="mensajes-clave" class="etiqueta-mensajes-clave">Mensajes clave</label>
+            <div class="descripcion-mensajes-clave">
+              ¿Cuáles son los tres mensajes clave que te gustaría que la audiencia recordara de tu sesión?
+            </div>
+            <div class="campo-mensajes-clave">
+              <textarea
+                id="mensajes-clave"
+                class="area-texto"
+                placeholder="Escribir acá"
+                maxlength="200"
+                required
+              ></textarea>
+              <div class="limite-palabras">Límite: 200 palabras</div>
+            </div>
+          </div>
+          
+          <div class="grupo-experiencia">
+            <label for="experiencia" class="etiqueta-experiencia">Tu experiencia en el tema</label>
+            <div class="descripcion-experiencia">¿Cuál es tu experiencia en este tema?</div>
+            <div class="campo-experiencia">
+              <textarea
+                id="experiencia"
+                class="area-texto"
+                placeholder="Escribir acá"
+                maxlength="100"
+                required
+              ></textarea>
+              <div class="limite-palabras">Límite: 100 palabras</div>
+            </div>
+          </div>
+          
+          <div class="grupo-relevancia">
+            <label for="relevancia" class="etiqueta-relevancia">Relevancia</label>
+            <div class="descripcion-relevancia">¿Por qué es importante este tema?</div>
+            <div class="campo-relevancia">
+              <textarea
+                id="relevancia"
+                class="area-texto"
+                placeholder="Escribir acá"
+                maxlength="200"
+                required
+              ></textarea>
+              <div class="limite-palabras">Límite: 200 palabras</div>
+            </div>
+          </div>
+          
+          <div class="grupo-publico">
+            <label for="publico" class="etiqueta-publico">A quiénes le hablas</label>
+            <div class="descripcion-publico">
+              ¿A quiénes les va a interesar esta sesión?
+            </div>
+            <div class="campo-publico">
+              <input
+                type="text"
+                id="publico"
+                class="texto-placeholder"
+                placeholder="Escribir acá"
+                maxlength="150"
+                required
+              />
+            </div>
+          </div>
+          
+        <div class="boton-anadir">
+          <div class="fondo-boton"></div>
+          <div class="texto-boton">MODIFICAR</div>
+        </div>
+      </div>
+      
+</body>
+</html>

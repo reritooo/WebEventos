@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="registro">
+        <div class="logo-container">
+            <img class="logo-universidad-europea" src="logo.png" alt="Universidad Europea Logo">
+
+        </div>
+        <div class="formulario-inicio-sesion">
+            <div class="texto-iniciar-sesion">Registrate</div>
+            <form id="formRegistro" class="formulario-contenedor">
+                <input type="text" id="nombre" name="nombre" placeholder="Introduce tu Nombre Completo">
+                <input type="text" id="expediente" name="expediente" placeholder="Introduce tu N expediente">
+                <input type="email" id="correo" name="correo" placeholder="Introduce tu Correo Electronico">
+                <input type="text" id="titulacion" name="titulacion" placeholder="Introduce tu Titulacion">
+                <input type="password" id="contrasena" name="contrasena" placeholder="Introduce tu Contraseña">
+                
+                <div class="terminos">
+                    <input type="checkbox" id="terminos" name="terminos">
+                    <label for="terminos">I agree to the Terms of Service.</label>
+                </div>
+                
+                <button type="submit" class="boton-enviar">Registrarse</button>
+            </form>
+        </div>
+    </div>
+    <script src="javascript/registro.js" defer></script>
+
+</body>
+</html>

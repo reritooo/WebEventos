@@ -1,0 +1,223 @@
+body {
+  margin: 0;
+  font-family: 'DM Sans', sans-serif;
+  background: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh; /* Asegura que ocupa toda la altura de la pantalla */
+  padding: 20px; /* Espaciado para evitar que se pegue a los bordes */
+}
+
+/* Contenedor Principal */
+.registro {
+  display: flex;
+  flex-wrap: wrap; /* Permite que los elementos se apilen si el espacio es reducido */
+  justify-content: center; /* Centra horizontalmente */
+  align-items: center; /* Centra verticalmente */
+  gap: 50px; /* Espaciado entre el logo y el formulario */
+  width: 100%;
+  max-width: 1200px; /* Limita el ancho máximo */
+  box-sizing: border-box;
+}
+
+/* Logo */
+.logo-universidad-europea {
+  flex: 1 1 40%; /* Ocupa el 40% del espacio disponible */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.logo-universidad-europea img {
+  max-width: 100%; /* Asegura que la imagen no se desborde */
+  height: auto;
+}
+
+/* Formulario */
+.formulario-inicio-sesion {
+  flex: 1 1 50%; /* Ocupa el 50% del espacio disponible */
+  display: flex;
+  flex-direction: column;
+  gap: 20px; /* Espaciado entre los elementos internos */
+  max-width: 480px;
+  background: #f9f9f9;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Título Principal */
+.titulo-iniciar-sesion {
+  font-size: 36px;
+  font-weight: 700;
+  color: #FF7B7B;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* Campos del Formulario */
+.formulario-contenedor {
+  display: flex;
+  flex-direction: column;
+  gap: 15px; /* Espaciado entre campos */
+  width: 100%;
+}
+
+.etiqueta {
+  font-size: 14px;
+  font-weight: 700;
+  color: #FF7B7B;
+  text-transform: uppercase;
+}
+
+input[type="email"],
+input[type="text"],
+input[type="password"] {
+  width: 100%;
+  padding: 15px;
+  border: 2px solid #EBEAED;
+  border-radius: 30px;
+  font-size: 14px;
+  background: white;
+  transition: border-color 0.3s;
+}
+
+input[type="email"]:focus,
+input[type="text"]:focus,
+input[type="password"]:focus {
+  border-color: #FF7B7B;
+  outline: none;
+}
+
+/* Botón de Enviar */
+.boton-enviar {
+  padding: 15px;
+  width: 100%;
+  text-align: center;
+  background: #FF7B7B;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.boton-enviar:hover {
+  background-color: #e06666;
+  box-shadow: 0 4px 15px rgba(255, 123, 123, 0.3);
+}
+
+/* Enlace de Registro */
+.enlace-registro {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px; /* Espaciado entre textos */
+  font-size: 14px;
+}
+
+.texto-tienes-cuenta {
+  color: rgba(21, 20, 56, 0.4);
+}
+
+.texto-iniciar-sesion {
+  color: #FF7B7B;
+  font-size: 24px;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.texto-Registrarse {
+  color: #000000;
+  font-size: 14px;
+  text-decoration: none;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.texto-Registrarse:hover {
+  text-decoration: underline;
+}
+
+/* Media Queries */
+
+/* Pantallas medianas (tabletas) */
+@media (max-width: 1024px) {
+  .registro {
+    flex-direction: column; /* Apila los elementos verticalmente */
+    gap: 30px; /* Reduce el espacio entre logo y formulario */
+    padding: 20px;
+  }
+
+  .logo-universidad-europea {
+    flex: 1 1 100%; /* Ocupa todo el ancho disponible */
+    justify-content: center;
+  }
+
+  .formulario-inicio-sesion {
+    flex: 1 1 100%; /* Ocupa todo el ancho disponible */
+    max-width: 100%; /* Asegura que no haya desbordes */
+    padding: 30px;
+  }
+}
+
+/* Pantallas pequeñas (móviles) */
+@media (max-width: 768px) {
+  .registro {
+    gap: 20px; /* Reduce el espacio entre elementos */
+  }
+
+  .logo-universidad-europea img {
+    max-width: 70%; /* Reduce el tamaño del logo */
+  }
+
+  .formulario-inicio-sesion {
+    padding: 20px; /* Reduce el padding */
+  }
+
+  .titulo-iniciar-sesion {
+    font-size: 28px; /* Ajusta el tamaño del título */
+  }
+
+  input[type="email"],
+  input[type="text"],
+  input[type="password"] {
+    padding: 10px; /* Reduce el padding interno */
+    font-size: 14px; /* Ajusta el tamaño del texto */
+  }
+
+  .boton-enviar {
+    padding: 10px; /* Ajusta el tamaño del botón */
+    font-size: 14px;
+  }
+}
+
+/* Pantallas extra pequeñas */
+@media (max-width: 480px) {
+  .registro {
+    padding: 10px;
+  }
+
+  .logo-universidad-europea img {
+    max-width: 50%;
+  }
+
+  .formulario-inicio-sesion {
+    padding: 15px;
+  }
+
+  input[type="email"],
+  input[type="text"],
+  input[type="password"] {
+    font-size: 12px;
+    padding: 8px;
+  }
+
+  .boton-enviar {
+    padding: 8px;
+    font-size: 12px;
+  }
+}

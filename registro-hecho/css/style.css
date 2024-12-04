@@ -1,0 +1,155 @@
+body {
+  margin: 0;
+  font-family: 'DM Sans', sans-serif;
+  background: white;
+}
+
+.registro {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  height: 100vh;
+  padding: 0 20px;
+  background: white;
+  box-sizing: border-box;
+}
+
+.logo-container {
+  text-align: center;
+}
+.logo-universidad-europea {
+  flex: 1 1 40%; /* Ocupa el 40% del espacio disponible */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.logo-universidad-europea img {
+  max-width: 100%; /* Asegura que la imagen no se desborde */
+  height: auto;
+}
+
+.formulario-inicio-sesion {
+  width: 400px;
+  padding: 30px;
+  background: #F5F5F5; /* Fondo gris claro */
+  border-radius: 15px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2); /* Sombra para el recuadro */
+}
+
+
+.formulario-contenedor {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+  width: 100%;
+  height: 55px; /* Ajustar la altura de los campos */
+  border-radius: 30px; /* Bordes más redondeados */
+  border: 2px solid #EBEAED;
+  padding: 0 20px;
+  font-size: 16px;
+  color: #000;
+  box-sizing: border-box;
+  outline: none;
+  text-align: center; /* Centrar el texto dentro de los campos */
+}
+
+input::placeholder {
+  color: #858585;
+  font-size: 16px;
+}
+
+.terminos {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: #000;
+  margin-top: 10px; /* Espaciado superior */
+}
+
+.terminos input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px; /* Bordes redondeados para el checkbox */
+  border: 2px solid #FF7B7B;
+  cursor: pointer;
+}
+
+.boton-enviar {
+  width: 100%;
+  text-align: center;
+  background: #FF7B7B;
+  color: white;
+  font-size: 18px;
+  font-weight: 700;
+  padding: 15px 0;
+  border-radius: 30px;
+  cursor: pointer;
+  border: none;
+  margin-top: 15px; /* Espaciado entre el botón y el checkbox */
+}
+
+.boton-enviar:hover {
+  background: #e06666;
+}
+
+.texto-iniciar-sesion {
+  font-family: "DM Sans-Bold", Helvetica;
+  text-align: center;
+  color: #FF7B7B;
+  font-size: 28px;
+  font-weight: 500;
+  margin-bottom: 25px; /* Espaciado inferior del título */
+  margin-left: -255px;
+}
+
+@media screen and (max-width: 768px) {
+  .registro {
+    flex-direction: column; /* Apilar los elementos en columna */
+    justify-content: center; /* Centrar verticalmente */
+    align-items: center; /* Centrar horizontalmente */
+    height: auto; /* Ajustar altura al contenido */
+    padding: 20px; /* Espaciado interno */
+  }
+
+  .logo-universidad-europea {
+    width: 250px; /* Reducir el tamaño del logo */
+    margin: 0 auto 20px auto; /* Centrar y agregar espaciado inferior */
+  }
+
+  .formulario-inicio-sesion {
+    width: 100%; /* Usar todo el ancho disponible */
+    max-width: 400px; /* Limitar el ancho máximo */
+    padding: 20px; /* Reducir el espaciado interno */
+  }
+
+  .texto-iniciar-sesion {
+    font-size: 24px; /* Reducir el tamaño del texto */
+    margin-left: 0; /* Eliminar el margen izquierdo */
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="password"] {
+    height: 50px; /* Reducir la altura de los campos */
+    font-size: 14px; /* Reducir el tamaño de la fuente */
+  }
+
+  .boton-enviar {
+    font-size: 16px; /* Reducir el tamaño de la fuente */
+    padding: 12px 0; /* Reducir el espaciado interno */
+  }
+
+  .terminos {
+    font-size: 12px; /* Reducir el tamaño del texto */
+  }
+}

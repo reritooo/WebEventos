@@ -1,0 +1,184 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #f8f9fa;
+    color: #333;
+    line-height: 1.6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+  
+  .main-container {
+    display: flex;
+    width: 90%;
+    max-width: 1200px;
+    gap: 20px;
+  }
+  
+  /* Left Section */
+  .left-section {
+    flex: 1;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+  }
+  
+  /* Header */
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+  }
+  
+  .status-icons {
+    display: flex;
+    gap: 10px;
+  }
+  
+  .network-signal,
+  .wifi-signal,
+  .battery {
+    width: 20px;
+    height: 20px;
+    background: #ccc;
+    border-radius: 50%;
+  }
+  
+  .time {
+    font-size: 14px;
+    font-weight: bold;
+  }
+  
+  /* Navigation */
+  .navigation {
+    display: flex;
+    align-items: center;
+    margin: 10px 0;
+  }
+  
+  .back-button {
+    font-size: 18px;
+    margin-right: 10px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+  }
+  
+  .navigation h1 {
+    font-size: 24px;
+    font-weight: 700;
+  }
+  
+  /* Profile Picture */
+  .profile-picture {
+    position: relative;
+    text-align: center;
+    margin: 20px 0;
+  }
+  
+  .profile-image {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    border: 2px solid #ff7b7b;
+  }
+  
+  .edit-picture {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: #ff7b7b;
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    padding: 8px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  
+  /* Form */
+  .profile-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  label {
+    font-size: 16px;
+    font-weight: 700;
+    color: #333;
+  }
+  
+  input,
+  select {
+    padding: 10px;
+    font-size: 14px;
+    border: 1px solid rgba(83, 76, 76, 0.14);
+    border-radius: 6px;
+    width: 100%;
+  }
+  
+  .save-button {
+    background: #ff7b7b;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 500;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  
+  .save-button:hover {
+    background: #A52A2A;
+  }
+  
+  /* Right Section */
+  .right-section {
+    flex: 0.5;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+  }
+  
+  .menu h2 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+  
+  .menu ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .menu li a {
+    text-decoration: none;
+    color: #ff7b7b;
+    font-size: 16px;
+    font-weight: 500;
+  }
+  
+  .menu li a:hover {
+    text-decoration: underline;
+  }
+  

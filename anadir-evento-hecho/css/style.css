@@ -1,0 +1,174 @@
+body {
+    margin: 0;
+    font-family: 'DM Sans', sans-serif;
+    background: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.formulario-anadir {
+    width: 100%;
+    max-width: 800px;
+    background: #ffffff;
+    padding: 40px 20px;
+    border-radius: 15px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    box-sizing: border-box;
+}
+
+.titulo-principal {
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+    color: #FF7B7B;
+    margin-bottom: 20px;
+}
+
+.grupo-titulo,
+.grupo-microdescripcion,
+.grupo-descripcion,
+.grupo-mensajes-clave,
+.grupo-experiencia,
+.grupo-relevancia,
+.grupo-publico {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.etiqueta-titulo,
+.etiqueta-microdescripcion,
+.etiqueta-descripcion,
+.etiqueta-mensajes-clave,
+.etiqueta-experiencia,
+.etiqueta-relevancia,
+.etiqueta-publico {
+    font-size: 16px;
+    font-weight: bold;
+    color: #FF7B7B;
+}
+
+.descripcion-titulo,
+.descripcion-microdescripcion,
+.descripcion-actividad,
+.descripcion-mensajes-clave,
+.descripcion-experiencia,
+.descripcion-relevancia,
+.descripcion-publico {
+    font-size: 14px;
+    color: #808080;
+}
+
+.campo-titulo,
+.campo-microdescripcion,
+.campo-descripcion,
+.campo-mensajes-clave,
+.campo-experiencia,
+.campo-relevancia,
+.campo-publico {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.texto-placeholder,
+.area-texto,
+input[type="text"],
+textarea {
+    width: 100%;
+    padding: 12px 15px;
+    font-size: 14px;
+    border: 2px solid #EBEAED;
+    border-radius: 30px;
+    color: #000;
+    box-sizing: border-box;
+}
+
+input[type="text"]::placeholder,
+textarea::placeholder {
+    color: #808080;
+    font-family: 'DM Sans', sans-serif;
+}
+
+input[type="text"]:focus,
+textarea:focus {
+    border-color: #FF7B7B;
+    outline: none;
+}
+
+.limite-palabras {
+    text-align: right;
+    font-size: 12px;
+    color: #808080;
+}
+
+.boton-anadir {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    width: 100%;
+}
+
+.fondo-boton {
+    width: 133px;
+    height: 60px;
+    background-color: #FF7B7B;
+    border-radius: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    position: relative;
+}
+
+.texto-boton {
+    color: white;
+    font-size: 18px;
+    font-weight: 700;
+    position: absolute;
+    text-align: center;
+    line-height: 1;
+}
+
+@media screen and (max-width: 768px) {
+    .formulario-anadir {
+        padding: 20px;
+    }
+
+    .grupo-titulo,
+    .grupo-microdescripcion,
+    .grupo-descripcion,
+    .grupo-mensajes-clave,
+    .grupo-experiencia,
+    .grupo-relevancia,
+    .grupo-publico {
+        gap: 15px;
+    }
+
+    .texto-placeholder,
+    .area-texto,
+    input[type="text"],
+    textarea {
+        font-size: 14px;
+        padding: 10px 15px;
+    }
+
+    .limite-palabras {
+        font-size: 12px;
+    }
+
+    .boton-anadir .fondo-boton {
+        max-width: 100%;
+        padding: 15px;
+    }
+
+    .texto-boton {
+        font-size: 16px;
+    }
+}

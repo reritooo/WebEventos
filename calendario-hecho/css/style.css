@@ -1,0 +1,173 @@
+/* Estilo general */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #ffffff;
+}
+
+.calendar {
+  width: 90%;
+  max-width: 1200px; /* Tamaño máximo del calendario */
+  margin: auto;
+  text-align: center;
+  border: 1px solid #f2f2f2;
+  border-radius: 10px;
+  padding: 30px 20px;
+  background-color: #fff;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Título del mes */
+.month-year {
+  margin-bottom: 30px;
+}
+
+.text-wrapper-2 {
+  font-size: 3em;
+  font-weight: bold;
+  color: #FF0000;
+  margin-top: 10px;
+}
+
+/* Botones de cerrar y encabezado */
+.big-fill {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+}
+
+.sign-up {
+  padding: 10px 20px;
+  background-color: #FF0000;
+  color: #fff;
+  font-size: 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  text-transform: uppercase;
+  border: none;
+  transition: background-color 0.3s ease;
+}
+
+.sign-up:hover {
+  background-color: #A52A2A;
+}
+
+.startup {
+  font-size: 2em;
+  font-weight: bold;
+  color: #FF0000;
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  text-transform: uppercase;
+}
+
+/* Días de la semana */
+.days-header {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+  font-size: 1.2em;
+  font-weight: bold;
+  color: #FF0000;
+  text-transform: uppercase;
+}
+
+/* Cuadrícula de los días */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+}
+
+.day-box {
+  height: 80px;
+  border: 1px solid #f2f2f2;
+  border-radius: 5px;
+  background-color: #f9f9f9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.2em;
+  color: #FF0000;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.day-box:hover {
+  background-color: #FFEBEB;
+  transform: scale(1.05);
+}
+
+.empty-day {
+  background-color: #fff;
+  border: none;
+}
+
+/* Media query para pantallas pequeñas */
+@media (max-width: 768px) {
+  .calendar {
+    width: 95%;
+    padding: 20px;
+  }
+
+  .text-wrapper-2 {
+    font-size: 2em;
+  }
+
+  .startup {
+    font-size: 1.5em;
+  }
+
+  .days-header {
+    font-size: 1em;
+  }
+
+  .day-box {
+    height: 70px;
+    font-size: 1em;
+  }
+
+  .sign-up {
+    font-size: 14px;
+    padding: 8px 15px;
+  }
+}
+
+/* Media query para pantallas muy pequeñas (como teléfonos móviles) */
+@media (max-width: 480px) {
+  .calendar {
+    width: 100%;
+    padding: 15px;
+  }
+
+  .text-wrapper-2 {
+    font-size: 1.8em;
+  }
+
+  .startup {
+    font-size: 1.2em;
+  }
+
+  .days-header {
+    font-size: 0.9em;
+  }
+
+  .day-box {
+    height: 60px;
+    font-size: 0.9em;
+  }
+
+  .sign-up {
+    font-size: 12px;
+    padding: 5px 10px;
+  }
+}

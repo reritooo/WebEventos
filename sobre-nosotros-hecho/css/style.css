@@ -1,0 +1,216 @@
+body {
+    margin: 0;
+    font-family: 'DM Sans', sans-serif;
+    background: white;
+}
+
+.sobre-nosotros {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+    box-sizing: border-box;
+    background-color: rgba(255, 255, 255, 1);
+}
+
+.sobre-nosotros .div {
+    background-color: rgba(255, 255, 255, 1);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.sobre-nosotros .member {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    border: 2px solid rgba(235, 234, 237, 1);
+    border-radius: 10px;
+    padding: 20px;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 370px;
+    height: auto;
+}
+
+/* Estilo base para el contenedor */
+.socials {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px 0;
+}
+
+
+/* Estilos para los enlaces (reset completo) */
+.icons a {
+    display: inline-block;
+    margin: 0 20px;
+    text-decoration: none; /* Elimina el subrayado */
+    color: rgba(21, 20, 57, 0.4); /* Color inicial */
+    font-size: 24px; /* Tamaño del ícono */
+    transition: color 0.3s ease; /* Efecto de hover */
+    background: transparent; /* Asegura que no haya fondo */
+    border: none; /* Elimina cualquier borde */
+    outline: none; /* Elimina bordes de enfoque */
+    box-shadow: none; /* Elimina sombras */
+    padding: 0; /* Elimina cualquier padding */
+}
+
+/* Estilos para los íconos dentro de los enlaces */
+.icons a i {
+    background: transparent; /* Asegura que no haya fondo */
+    border: none; /* Elimina cualquier borde */
+    box-shadow: none; /* Elimina sombras */
+    outline: none; /* Elimina bordes de enfoque */
+    padding: 0; /* Elimina cualquier padding */
+    margin: 0; /* Elimina márgenes adicionales */
+}
+
+/* Efectos hover específicos */
+.icons .fa-twitter:hover {
+    color: #1DA1F2; /* Azul oficial de Twitter */
+}
+
+.icons .facebook:hover {
+    color: #1877F2; /* Azul oficial de Facebook */
+}
+
+.icons .book:hover {
+    color: #FF7B7B; /* Color para Universidad Europea */
+}
+
+.sobre-nosotros .text {
+    text-align: center;
+    margin-top: 20px;
+}
+
+
+.sobre-nosotros .userpic {
+    max-width: 120px;
+    height: auto;
+    border-radius: 50%;
+    margin: 10px 0;
+}
+
+.sobre-nosotros .member-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1 1 30%;
+    max-width: 370px;
+    margin: 20px;
+    position: relative;
+}
+
+.sobre-nosotros .title {
+    text-align: center;
+    margin: 20px 0;
+    font-size: 42px;
+    font-weight: 700;
+    color: #FF0000;
+}
+
+.sobre-nosotros .we-have-created-a-ne {
+    font-family: "DM Sans", Helvetica;
+    font-weight: 500;
+    color: rgba(21, 20, 57, 0.4);
+    font-size: 22px;
+    text-align: center;
+    letter-spacing: 0px;
+    line-height: 32px;
+    margin-top: 20px;
+}
+
+.sobre-nosotros .our-awesome-team {
+    font-family: "DM Sans", Helvetica;
+    font-weight: 700;
+    color: #FF0000;
+    font-size: 42px;
+    text-align: center;
+    letter-spacing: 0.4px;
+    line-height: 52px;
+    margin-top: 20px;
+}
+
+/* Información del miembro */
+.text .name {
+    font-size: 22px;
+    font-weight: bold;
+    color: #FF0000; /* Color rojo */
+    margin-bottom: 10px;
+}
+
+.text .role {
+    font-size: 14px;
+    font-weight: 700;
+    color: rgba(21, 20, 57, 0.4);
+    margin-bottom: 15px;
+}
+
+@media screen and (max-width: 768px) {
+    .sobre-nosotros {
+        flex-direction: column;
+        align-items: center;
+        padding: 10px;
+    }
+
+    .sobre-nosotros .div {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .sobre-nosotros .members,
+    .sobre-nosotros .member-wrapper,
+    .sobre-nosotros .div-wrapper {
+        flex: 1 1 100%;
+        max-width: none;
+        margin: 10px 0;
+    }
+
+    .sobre-nosotros .member {
+        padding: 10px;
+    }
+
+    .sobre-nosotros .icons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .sobre-nosotros .text {
+        font-size: 16px;
+    }
+
+    .sobre-nosotros .vanessa-laird {
+        font-size: 18px;
+    }
+
+    .sobre-nosotros .UI-designer {
+        font-size: 12px;
+    }
+
+    .sobre-nosotros .userpic {
+        max-width: 80px;
+    }
+
+    .sobre-nosotros .title {
+        font-size: 32px;
+    }
+
+    .sobre-nosotros .we-have-created-a-ne {
+        font-size: 18px;
+    }
+
+    .sobre-nosotros .our-awesome-team {
+        font-size: 36px;
+    }
+}
