@@ -13,11 +13,11 @@ body {
 .calendar {
   width: 90%;
   max-width: 1200px; /* Tamaño máximo del calendario */
-  margin: auto;
+  margin: 20px auto; /* Márgenes superior e inferior */
   text-align: center;
   border: 1px solid #f2f2f2;
-  border-radius: 10px;
-  padding: 30px 20px;
+  border-radius: 15px;
+  padding: 40px 30px;
   background-color: #fff;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
   position: relative;
@@ -116,6 +116,7 @@ body {
 @media (max-width: 768px) {
   .calendar {
     width: 95%;
+    height: 80vh; /* Ajustamos para pantallas pequeñas */
     padding: 20px;
   }
 
