@@ -33,7 +33,7 @@ body {
 .text-wrapper-2 {
   font-size: 3em;
   font-weight: bold;
-  color: #FF0000;
+  color: #FF7B7B;
   margin-top: 10px;
 }
 
@@ -46,7 +46,7 @@ body {
 
 .sign-up {
   padding: 10px 20px;
-  background-color: #FF0000;
+  background-color: #FF7B7B;
   color: #fff;
   font-size: 16px;
   border-radius: 20px;
@@ -63,7 +63,7 @@ body {
 .startup {
   font-size: 2em;
   font-weight: bold;
-  color: #FF0000;
+  color: #FF7B7B;
   position: absolute;
   top: 20px;
   left: 20px;
@@ -78,7 +78,7 @@ body {
   margin-bottom: 20px;
   font-size: 1.2em;
   font-weight: bold;
-  color: #FF0000;
+  color: #FF7B7B;
   text-transform: uppercase;
 }
 
@@ -98,7 +98,7 @@ body {
   justify-content: center;
   align-items: center;
   font-size: 1.2em;
-  color: #FF0000;
+  color: #FF7B7B;
   transition: background-color 0.3s ease, transform 0.2s ease;
 }
 

@@ -8,6 +8,40 @@ body {
     min-height: 100vh;
 }
 
+/* Botón Back */
+.btn-back {
+    position: absolute; /* Posicionamiento absoluto */
+    top: 20px; /* Espaciado desde la parte superior */
+    right: 20px; /* Espaciado desde la parte derecha */
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-family: "DM Sans", sans-serif;
+    font-weight: 600;
+    color: #fff;
+    background-color: #FF7B7B;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    z-index: 1000; /* Asegura que se superpone a otros elementos */
+  }
+  
+  .btn-back i {
+    margin-right: 10px;
+  }
+  
+  .btn-back:hover {
+    background-color: #e66a6a; /* Color más oscuro en hover */
+  }
+  
+  /* Ajuste del contenedor para que no afecte al botón */
+  .formulario-anadir {
+    position: relative; /* Necesario para que el botón se posicione dentro de este contenedor */
+  }
+  
+
 .formulario-anadir {
     width: 100%;
     max-width: 800px;

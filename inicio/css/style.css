@@ -333,6 +333,50 @@ body {
   margin: 0 auto;
 }
 
+/* Botón base */
+button[class^="btn-ir"] {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-family: "DM Sans", sans-serif;
+  font-weight: 600;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+/* Botón Añadir */
+.btn-ir-anadir {
+  background-color: #FF7B7B; /* Verde */
+}
+
+.btn-ir-anadir:hover {
+  background-color: #FF7B7B; /* Verde oscuro */
+}
+
+/* Botón Modificar */
+.btn-ir-modificar {
+  background-color: #FF7B7B; /* Amarillo */
+}
+
+.btn-ir-modificar:hover {
+  background-color: #FF7B7B; /* Amarillo oscuro */
+}
+
+/* Botón Eliminar */
+.btn-ir-eliminar {
+  background-color: #FF7B7B; /* Rojo */
+}
+
+.btn-ir-eliminar:hover {
+  background-color: #FF7B7B; /* Rojo oscuro */
+}
+
+
+
 /* Responsividad */
 @media (max-width: 768px) {
   .seccion-contenido-2 {

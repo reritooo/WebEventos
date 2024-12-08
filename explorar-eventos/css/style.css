@@ -191,132 +191,132 @@ body {
   }
 
   
-  /* Sección de eventos destacados */
+ /* Sección de eventos destacados */
 .seccion-eventos-destacados {
-    display: flex;
-    flex-direction: column; /* Alineación vertical */
-    justify-content: center; /* Centra verticalmente */
-    align-items: center; /* Centra horizontalmente */
-    padding: 60px 20px; /* Espaciado interno */
-    background-color: #fff;
+  display: flex;
+  flex-direction: column; /* Alineación vertical */
+  justify-content: center; /* Centra verticalmente */
+  align-items: center; /* Centra horizontalmente */
+  padding: 60px 20px; /* Espaciado interno */
+  background-color: #fff;
+}
+
+/* Contenedor principal de eventos */
+.contenedor-eventos {
+  width: 100%;
+  max-width: 1200px; /* Ancho máximo */
+  text-align: center; /* Centra el título */
+  margin: 0 auto;
+}
+
+/* Título */
+.titulo-eventos {
+  font-size: 32px;
+  font-family: "DM Sans", sans-serif;
+  font-weight: 700;
+  color: #FF7B7B;
+  text-align: center;
+  margin-bottom: 40px; /* Separación del título con los eventos */
+}
+
+/* Lista de eventos */
+.lista-eventos {
+  display: grid; /* Usamos grid para organizar los eventos */
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Columnas adaptables */
+  gap: 30px; /* Espaciado entre eventos */
+  width: 100%; /* Ocupa todo el ancho disponible */
+  max-width: 1200px;
+  margin: 0 auto; /* Centrado automático */
+}
+
+/* Estilo genérico para cada evento */
+.evento {
+  background-color: #fff; /* Fondo blanco */
+  text-align: left; /* Alineación del texto a la izquierda */
+  padding: 20px; /* Espaciado interno */
+  border-radius: 8px; /* Bordes redondeados */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Sombra ligera */
+  display: flex; /* Flexbox para alinear texto */
+  flex-direction: column; /* Elementos en columna */
+  justify-content: space-between;
+  transition: transform 0.3s ease, box-shadow 0.3s ease; /* Efectos suaves */
+}
+
+/* Hover para los eventos */
+.evento:hover {
+  transform: translateY(-5px); /* Efecto de elevación */
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2); /* Sombra más fuerte */
+}
+
+/* Estilo del título de cada evento */
+.evento .titulo-evento {
+  font-size: 18px;
+  font-family: "DM Sans", sans-serif;
+  font-weight: 700;
+  color: #FF7B7B;
+  margin-bottom: 10px; /* Separación con la descripción */
+}
+
+/* Estilo de la descripción de cada evento */
+.evento .descripcion-evento {
+  font-size: 14px;
+  font-family: "DM Sans", sans-serif;
+  font-weight: 400;
+  color: rgba(21, 20, 56, 0.7);
+  line-height: 1.6; /* Espaciado entre líneas */
+}
+
+/* Responsividad para pantallas medianas */
+@media (max-width: 768px) {
+  .seccion-eventos-destacados {
+    padding: 40px 15px; /* Reduce el padding */
   }
-  
-  /* Contenedor principal de eventos */
-  .contenedor-eventos {
-    width: 100%;
-    max-width: 1200px; /* Ancho máximo */
-    text-align: center; /* Centra el título */
-    margin: 0 auto;
-  }
-  
-  /* Título */
+
   .titulo-eventos {
-    font-size: 32px;
-    font-family: "DM Sans", sans-serif;
-    font-weight: 700;
-    color: #FF7B7B;
-    text-align: center;
-    margin-bottom: 40px; /* Separación del título con los eventos */
+    font-size: 28px; /* Ajusta el tamaño del título */
   }
-  
-  /* Lista de eventos */
+
   .lista-eventos {
-    display: grid; /* Usamos grid para organizar los eventos */
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Columnas adaptables */
-    gap: 30px; /* Espaciado entre eventos */
-    width: 100%; /* Ocupa todo el ancho disponible */
-    max-width: 1400px;
-    margin: 0 auto; /* Centrado automático */
+    gap: 20px; /* Reduce el espacio entre eventos */
   }
-  
-  /* Estilo genérico para cada evento */
+
   .evento {
-    background-color: #fff; /* Fondo blanco */
-    text-align: left; /* Alineación del texto a la izquierda */
-    padding: 20px; /* Espaciado interno */
-    border-radius: 8px; /* Bordes redondeados */
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Sombra ligera */
-    display: flex; /* Flexbox para alinear texto */
-    flex-direction: column; /* Elementos en columna */
-    justify-content: space-between;
-    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Efectos suaves */
+    padding: 15px; /* Reduce el espaciado interno */
   }
-  
-  /* Hover para los eventos */
-  .evento:hover {
-    transform: translateY(-5px); /* Efecto de elevación */
-    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2); /* Sombra más fuerte */
-  }
-  
-  /* Estilo del título de cada evento */
+
   .evento .titulo-evento {
-    font-size: 18px;
-    font-family: "DM Sans", sans-serif;
-    font-weight: 700;
-    color: #FF7B7B;
-    margin-bottom: 10px; /* Separación con la descripción */
+    font-size: 16px; /* Reduce el tamaño del título */
   }
-  
-  /* Estilo de la descripción de cada evento */
+
   .evento .descripcion-evento {
-    font-size: 14px;
-    font-family: "DM Sans", sans-serif;
-    font-weight: 400;
-    color: rgba(21, 20, 56, 0.7);
-    line-height: 1.6; /* Espaciado entre líneas */
+    font-size: 13px; /* Reduce el tamaño de la descripción */
   }
-  
-  /* Responsividad para pantallas medianas */
-  @media (max-width: 768px) {
-    .seccion-eventos-destacados {
-      padding: 40px 15px; /* Reduce el padding */
-    }
-  
-    .titulo-eventos {
-      font-size: 28px; /* Ajusta el tamaño del título */
-    }
-  
-    .lista-eventos {
-      gap: 20px; /* Reduce el espacio entre eventos */
-    }
-  
-    .evento {
-      padding: 15px; /* Reduce el espaciado interno */
-    }
-  
-    .evento .titulo-evento {
-      font-size: 16px; /* Reduce el tamaño del título */
-    }
-  
-    .evento .descripcion-evento {
-      font-size: 13px; /* Reduce el tamaño de la descripción */
-    }
+}
+
+/* Responsividad para pantallas pequeñas */
+@media (max-width: 480px) {
+  .titulo-eventos {
+    font-size: 24px; /* Ajusta el tamaño del título */
+    margin-bottom: 30px; /* Reduce el margen inferior */
   }
-  
-  /* Responsividad para pantallas pequeñas */
-  @media (max-width: 480px) {
-    .titulo-eventos {
-      font-size: 24px; /* Ajusta el tamaño del título */
-      margin-bottom: 30px; /* Reduce el margen inferior */
-    }
-  
-    .lista-eventos {
-      grid-template-columns: 1fr; /* Apila los eventos verticalmente */
-      gap: 15px; /* Reduce el espacio entre los eventos */
-    }
-  
-    .evento {
-      padding: 10px; /* Reduce el espaciado interno */
-    }
-  
-    .evento .titulo-evento {
-      font-size: 14px; /* Ajusta el tamaño del título */
-    }
-  
-    .evento .descripcion-evento {
-      font-size: 12px; /* Ajusta el tamaño de la descripción */
-    }
+
+  .lista-eventos {
+    grid-template-columns: 1fr; /* Apila los eventos verticalmente */
+    gap: 15px; /* Reduce el espacio entre los eventos */
   }
+
+  .evento {
+    padding: 10px; /* Reduce el espaciado interno */
+  }
+
+  .evento .titulo-evento {
+    font-size: 14px; /* Ajusta el tamaño del título */
+  }
+
+  .evento .descripcion-evento {
+    font-size: 12px; /* Ajusta el tamaño de la descripción */
+  }
+}
 
   
 /* Footer */

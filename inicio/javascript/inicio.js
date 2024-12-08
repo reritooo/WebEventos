@@ -10,6 +10,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const BtnEventosImportantes = document.querySelector('.Eventos-Importantes');
   const BtnNotificaciones = document.querySelector('.Notificaciones');
 
+  //Botones Eventos
+  const BtnAnadir = document.querySelector('.btn-ir-anadir');
+  const BtnModificar = document.querySelector('.btn-ir-modificar');
+  const BtnEliminar = document.querySelector('.btn-ir-eliminar');
+
   // Botones del footer
   const inicioBtnFooter = document.querySelector('.menu-pie .enlace-login'); // Ajusta si el selector no coincide
   const registroBtnFooter = document.querySelector('.menu-pie .enlace-registrarse');
@@ -69,6 +74,26 @@ document.addEventListener('DOMContentLoaded', () => {
   if (explorarEventosBtn) {
     explorarEventosBtn.addEventListener('click', () => {
       window.location.href = '../explorar-eventos/explorar-eventos.html';
+    });
+  }
+
+  //Botones gestionar eventos
+
+  if (BtnAnadir) {
+    BtnAnadir.addEventListener('click', () => {
+      window.location.href = '../anadir-evento/anadir-evento.html';
+    });
+  }
+
+  if (BtnEliminar) {
+    BtnEliminar.addEventListener('click', () => {
+      window.location.href = '../eliminar-evento/eliminar-evento.html';
+    });
+  }
+
+  if (BtnModificar) {
+    BtnModificar.addEventListener('click', () => {
+      window.location.href = '../modificar-evento/modificar-evento.html';
     });
   }
 
