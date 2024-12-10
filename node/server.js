@@ -97,3 +97,57 @@ app.post('/registro', (req, res) => {
 app.listen(3000, () => {
     console.log('Servidor corriendo en http://localhost:3000');
 });
+
+const express = require('express');
+const mysql = require('mysql2');
+const session = require('express-session');
+const bodyParser = require('body-parser');
+
+
+// Configuración de Express
+app.use(bodyParser.json()); // Para poder recibir JSON en las peticiones POST
+app.use(session({
+  secret: 'clave_secreta',
+  resave: false,
+  saveUninitialized: false,
+}));
+
+// Ruta de inicio de sesión
+app.post('/login', (req, res) => {
+  const { email, password } = req.body;
+
+  // Consulta para verificar el usuario
+  const query = 'SELECT rol FROM usuarios WHERE email = ? AND password = ?';
+  db.query(query, [email, password], (err, results) => {
+    if (err) return res.status(500).send('Error en el servidor');
+    if (results.length > 0) {
+      const userRole = results[0].rol; // Obtén el rol del usuario (admin o user)
+
+      // Guarda el rol en la sesión
+      req.session.userRole = userRole;
+
+      // Responde con éxito
+      res.json({ success: true, role: userRole });
+    } else {
+      res.status(401).send('Correo o contraseña incorrectos');
+    }
+  });
+});
+
+// Servidor
+app.listen(3000, () => console.log('Servidor en http://localhost:3000'));
+
+// Middleware para verificar si es admin
+function isAdmin(req, res, next) {
+    if (req.session.userRole === 'admin') {
+      next(); // Si el usuario es admin, continúa con la siguiente función
+    } else {
+      res.status(403).send('Acceso denegado'); // Si no es admin, devuelve error
+    }
+  }
+  
+  // Ruta protegida para el admin
+  app.get('/admin', isAdmin, (req, res) => {
+    res.send('Bienvenido, Admin');
+  });
+  
