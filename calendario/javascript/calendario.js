@@ -136,10 +136,13 @@ function iniciarCalendario() {
     document.querySelector('.ventana-detalles').classList.add('mostrar');
   }
 
-  // Cerrar la ventana de detalles
-  function cerrarVentanaDetalles() {
-    document.querySelector('.ventana-detalles').classList.remove('mostrar');
-  }
+// Función para redirigir al inicio
+function redirigirInicio() {
+  window.location.href = '../inicio/inicio.html'; // Redirige al inicio (puedes modificar esta URL si es necesario)
+}
+
+// Asignar el evento de clic al botón "CERRAR"
+document.getElementById('cerrar-btn').addEventListener('click', redirigirInicio);
 
   // Cargar el mes actual al inicio
   cargarCalendario(fechaActual);
