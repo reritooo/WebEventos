@@ -68,7 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
   
     if (explorarEventosBtn) {
       explorarEventosBtn.addEventListener('click', () => {
-        window.location.href = '../explorar-eventos/explorar-eventos.html';
+        window.location.href = '../eventos-destacados/eventos-destacados.html';
       });
     }
   
@@ -93,7 +93,7 @@ document.addEventListener('DOMContentLoaded', () => {
   
     if (eventosBtnFooter) {
       eventosBtnFooter.addEventListener('click', () => {
-        window.location.href = '../explorar-eventos/explorar-eventos.html';
+        window.location.href = '../eventos-destacados/eventos-destacados.html';
       });
     }
   
@@ -101,6 +101,6 @@ document.addEventListener('DOMContentLoaded', () => {
       contactoBtnFooter.addEventListener('click', () => {
         window.location.href = '../contacto/contacto.html';
       });
-    }
+    } 
   });
   

@@ -17,67 +17,67 @@ document.addEventListener("DOMContentLoaded", () => {
     // Redireccionar al hacer clic
     if (calendarioHeaderBtn) {
         calendarioHeaderBtn.addEventListener("click", () => {
-            window.location.href = "../calendario-hecho/calendario.html";
+            window.location.href = "../calendario/calendario.html";
         });
     }
 
     if (inicioHeaderBtn) {
         inicioHeaderBtn.addEventListener("click", () => {
-            window.location.href = "../inicio-hecho/inicio.html"; // Redirige a esta misma página
+            window.location.href = "../inicio/inicio.html"; // Redirige a esta misma página
         });
     }
 
     if (registroHeaderBtn) {
         registroHeaderBtn.addEventListener("click", () => {
-            window.location.href = "../registro-hecho/registro.html";
+            window.location.href = "../registro/registro.html";
         });
     }
 
     if (loginHeaderBtn) {
         loginHeaderBtn.addEventListener("click", () => {
-            window.location.href = "../login-hecho/login.html";
+            window.location.href = "../login/login.html";
         });
     }
 
     if (uneteAhoraBtn) {
         uneteAhoraBtn.addEventListener("click", () => {
-            window.location.href = "../registro-hecho/registro.html";
+            window.location.href = "../registro/registro.html";
         });
     }
 
     if (explorarEventosBtn) {
         explorarEventosBtn.addEventListener("click", () => {
-            window.location.href = "../detalles-eventos-hecho/detalles-eventos.html";
+            window.location.href = '../eventos-destacados/eventos-destacados.html';
         });
     }
 
     if (loginPieBtn) {
         loginPieBtn.addEventListener("click", () => {
-            window.location.href = "../login-hecho/login.html";
+            window.location.href = "../login/login.html";
         });
     }
 
     if (registroPieBtn) {
         registroPieBtn.addEventListener("click", () => {
-            window.location.href = "../registro-hecho/registro.html";
+            window.location.href = "../registro/registro.html";
         });
     }
 
     if (contactoPieBtn) {
         contactoPieBtn.addEventListener("click", () => {
-            window.location.href = "../contacto-hecho/contacto.html";
+            window.location.href = "../contacto/contacto.html";
         });
     }
 
     if (eventosPieBtn) {
         eventosPieBtn.addEventListener("click", () => {
-            window.location.href = "../detalles-eventos-hecho/detalles-eventos.html";
+            window.location.href = '../eventos-destacados/eventos-destacados.html';
         });
     }
 
     if (calendarioPieBtn) {
         calendarioPieBtn.addEventListener("click", () => {
-            window.location.href = "../calendario-hecho/calendario.html";
+            window.location.href = "../calendario/calendario.html";
         });
     }
 });
