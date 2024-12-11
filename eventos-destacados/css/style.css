@@ -70,6 +70,24 @@ body {
   .boton-inicio-sesion:hover {
     background: #FF4C4C;
   }
+
+  /* Botón Cargar Más Eventos */
+.btn-cambiar {
+  background: #FF7B7B;
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px 20px;
+  border-radius: 20px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-cambiar:hover {
+  background: #FF4C4C;
+}
+
   
   .registro {
     color: rgba(21, 20, 56, 0.40);
