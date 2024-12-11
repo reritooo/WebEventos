@@ -1,8 +1,10 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
   <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="css/style.css" />
+    <title>Calendario de Eventos</title>
   </head>
   <body>
     <div class="calendar">
@@ -13,30 +15,38 @@
 
       <!-- Días de la semana -->
       <div class="days-header">
-        <div class="day">MONDAY</div>
-        <div class="day">TUESDAY</div>
-        <div class="day">WEDNESDAY</div>
-        <div class="day">THURSDAY</div>
-        <div class="day">FRIDAY</div>
-        <div class="day">SATURDAY</div>
-        <div class="day">SUNDAY</div>
+        <div class="day">LUNES</div>
+        <div class="day">MARTES</div>
+        <div class="day">MIÉRCOLES</div>
+        <div class="day">JUEVES</div>
+        <div class="day">VIERNES</div>
+        <div class="day">SÁBADO</div>
+        <div class="day">DOMINGO</div>
       </div>
 
       <!-- Cuadrícula de los días -->
       <div class="calendar-grid">
-          <!-- Los días se generaran con -->
+        <!-- Los días se generarán dinámicamente -->
       </div>
 
-        <!-- Botón para cerrar -->
-        <div class="big-fill">
-          <div class="sign-up">CERRAR</div>
-        </div>
-
-        <!-- Título CALENDARIO -->
-        <div class="black">
-          <div class="startup">CALENDARIO</div>
+      <!-- Ventana modal para los detalles de los eventos -->
+      <div class="ventana-detalles">
+        <div class="contenido-detalles" id="detalles-eventos">
+          <!-- Los detalles de los eventos se cargarán aquí -->
         </div>
       </div>
+
+      <!-- Botón para cerrar el calendario -->
+      <div class="big-fill">
+        <div class="sign-up">CERRAR</div>
+      </div>
+
+      <!-- Título CALENDARIO -->
+      <div class="black">
+        <div class="startup">CALENDARIO</div>
+      </div>
+    </div>
+
     <script src="javascript/calendario.js"></script>
   </body>
 </html>
