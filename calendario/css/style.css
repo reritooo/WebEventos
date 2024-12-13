@@ -100,7 +100,6 @@ body {
   font-size: 1.2em;
   color: #FF7B7B;
   transition: background-color 0.3s ease, transform 0.2s ease;
-  position: relative; /* Necesario para posicionar el punto rojo */
 }
 
 .day-box:hover {
@@ -111,17 +110,6 @@ body {
 .empty-day {
   background-color: #fff;
   border: none;
-}
-
-/* Estilo del punto rojo */
-.punto-rojo {
-  position: absolute;
-  top: 5px;
-  right: 5px;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background-color: red;
 }
 
 /* Media query para pantallas pequeñas */
