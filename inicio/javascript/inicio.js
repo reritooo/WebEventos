@@ -128,14 +128,3 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
-
-// Obtén el rol desde localStorage
-const userRole = localStorage.getItem('userRole');
-
-// Selecciona la sección que solo puede ver el admin
-const adminSection = document.querySelector('.seccion-contenido-2');
-
-// Oculta la sección si el rol no es admin
-if (userRole !== 'admin') {
-  adminSection.style.display = 'none';
-}

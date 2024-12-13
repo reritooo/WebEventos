@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (resultado.exito) {
                 alert('Inicio de sesión exitoso');
-                window.location.href = '../inicio/inicio.html'; // Redireccionamos en caso de éxito
+                window.location.href = '../inicio-hecho/inicio.html'; // Redireccionamos en caso de éxito
             } else {
                 alert(resultado.mensaje || 'Credenciales incorrectas');
             }
@@ -32,34 +32,3 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 });
-
-document.querySelector('#loginForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-  
-    const email = document.querySelector('#email').value;
-    const password = document.querySelector('#password').value;
-  
-    try {
-      const response = await fetch('/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password }),
-      });
-  
-      if (response.ok) {
-        const data = await response.json();
-        const userRole = data.role; // Rol devuelto por el backend
-  
-        // Guarda el rol en el navegador (por ejemplo, localStorage)
-        localStorage.setItem('userRole', userRole);
-  
-        // Redirige al usuario a la página de inicio
-        window.location.href = '/inicio.html';
-      } else {
-        alert('Correo o contraseña incorrectos');
-      }
-    } catch (err) {
-      console.error('Error en el inicio de sesión:', err);
-    }
-  });
-  
