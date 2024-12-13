@@ -104,22 +104,3 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
   
-
-  // Obtén el rol desde localStorage
-const userRole = localStorage.getItem('userRole');
-
-// Sección de eventos destacados
-const eventosDestacados = document.querySelector('.seccion-eventos-destacados');
-const adminSection = document.querySelector('.seccion-contenido-2'); // Solo visible para admin
-
-// Si el rol no es admin, oculta la sección de administración
-if (userRole !== 'admin') {
-  adminSection.style.display = 'none';
-}
-
-// Si el rol no es admin, muestra solo los eventos destacados
-if (userRole !== 'admin') {
-  eventosDestacados.style.display = 'block';
-} else {
-  eventosDestacados.style.display = 'none';
-}
