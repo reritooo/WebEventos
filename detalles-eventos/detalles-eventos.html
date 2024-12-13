@@ -7,34 +7,14 @@
     <div class="mostrar-detallada">
         <div class="div">
             <div class="paragraph">
-                <div class="your-questions-answer" id="tituloEvento"></div>
-                <div class="text-wrapper" id="descripcionEvento"></div>
+                <div class="your-questions-answer">Título Evento</div>
+                <div class="text-wrapper">Información Detallada</div>
+            </div>
+            <div class="questions">
+                <div class="question">
+                    <div class="rectangulo"></div>                </div>
             </div>
         </div>
     </div>
-    <div class="detalles-evento"></div>
- 
-    <script>
-      // Obtener el id del evento desde la URL
-      const urlParams = new URLSearchParams(window.location.search);
-      const eventoId = urlParams.get('id');
-
-      // Función para cargar detalles del evento
-      async function cargarDetallesEvento() {
-        try {
-          const response = await fetch(`/evento-detalles?id=${eventoId}`);
-          const evento = await response.json();
-          
-          // Rellenar los detalles
-          document.getElementById('tituloEvento').innerText = evento.titulo;
-          document.getElementById('descripcionEvento').innerText = evento.descripcion_completa;
-        } catch (err) {
-          console.error('Error al cargar los detalles del evento:', err);
-        }
-      }
-
-      // Cargar los detalles del evento
-      cargarDetallesEvento();
-    </script>
 </body>
 </html>
