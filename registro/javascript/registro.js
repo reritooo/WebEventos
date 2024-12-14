@@ -1,4 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
+    
     const formulario = document.querySelector('.formulario-contenedor');
 
     formulario.addEventListener('submit', async (e) => {
@@ -10,6 +11,8 @@ document.addEventListener('DOMContentLoaded', () => {
             correo: document.querySelector('#correo').value,
             titulacion: document.querySelector('#titulacion').value,
             contrasena: document.querySelector('#contrasena').value,
+            rol: document.querySelector('#rol').value,
+            tipo_usuario: document.querySelector('#tipo_usuario').value,
         };
 
         try {

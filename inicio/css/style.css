@@ -145,6 +145,40 @@ body {
   text-decoration: underline;
 }
 
+/* Estilo del mensaje de bienvenida */
+.mensaje-bienvenida {
+  font-size: 16px;
+  font-weight: bold;
+  color: #FF7B7B;
+  margin-right: 10px;
+}
+
+/* Estilo del contenedor de bienvenida */
+.bienvenida-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+/* Botón de cerrar sesión */
+.cerrar-sesion-btn {
+  background-color: #FF7B7B;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.cerrar-sesion-btn:hover {
+  background-color: #e06666;
+}
+
+
 /* Responsividad */
 @media (max-width: 768px) {
   .menu-container {
@@ -438,6 +472,28 @@ button[class^="btn-ir"] {
   text-align: center; /* Centra el título */
   margin: 0 auto;
 }
+
+.control-navegacion {
+  display: flex;
+  justify-content: space-between;
+  margin: 10px 0;
+}
+
+.flecha {
+  background-color: #FF7B7B;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.flecha:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+
 
 /* Título */
 .titulo-eventos {

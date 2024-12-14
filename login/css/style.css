@@ -141,6 +141,45 @@ input[type="password"]:focus {
 .texto-Registrarse:hover {
   text-decoration: underline;
 }
+/* Mensaje de Bienvenida */
+.mensaje-bienvenida {
+  font-size: 18px; /* Tamaño del texto */
+  font-weight: bold; /* Texto en negrita */
+  color: #4CAF50; /* Verde para el mensaje */
+  text-align: center; /* Texto centrado */
+  margin-top: 20px; /* Espaciado superior */
+  padding: 15px; /* Espaciado interno */
+  border-radius: 10px; /* Bordes redondeados */
+  background-color: #E8F5E9; /* Fondo verde claro */
+  border: 2px solid #4CAF50; /* Borde verde */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Sombra ligera */
+  display: none; /* Oculto por defecto */
+  width: 100%; /* Ocupa todo el ancho del contenedor */
+  max-width: 480px; /* Limitar ancho máximo como el formulario */
+}
+
+.boton-volver {
+  width: 60%;
+  max-width: 300px; /* Limitar el tamaño máximo del botón */
+  text-align: center;
+  background: #FF7B7B;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  padding: 12px 20px; /* Ajustar el padding para mayor equilibrio */
+  border-radius: 25px; /* Bordes redondeados suaves */
+  cursor: pointer;
+  border: 2px solid transparent; /* Borde transparente por defecto */
+  transition: background-color 0.3s, border-color 0.3s, box-shadow 0.3s; /* Transiciones suaves */
+  margin: 15px auto; /* Centrar y agregar espaciado */
+  display: block; /* Para alinearlo en el centro */
+}
+
+.boton-volver:hover {
+  background: #e06666; /* Color más oscuro al pasar el cursor */
+  border-color: #FF7B7B; /* Agregar un borde visible */
+  box-shadow: 0 4px 10px rgba(255, 123, 123, 0.3); /* Sombra adicional */
+}
 
 /* Media Queries */
 
@@ -168,6 +207,11 @@ input[type="password"]:focus {
 @media (max-width: 768px) {
   .registro {
     gap: 20px; /* Reduce el espacio entre elementos */
+  }
+
+  .mensaje-bienvenida {
+    font-size: 16px; /* Ajusta el tamaño en dispositivos más pequeños */
+    padding: 10px; /* Reduce el padding interno */
   }
 
   .logo-universidad-europea img {
@@ -199,6 +243,11 @@ input[type="password"]:focus {
 @media (max-width: 480px) {
   .registro {
     padding: 10px;
+  }
+
+  .mensaje-bienvenida {
+    font-size: 14px; /* Ajusta el tamaño en dispositivos extra pequeños */
+    padding: 8px; /* Reduce más el padding */
   }
 
   .logo-universidad-europea img {

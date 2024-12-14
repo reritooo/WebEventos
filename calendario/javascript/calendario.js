@@ -66,7 +66,7 @@ function iniciarCalendario() {
             if (window.history.length > 1) {
                 window.history.back(); // Vuelve a la página anterior
             } else {
-                window.location.href = '../explorar-eventos/explorar-eventos.html'; // Página predeterminada
+                window.location.href = '../inicio/inicio.html'; // Página predeterminada
             }
         });
     }

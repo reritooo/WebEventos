@@ -1,34 +1,46 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const formulario = document.querySelector('.formulario-contenedor');
+    // Seleccionar el formulario y elementos adicionales
+    const loginForm = document.querySelector('.formulario-contenedor'); // Selector actualizado a la clase
+    const bienvenidaDiv = document.querySelector('#bienvenida'); // Contenedor para el mensaje de bienvenida
+    const enlaceRegistro = document.querySelector('.enlace-registro'); // Contenedor del enlace de registro
 
-    formulario.addEventListener('submit', async (e) => {
-        e.preventDefault();
+    if (loginForm) {
+        loginForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
 
-        const datos = {
-            correo: document.querySelector('#correo').value,
-            contrasena: document.querySelector('#contrasena').value, // Nota: ajustamos la clave "contrasena"
-        };
+            const correo = document.getElementById('correo').value;
+            const contrasena = document.getElementById('contrasena').value;
 
-        try {
-            const response = await fetch('http://localhost:3000/login', { // URL del endpoint en Node.js
-                method: 'POST', // Método POST
-                headers: {
-                    'Content-Type': 'application/json', // Especificamos que enviamos JSON
-                },
-                body: JSON.stringify(datos), // Convertimos los datos a JSON
-            });
+            try {
+                const response = await fetch('http://localhost:3000/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ correo, contrasena }),
+                });
 
-            const resultado = await response.json(); // Interpretamos la respuesta como JSON
+                if (response.ok) {
+                    const resultado = await response.json();
 
-            if (resultado.exito) {
-                alert('Inicio de sesión exitoso');
-                window.location.href = '../inicio-hecho/inicio.html'; // Redireccionamos en caso de éxito
-            } else {
-                alert(resultado.mensaje || 'Credenciales incorrectas');
+                    // Guardar datos del usuario en sessionStorage
+                    sessionStorage.setItem('nombre_completo', resultado.nombre_completo);
+                    sessionStorage.setItem('rol', resultado.rol);
+                    sessionStorage.setItem('tipo_usuario', resultado.tipo_usuario); // Añadido tipo_usuario
+                    sessionStorage.setItem('titulacion', resultado.titulacion); // Añadida titulacion
+
+                    // Ocultar formulario y enlace de registro
+                    loginForm.style.display = 'none';
+                    enlaceRegistro.style.display = 'none';
+                    window.location.href = '../inicio/inicio.html';
+
+                    alert(resultado.message || 'Inicio de sesión exitoso');
+                } else {
+                    const errorMessage = await response.json();
+                    alert(errorMessage.message || 'Credenciales incorrectas');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error al iniciar sesión.');
             }
-        } catch (error) {
-            console.error('Error:', error);
-            alert('Hubo un problema al iniciar sesión.');
-        }
-    });
+        });
+    }
 });

@@ -44,6 +44,7 @@ body {
   right: 20px;
 }
 
+
 .sign-up {
   padding: 10px 20px;
   background-color: #FF7B7B;
@@ -111,6 +112,41 @@ body {
   background-color: #fff;
   border: none;
 }
+
+
+#prev-month,
+#next-month {
+    background-color: #FF7B7B; /* Color de fondo */
+    color: white; /* Color del texto */
+    border: none; /* Sin bordes */
+    border-radius: 5px; /* Bordes redondeados */
+    padding: 10px 20px; /* Espaciado interno */
+    font-size: 16px; /* Tamaño de fuente */
+    cursor: pointer; /* Cambia el cursor al pasar */
+    transition: background-color 0.3s ease, transform 0.2s ease; /* Efecto suave */
+    margin: 10px; /* Espaciado entre botones */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Sombra */
+}
+
+#prev-month:hover,
+#next-month:hover {
+    background-color: #FF7B7B; /* Color más oscuro al pasar el mouse */
+    transform: translateY(-2px); /* Elevar ligeramente al pasar el mouse */
+}
+
+#prev-month:active,
+#next-month:active {
+    background-color: #FF7B7B; /* Color más oscuro al hacer clic */
+    transform: translateY(0); /* Restablecer la elevación al hacer clic */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); /* Sombra reducida */
+}
+
+#prev-month:focus,
+#next-month:focus {
+    outline: none; /* Sin borde de enfoque */
+    box-shadow: 0 0 0 3px rgba(255, 111, 97, 0.5); /* Resaltado con sombra */
+}
+
 
 /* Media query para pantallas pequeñas */
 @media (max-width: 768px) {

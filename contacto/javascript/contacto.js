@@ -1,83 +1,104 @@
 document.addEventListener("DOMContentLoaded", () => {
-    // Botones del header
-    const calendarioHeaderBtn = document.querySelector(".Calendario-header");
-    const inicioHeaderBtn = document.querySelector(".inicio");
-    const registroHeaderBtn = document.querySelector(".registro");
-    const loginHeaderBtn = document.querySelector(".boton-inicio-sesion");
-    const uneteAhoraBtn = document.querySelector(".unete-ahora");
-    const explorarEventosBtn = document.querySelector(".explorar-eventos");
+  // Botones del header
+  const registroBtn = document.querySelector('.registro');
+  const loginBtn = document.querySelector('.boton-inicio-sesion');
+  const calendarioBtn = document.querySelector('.Calendario-header');
+  const equipoBtn = document.querySelector('.equipo');
+  const inicioBtnHeader = document.querySelector('.inicio');
+  const uneteAhoraBtn = document.querySelector('.unete-ahora');
+  const explorarEventosBtn = document.querySelector('.explorar-eventos');
+  const BtnEventosImportantes = document.querySelector('.Eventos-Importantes');
+  const BtnNotificaciones = document.querySelector('.Notificaciones');
 
-    // Botones del pie de página
-    const loginPieBtn = document.querySelector(".enlace-login");
-    const registroPieBtn = document.querySelector(".enlace-registrarse");
-    const contactoPieBtn = document.querySelector(".enlace-conocenos");
-    const eventosPieBtn = document.querySelector(".enlace-eventos");
-    const calendarioPieBtn = document.querySelector(".enlace-calendario");
+// Botones del pie de página
+const loginPieBtn = document.querySelector(".enlace-login");
+const registroPieBtn = document.querySelector(".enlace-registrarse");
+const contactoPieBtn = document.querySelector(".enlace-conocenos");
+const eventosPieBtn = document.querySelector(".enlace-eventos");
+const calendarioPieBtn = document.querySelector(".enlace-calendario");
 
-    // Redireccionar al hacer clic
-    if (calendarioHeaderBtn) {
-        calendarioHeaderBtn.addEventListener("click", () => {
-            window.location.href = "../calendario-hecho/calendario.html";
-        });
-    }
+   // Botones principales del header
+  if (registroBtn) {
+    registroBtn.addEventListener('click', () => {
+      window.location.href = '../registro/registro.html';
+    });
+  }
 
-    if (inicioHeaderBtn) {
-        inicioHeaderBtn.addEventListener("click", () => {
-            window.location.href = "../inicio-hecho/inicio.html"; // Redirige a esta misma página
-        });
-    }
+  if (loginBtn) {
+    loginBtn.addEventListener('click', () => {
+      window.location.href = '../login/login.html';
+    });
+  }
 
-    if (registroHeaderBtn) {
-        registroHeaderBtn.addEventListener("click", () => {
-            window.location.href = "../registro-hecho/registro.html";
-        });
-    }
+  if (calendarioBtn) {
+    calendarioBtn.addEventListener('click', () => {
+      window.location.href = '../calendario/calendario.html';
+    });
+  }
 
-    if (loginHeaderBtn) {
-        loginHeaderBtn.addEventListener("click", () => {
-            window.location.href = "../login-hecho/login.html";
-        });
-    }
+  if (BtnEventosImportantes) {
+    BtnEventosImportantes.addEventListener('click', () => {
+      window.location.href = '../explorar-eventos/explorar-eventos.html';
+    });
+  }
 
-    if (uneteAhoraBtn) {
-        uneteAhoraBtn.addEventListener("click", () => {
-            window.location.href = "../registro-hecho/registro.html";
-        });
-    }
+  if (BtnNotificaciones) {
+    BtnNotificaciones.addEventListener('click', () => {
+      window.location.href = '../notificaciones/notificaciones.html';
+    });
+  }
 
-    if (explorarEventosBtn) {
-        explorarEventosBtn.addEventListener("click", () => {
-            window.location.href = "../detalles-eventos-hecho/detalles-eventos.html";
-        });
-    }
+  if (equipoBtn) {
+    equipoBtn.addEventListener('click', () => {
+      window.location.href = '../sobre-nosotros/sobre-nosotros.html';
+    });
+  }
+
+  if (inicioBtnHeader) {
+    inicioBtnHeader.addEventListener('click', () => {
+      window.location.href = '../inicio/inicio.html'; // Misma página
+    });
+  }
+
+  if (uneteAhoraBtn) {
+    uneteAhoraBtn.addEventListener('click', () => {
+      window.location.href = '../registro/registro.html';
+    });
+  }
+
+  if (explorarEventosBtn) {
+    explorarEventosBtn.addEventListener('click', () => {
+      window.location.href = '../explorar-eventos/explorar-eventos.html';
+    });
+  }
 
     if (loginPieBtn) {
         loginPieBtn.addEventListener("click", () => {
-            window.location.href = "../login-hecho/login.html";
+            window.location.href = "../login/login.html";
         });
     }
 
     if (registroPieBtn) {
         registroPieBtn.addEventListener("click", () => {
-            window.location.href = "../registro-hecho/registro.html";
+            window.location.href = "../registro/registro.html";
         });
     }
 
     if (contactoPieBtn) {
         contactoPieBtn.addEventListener("click", () => {
-            window.location.href = "../contacto-hecho/contacto.html";
+            window.location.href = "../contacto/contacto.html";
         });
     }
 
     if (eventosPieBtn) {
         eventosPieBtn.addEventListener("click", () => {
-            window.location.href = "../detalles-eventos-hecho/detalles-eventos.html";
+            window.location.href = "../explorar-eventos/explorar-eventos.html";
         });
     }
 
     if (calendarioPieBtn) {
         calendarioPieBtn.addEventListener("click", () => {
-            window.location.href = "../calendario-hecho/calendario.html";
+            window.location.href = "../calendario/calendario.html";
         });
     }
 });

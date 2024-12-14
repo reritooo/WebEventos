@@ -15,19 +15,33 @@
         <div class="formulario-inicio-sesion">
             <div class="texto-iniciar-sesion">Registrate</div>
             <form id="formRegistro" class="formulario-contenedor">
-                <input type="text" id="nombre" name="nombre" placeholder="Introduce tu Nombre Completo">
-                <input type="text" id="expediente" name="expediente" placeholder="Introduce tu N expediente">
-                <input type="email" id="correo" name="correo" placeholder="Introduce tu Correo Electronico">
-                <input type="text" id="titulacion" name="titulacion" placeholder="Introduce tu Titulacion">
-                <input type="password" id="contrasena" name="contrasena" placeholder="Introduce tu Contraseña">
-                
-                <div class="terminos">
-                    <input type="checkbox" id="terminos" name="terminos">
-                    <label for="terminos">I agree to the Terms of Service.</label>
-                </div>
-                
+                <input type="text" id="nombre" name="nombre" placeholder="Introduce tu Nombre Completo" required>
+                <input type="email" id="correo" name="correo" placeholder="Introduce tu Correo Electrónico" required>
+                <input type="text" id="expediente" name="expediente" placeholder="Introduce tu Número de Expediente" required>
+                <input type="text" id="titulacion" name="titulacion" placeholder="Introduce tu Titulación" required>
+                <input type="password" id="contrasena" name="contrasena" placeholder="Introduce tu Contraseña" required>
+            
+                <!-- Selección de rol -->
+                <label for="rol">Selecciona tu Rol:</label>
+                <select id="rol" name="rol" required>
+                    <option value="" disabled selected>Selecciona un Rol</option>
+                    <option value="Admin">Administrador</option>
+                    <option value="User">Usuario</option>
+                </select>
+            
+                <!-- Selección de tipo de usuario -->
+                <label for="tipo_usuario">Selecciona tu Tipo de Usuario:</label>
+                <select id="tipo_usuario" name="tipo_usuario" required>
+                    <option value="" disabled selected>Selecciona un Tipo</option>
+                    <option value="estudiante">Estudiante</option>
+                    <option value="profesor">Profesor</option>
+                    <option value="coordinador">Coordinador</option>
+                    <option value="direccion">Dirección</option>
+                </select>
+            
                 <button type="submit" class="boton-enviar">Registrarse</button>
-            </form>
+                <button onclick="history.back()" class="boton-volver">Salir</button>
+            </form>            
         </div>
     </div>
     <script src="javascript/registro.js" defer></script>

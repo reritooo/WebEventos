@@ -318,6 +318,129 @@ body {
   }
 }
 
+/* Contenedor contenido 2 */
+.seccion-contenido-2 {
+  display: flex; /* Utilizamos flexbox */
+  flex-direction: column; /* Alineación vertical */
+  justify-content: center; /* Centra el contenido verticalmente */
+  align-items: center; /* Centra el contenido horizontalmente */
+  padding: 50px 20px; /* Espaciado superior, inferior y lateral */
+  background-color: #fff;
+}
+
+/* Contenedor interno */
+.contenido-2 {
+  width: 100%;
+  max-width: 1200px; /* Ancho máximo */
+  text-align: center;
+}
+
+/* Título */
+.titulo-2 {
+  font-size: 32px;
+  font-family: "DM Sans", sans-serif;
+  font-weight: 700;
+  color: #FF7B7B;
+  margin-bottom: 40px;
+}
+
+/* Contenedor de Características */
+.caracteristicas-2 {
+  display: flex; /* Utilizamos flexbox para organizar las características */
+  flex-wrap: wrap; /* Permite que los elementos se ajusten automáticamente */
+  justify-content: center; /* Centra las características */
+  gap: 30px; /* Espaciado uniforme entre los elementos */
+}
+
+/* Característica genérica */
+.caracteristica {
+  text-align: center; /* Centra el contenido */
+  padding: 20px; /* Espaciado interno */
+  min-width: 200px; /* Ancho mínimo */
+  max-width: 350px; /* Ancho máximo */
+  background-color: #ffffff; /* Fondo blanco */
+  border-radius: 8px; /* Bordes redondeados */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Sombra ligera */
+}
+
+.caracteristica .subtitulo {
+  color: #FF7B7B;
+  font-size: 16px;
+  font-family: "DM Sans", sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.caracteristica .descripcion {
+  color: rgba(21, 20, 56, 0.6);
+  font-size: 14px;
+  font-family: "DM Sans", sans-serif;
+  line-height: 1.6;
+  max-width: 250px;
+  margin: 0 auto;
+}
+
+/* Botón de acción */
+.btn-ir-eliminar {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-family: "DM Sans", sans-serif;
+  font-weight: 600;
+  color: #fff;
+  background-color: #FF7B7B;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn-ir-eliminar:hover {
+  background-color: #e66a6a; /* Color más oscuro en hover */
+}
+
+/* Botón de acción */
+.btn-ir-modificar {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-family: "DM Sans", sans-serif;
+  font-weight: 600;
+  color: #fff;
+  background-color: #FF7B7B;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn-ir-modificar:hover {
+  background-color: #e66a6a; /* Color más oscuro en hover */
+}
+
+/* Botón de acción */
+.btn-ir-anadir {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-family: "DM Sans", sans-serif;
+  font-weight: 600;
+  color: #fff;
+  background-color: #FF7B7B;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn-ir-anadir:hover {
+  background-color: #e66a6a; /* Color más oscuro en hover */
+}
+
   
 /* Footer */
 

@@ -2,6 +2,7 @@ const express = require('express');
 const bcrypt = require('bcrypt');
 const mysql = require('mysql');
 const cors = require('cors');
+const session = require('express-session');
 
 const app = express();
 
@@ -23,68 +24,100 @@ db.connect((err) => {
 });
 
 // Middleware
-app.use(cors({ origin: 'http://127.0.0.1:5500' })); // Permitir solicitudes desde tu frontend
+app.use(cors({ origin: 'http://127.0.0.1:5500', credentials: true })); // Permitir solicitudes con credenciales
 app.use(express.json());
+app.use(session({
+    secret: 'mi_secreto_seguro', // Cambiar por un secreto más seguro en producción
+    resave: false,
+    saveUninitialized: true,
+    cookie: { secure: false } // Asegurar en producción usando HTTPS
+}));
 
-// Endpoint para el login
-app.post('/login', (req, res) => {
+app.post('/login', async (req, res) => {
     const { correo, contrasena } = req.body;
 
+    // Validar que los campos no estén vacíos
     if (!correo || !contrasena) {
-        return res.status(400).json({ exito: false, mensaje: 'Faltan datos para iniciar sesión' });
+        return res.status(400).json({ message: 'Todos los campos son obligatorios.' });
     }
 
-    db.query('SELECT * FROM usuarios WHERE correo = ?', [correo], (err, results) => {
-        if (err) {
-            return res.status(500).json({ exito: false, mensaje: 'Error en la base de datos', error: err });
-        }
-
-        if (results.length === 0) {
-            return res.status(404).json({ exito: false, mensaje: 'El usuario no existe' });
-        }
-
-        const usuario = results[0];
-
-        bcrypt.compare(contrasena, usuario.contrasena, (err, esCorrecta) => {
+    try {
+        // Consultar usuario en la base de datos
+        const query = 'SELECT * FROM usuarios WHERE correo = ?';
+        db.query(query, [correo], async (err, results) => {
             if (err) {
-                return res.status(500).json({ exito: false, mensaje: 'Error al verificar la contraseña' });
+                console.error('Error en la base de datos:', err);
+                return res.status(500).json({ message: 'Error en el servidor.' });
             }
 
-            if (esCorrecta) {
-                res.json({
-                    exito: true,
-                    mensaje: 'Inicio de sesión exitoso',
-                    usuario: {
-                        id_usuario: usuario.id_usuario,
-                        nombre_usuario: usuario.nombre_usuario,
-                        correo: usuario.correo,
-                        rol: usuario.rol,
-                        tipo_usuario: usuario.tipo_usuario
-                    }
-                });
-            } else {
-                res.status(401).json({ exito: false, mensaje: 'Contraseña incorrecta' });
+            // Verificar si el usuario existe
+            if (results.length === 0) {
+                return res.status(401).json({ message: 'Correo o contraseña incorrectos.' });
             }
+
+            const usuario = results[0];
+
+            // Comparar contraseñas con bcrypt
+            const isMatch = await bcrypt.compare(contrasena, usuario.contrasena);
+            if (!isMatch) {
+                return res.status(401).json({ message: 'Correo o contraseña incorrectos.' });
+            }
+
+            // Almacenar datos en la sesión
+            req.session.usuario = {
+                id_usuario: usuario.id_usuario,
+                nombre_completo: usuario.nombre_usuario,
+                correo: usuario.correo,
+                rol: usuario.rol,
+                tipo_usuario: usuario.tipo_usuario,
+                titulacion: usuario.titulacion,
+            };
+
+            // Enviar respuesta exitosa
+            res.status(200).json({
+                message: `Bienvenido/a, ${usuario.nombre_usuario}`,
+                id_usuario: usuario.id_usuario,
+                nombre_completo: usuario.nombre_usuario,
+                rol: usuario.rol,
+                tipo_usuario: usuario.tipo_usuario,
+                titulacion: usuario.titulacion,
+            });
         });
-    });
+    } catch (error) {
+        console.error('Error en el servidor:', error);
+        res.status(500).json({ message: 'Error en el servidor.' });
+    }
+});
+
+
+// Ruta para obtener los datos de sesión
+app.get('/sesion', (req, res) => {
+    if (req.session.usuario) {
+        res.status(200).json({ exito: true, usuario: req.session.usuario });
+    } else {
+        res.status(401).json({ exito: false, mensaje: 'No hay usuario autenticado.' });
+    }
 });
 
 // Endpoint para el registro
 app.post('/registro', (req, res) => {
-    const { nombre, expediente, correo, titulacion, contrasena } = req.body;
+    const { nombre, expediente, correo, titulacion, contrasena, rol, tipo_usuario } = req.body;
 
-    if (!nombre || !expediente || !correo || !titulacion || !contrasena) {
+    // Validación de campos obligatorios
+    if (!nombre || !expediente || !correo || !titulacion || !contrasena || !rol || !tipo_usuario) {
         return res.status(400).json({ exito: false, mensaje: 'Faltan datos para registrar el usuario' });
     }
 
+    // Hash de la contraseña
     bcrypt.hash(contrasena, 10, (err, hash) => {
         if (err) {
             return res.status(500).json({ exito: false, mensaje: 'Error al encriptar la contraseña', error: err });
         }
 
-        const sql = `INSERT INTO usuarios (nombre_usuario, expediente, correo, titulacion, contrasena)
-                     VALUES (?, ?, ?, ?, ?)`;
-        db.query(sql, [nombre, expediente, correo, titulacion, hash], (err, result) => {
+        // Consulta SQL para insertar los datos del usuario
+        const sql = `INSERT INTO usuarios (nombre_usuario, expediente, correo, titulacion, contrasena, rol, tipo_usuario)
+                     VALUES (?, ?, ?, ?, ?, ?, ?)`;
+        db.query(sql, [nombre, expediente, correo, titulacion, hash, rol, tipo_usuario], (err, result) => {
             if (err) {
                 return res.status(500).json({ exito: false, mensaje: 'Error al registrar el usuario', error: err });
             }
@@ -92,6 +125,21 @@ app.post('/registro', (req, res) => {
         });
     });
 });
+
+// Ruta para obtener los eventos destacados
+app.get('/eventos-destacados', (req, res) => {
+    const query = 'SELECT titulo, descripcion FROM eventos WHERE estado = "aprobado"';
+
+    db.query(query, (err, results) => {
+        if (err) {
+            console.error('Error al obtener los eventos:', err);
+            return res.status(500).json({ mensaje: 'Error al obtener los eventos' });
+        }
+
+        res.status(200).json(results);
+    });
+});
+
 
 // Iniciar el servidor
 app.listen(3000, () => {
