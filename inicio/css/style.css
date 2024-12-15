@@ -552,6 +552,29 @@ button[class^="btn-ir"] {
   line-height: 1.6; /* Espaciado entre líneas */
 }
 
+.fecha-evento {
+  margin-top: 10px;
+  font-weight: bold;
+  color: #4e4e4e;
+  font-size: 0.9em;
+}
+
+.qr-evento {
+  margin-top: 12px;
+}
+
+.qr-evento a {
+  text-decoration: none;
+  color: #FF7B7B;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+.qr-evento a:hover {
+  color: #FF7B7B;
+  text-decoration: underline;
+}
+
 /* Responsividad para pantallas medianas */
 @media (max-width: 768px) {
   .seccion-eventos-destacados {

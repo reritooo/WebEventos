@@ -204,6 +204,10 @@ document.addEventListener('DOMContentLoaded', async () => {
       eventoDiv.innerHTML = `
         <div class="titulo-evento">${evento.titulo}</div>
         <div class="descripcion-evento">${evento.descripcion}</div>
+        <div class="fecha-evento">Fecha: ${new Date(evento.fecha).toLocaleDateString()}</div>
+        <div class="qr-evento">
+          <a href="${evento.qr_registro}" target="_blank">🖷 Registro QR</a>
+        </div>
       `;
       listaEventos.appendChild(eventoDiv);
     });

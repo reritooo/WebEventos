@@ -128,7 +128,7 @@ app.post('/registro', (req, res) => {
 
 // Ruta para obtener los eventos destacados
 app.get('/eventos-destacados', (req, res) => {
-    const query = 'SELECT titulo, descripcion FROM eventos WHERE estado = "aprobado"';
+    const query = 'SELECT titulo, descripcion, qr_registro, fecha FROM eventos WHERE estado = "aprobado" ORDER BY fecha ASC';
 
     db.query(query, (err, results) => {
         if (err) {
@@ -139,6 +139,8 @@ app.get('/eventos-destacados', (req, res) => {
         res.status(200).json(results);
     });
 });
+
+
 
 
 // Iniciar el servidor

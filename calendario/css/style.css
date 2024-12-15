@@ -113,6 +113,14 @@ body {
   border: none;
 }
 
+.event-day {
+  background-color: #FF7B7B; /* Color especial para días con eventos */
+  color: white;
+  font-weight: bold;
+}
+
+
+
 
 #prev-month,
 #next-month {
