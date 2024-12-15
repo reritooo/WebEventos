@@ -140,6 +140,31 @@ app.get('/eventos-destacados', (req, res) => {
     });
 });
 
+app.get('/todos-eventos', (req, res) => {
+    const query = `
+        SELECT e.id_evento, e.titulo, e.imagen, e.descripcion, e.publico_objetivo, 
+               e.fecha, e.hora, e.ubicacion, e.estado, 
+               c.nombre_categoria AS categoria, 
+               u.nombre_usuario AS organizador, 
+               e.qr_registro
+        FROM eventos AS e
+        JOIN categorias AS c ON e.id_categoria = c.id_categoria
+        JOIN usuarios AS u ON e.organizador = u.id_usuario
+        WHERE e.estado = "aprobado"
+        ORDER BY e.fecha ASC
+    `;
+
+    db.query(query, (err, results) => {
+        if (err) {
+            console.error('Error al obtener los eventos:', err);
+            return res.status(500).json({ mensaje: 'Error al obtener la información completa de los eventos' });
+        }
+
+        res.status(200).json(results);
+    });
+});
+
+
 
 
 

@@ -1,139 +1,123 @@
 /* Estilos globales */
 body {
     margin: 0;
-    font-family: 'DM Sans', Helvetica, Arial, sans-serif;
+    font-family: 'Arial', sans-serif;
+    background-color: #f7f7f7;
+    color: #333;
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 100vh; /* Ajustado para evitar desbordes en pantallas pequeñas */
-    background-color: #FFFFFF;
-    flex-direction: column;
+    min-height: 100vh;
     box-sizing: border-box;
 }
 
 /* Contenedor principal */
 .mostrar-detallada {
-    background-color: #FFFFFF;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start; /* Ajustado para que el contenido comience desde arriba */
-    align-items: center;
-    width: 100%;
-    max-width: 1200px; /* Límite máximo para pantallas grandes */
-    padding: 20px;
-    box-sizing: border-box;
-}
-
-/* Encabezados */
-.mostrar-detallada .text-wrapper {
-    font-family: 'DM Sans', Helvetica, Arial, sans-serif;
-    font-weight: 700;
-    color: #FF0000;
-    font-size: 3rem; /* Ajustable para ser escalable */
-    text-align: center;
-    margin-bottom: 10px;
-    line-height: 1.4;
-}
-
-.mostrar-detallada .your-questions-answer {
-    font-family: 'DM Sans', Helvetica, Arial, sans-serif;
-    font-weight: 700;
-    color: #FF0000;
-    font-size: 2rem; /* Ajustable para ser escalable */
-    text-align: center;
-    margin-bottom: 20px;
-    line-height: 1.4;
-}
-
-/* Contenedor de la tarjeta (rectángulo) */
-.rectangulo {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    background-color: #FFFFFF;
-    border: 2px solid #FF0000;
+    width: 90%;
+    max-width: 800px;
+    background-color: #fff;
     border-radius: 10px;
-    padding: 20px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    width: 100%;
-    max-width: 900px; /* Ancho máximo para la tarjeta */
-    height: auto; /* Ajusta la altura según el contenido */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    padding: 30px;
     text-align: center;
-    box-sizing: border-box;
-    margin-top: 20px;
 }
+
+/* Título principal */
+.titulo-evento {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #ff4c4c;
+    margin-bottom: 20px;
+}
+
+/* Rectángulo con detalles */
+.rectangulo {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    background-color: #ffffff;
+}
+
+/* Subtítulos y texto */
+.detalles-titulo {
+    font-size: 1.8rem;
+    color: #444;
+    margin-bottom: 10px;
+}
+
+.descripcion-evento,
+.fecha-evento,
+.hora-evento,
+.ubicacion-evento {
+    font-size: 1rem;
+    margin: 10px 0;
+}
+
+/* Nuevos párrafos de información */
+.rectangulo p {
+    margin: 10px 0;
+    font-size: 1rem;
+    color: #555;
+    text-align: left;
+}
+
+/* Botón Registro QR */
+.btn-registro {
+    margin-top: 20px;
+    display: inline-block;
+    padding: 10px 15px;
+    background-color: #ff4c4c;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.btn-registro:hover {
+    background-color: #d93b3b;
+}
+
+/* Contenedor del título y botón salir */
+.titulo-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+/* Botón Salir */
+.btn-salir {
+    background-color: #333; /* Color oscuro */
+    color: #fff; /* Texto blanco */
+    border: none;
+    padding: 8px 15px;
+    font-size: 1rem;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-salir:hover {
+    background-color: #555;
+    transform: scale(1.05);
+}
+
 
 /* Estilos responsivos */
-@media (max-width: 1024px) {
-    .mostrar-detallada {
-        padding: 15px;
-    }
-
-    .mostrar-detallada .text-wrapper {
-        font-size: 2.5rem;
-    }
-
-    .mostrar-detallada .your-questions-answer {
-        font-size: 1.8rem;
-    }
-
-    .rectangulo {
-        max-width: 800px;
-        padding: 15px;
-    }
-}
-
-@media (max-width: 768px) {
-    .mostrar-detallada {
-        padding: 10px;
-    }
-
-    .mostrar-detallada .text-wrapper {
+@media (max-width: 600px) {
+    .titulo-evento {
         font-size: 2rem;
     }
-
-    .mostrar-detallada .your-questions-answer {
+    .detalles-titulo {
         font-size: 1.5rem;
     }
-
-    .rectangulo {
-        max-width: 600px;
-        padding: 10px;
-    }
-}
-
-@media (max-width: 480px) {
-    .mostrar-detallada {
-        padding: 10px;
-    }
-
-    .mostrar-detallada .text-wrapper {
-        font-size: 1.8rem;
-    }
-
-    .mostrar-detallada .your-questions-answer {
-        font-size: 1.2rem;
-    }
-
-    .rectangulo {
-        max-width: 95%; /* Usa casi todo el ancho de la pantalla */
-        padding: 8px;
-        box-shadow: none; /* Elimina sombras para pantallas pequeñas */
-    }
-}
-
-@media (max-width: 320px) {
-    .mostrar-detallada .text-wrapper {
-        font-size: 1.5rem;
-    }
-
-    .mostrar-detallada .your-questions-answer {
-        font-size: 1rem;
-    }
-
-    .rectangulo {
-        max-width: 100%;
-        padding: 5px;
+    .descripcion-evento,
+    .fecha-evento,
+    .hora-evento,
+    .ubicacion-evento {
+        font-size: 0.9rem;
     }
 }

@@ -1,20 +1,29 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
-    <link rel="stylesheet" href="css/style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalles del Evento</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <div class="mostrar-detallada">
-        <div class="div">
-            <div class="paragraph">
-                <div class="your-questions-answer">Título Evento</div>
-                <div class="text-wrapper">Información Detallada</div>
-            </div>
-            <div class="questions">
-                <div class="question">
-                    <div class="rectangulo"></div>                </div>
-            </div>
+        <div class="titulo-container">
+            <h1 class="titulo-evento" id="titulo-evento">Título del Evento</h1>
+            <button id="boton-salir" class="btn-salir">Salir</button>
+        </div>
+        <div class="rectangulo">
+            <h2 class="detalles-titulo">Información Detallada</h2>
+            <p id="descripcion-evento" class="descripcion-evento"><strong>Descripción:</strong> ...</p>
+            <p id="fecha-evento" class="fecha-evento"><strong>Fecha:</strong> ...</p>
+            <p id="hora-evento" class="hora-evento"><strong>Hora:</strong> ...</p>
+            <p id="ubicacion-evento" class="ubicacion-evento"><strong>Ubicación:</strong> ...</p>
+            <p id="publico-evento" class="publico-evento"><strong>Público Objetivo:</strong> ...</p>
+            <p id="categoria-evento" class="categoria-evento"><strong>Categoría ID:</strong> ...</p>
+            <p id="organizador-evento" class="organizador-evento"><strong>Organizador ID:</strong> ...</p>
+            <a id="qr-enlace" href="#" target="_blank" class="btn-registro">Registro QR</a>
         </div>
     </div>
+    <script src="javascript/detalles-eventos.js"></script>
 </body>
 </html>

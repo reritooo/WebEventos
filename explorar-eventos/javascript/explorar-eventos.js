@@ -194,3 +194,80 @@ function cambiarSemana(offset) {
 window.onload = function () {
     cargarCalendarioSemanal(fechaActual);
 };
+
+document.addEventListener('DOMContentLoaded', async () => {
+  const eventosPorPagina = 6;
+  let eventos = [];
+  let paginaActual = 0;
+
+  const listaEventos = document.querySelector('.lista-eventos');
+  const flechaIzquierda = document.getElementById('flecha-izquierda');
+  const flechaDerecha = document.getElementById('flecha-derecha');
+
+  // Función para renderizar una página de eventos
+  const renderizarEventos = () => {
+    listaEventos.innerHTML = ''; // Limpiar eventos actuales
+
+    const inicio = paginaActual * eventosPorPagina;
+    const fin = inicio + eventosPorPagina;
+    const eventosPagina = eventos.slice(inicio, fin);
+
+    eventosPagina.forEach(evento => {
+      const eventoDiv = document.createElement('div');
+      eventoDiv.classList.add('evento');
+      eventoDiv.innerHTML = `
+        <div class="titulo-evento">${evento.titulo}</div>
+        <div class="descripcion-evento">${evento.descripcion}</div>
+        <div class="fecha-evento">Fecha: ${new Date(evento.fecha).toLocaleDateString()}</div>
+        <div class="qr-evento">
+          <a href="${evento.qr_registro}" target="_blank">🖷 Registro QR</a>
+        </div>
+      `;
+
+      // Agregar manejador de clic para redirigir y guardar el título en sessionStorage
+      eventoDiv.addEventListener('click', () => {
+        sessionStorage.setItem('tituloEvento', evento.titulo); // Guardar el título del evento
+        window.location.href = `../detalles-eventos/detalles-eventos.html`; // Redirigir
+      });
+
+      listaEventos.appendChild(eventoDiv);
+    });
+
+    // Habilitar o deshabilitar flechas según la página
+    flechaIzquierda.disabled = paginaActual === 0;
+    flechaDerecha.disabled = fin >= eventos.length;
+  };
+
+  // Cargar eventos desde el servidor
+  const cargarEventos = async () => {
+    try {
+      const response = await fetch('http://localhost:3000/eventos-destacados');
+      if (!response.ok) throw new Error('Error al obtener los eventos destacados');
+
+      eventos = await response.json();
+      renderizarEventos();
+    } catch (error) {
+      console.error('Error al cargar los eventos destacados:', error);
+    }
+  };
+
+  // Manejar clic en flecha izquierda
+  flechaIzquierda.addEventListener('click', () => {
+    if (paginaActual > 0) {
+      paginaActual--;
+      renderizarEventos();
+    }
+  });
+
+  // Manejar clic en flecha derecha
+  flechaDerecha.addEventListener('click', () => {
+    if ((paginaActual + 1) * eventosPorPagina < eventos.length) {
+      paginaActual++;
+      renderizarEventos();
+    }
+  });
+
+  // Inicializar la carga de eventos
+  cargarEventos();
+});
+
