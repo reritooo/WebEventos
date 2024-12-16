@@ -164,9 +164,100 @@ app.get('/todos-eventos', (req, res) => {
     });
 });
 
+// Endpoint para obtener todas las categorías
+app.get('/categorias', (req, res) => {
+    const query = 'SELECT * FROM categorias';
+
+    db.query(query, (err, results) => {
+        if (err) {
+            console.error('Error al obtener las categorías:', err);
+            return res.status(500).json({ mensaje: 'Error al obtener las categorías' });
+        }
+        res.status(200).json(results);
+    });
+});
 
 
+// Endpoint para obtener usuarios con rol "Admin"
+app.get('/usuarios-admin', (req, res) => {
+    const query = 'SELECT id_usuario, nombre_usuario FROM usuarios WHERE rol = "Admin"';
 
+    db.query(query, (err, results) => {
+        if (err) {
+            console.error('Error al obtener los usuarios admin:', err);
+            return res.status(500).json({ mensaje: 'Error al obtener los usuarios administradores' });
+        }
+        res.status(200).json(results);
+    });
+});
+
+app.post('/anadir-evento', (req, res) => {
+    const {
+        titulo,
+        descripcion,
+        publico_objetivo,
+        fecha,
+        hora,
+        ubicacion,
+        id_categoria,
+        organizador
+    } = req.body;
+
+    // Validación de campos obligatorios
+    if (
+        !titulo ||
+        !descripcion ||
+        !publico_objetivo ||
+        !fecha ||
+        !hora ||
+        !ubicacion ||
+        !id_categoria ||
+        !organizador
+    ) {
+        return res.status(400).json({ mensaje: 'Todos los campos son obligatorios' });
+    }
+
+    // Consulta SQL para insertar un evento
+    const query = `
+        INSERT INTO eventos (titulo, imagen, descripcion, publico_objetivo, fecha, hora, ubicacion, id_categoria, estado, organizador, qr_registro)
+        VALUES (?, NULL, ?, ?, ?, ?, ?, ?, 'pendiente', ?, NULL)
+    `;
+
+    db.query(
+        query,
+        [
+            titulo,
+            descripcion,
+            publico_objetivo,
+            fecha,
+            hora,
+            ubicacion,
+            id_categoria,
+            organizador
+        ],
+        (err, result) => {
+            if (err) {
+                console.error('Error al insertar el evento:', err);
+                return res.status(500).json({ mensaje: 'Error al añadir el evento' });
+            }
+            res.status(201).json({ mensaje: 'Evento añadido con éxito', id_evento: result.insertId });
+        }
+    );
+});
+
+
+app.get('/titulos-eventos', (req, res) => {
+    const query = 'SELECT titulo FROM eventos';
+
+    db.query(query, (err, results) => {
+        if (err) {
+            console.error('Error al obtener los títulos de eventos:', err);
+            return res.status(500).json({ mensaje: 'Error al obtener los títulos de eventos' });
+        }
+
+        res.status(200).json(results);
+    });
+});
 
 // Iniciar el servidor
 app.listen(3000, () => {

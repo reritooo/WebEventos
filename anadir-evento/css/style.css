@@ -26,21 +26,20 @@ body {
     cursor: pointer;
     transition: background-color 0.3s ease;
     z-index: 1000; /* Asegura que se superpone a otros elementos */
-  }
+}
   
-  .btn-back i {
+.btn-back i {
     margin-right: 10px;
-  }
+}
   
-  .btn-back:hover {
+.btn-back:hover {
     background-color: #e66a6a; /* Color más oscuro en hover */
-  }
+}
   
-  /* Ajuste del contenedor para que no afecte al botón */
-  .formulario-anadir {
+/* Ajuste del contenedor para que no afecte al botón */
+.formulario-anadir {
     position: relative; /* Necesario para que el botón se posicione dentro de este contenedor */
-  }
-  
+}
 
 .formulario-anadir {
     width: 100%;
@@ -69,7 +68,12 @@ body {
 .grupo-mensajes-clave,
 .grupo-experiencia,
 .grupo-relevancia,
-.grupo-publico {
+.grupo-publico,
+.grupo-ubicacion,
+.grupo-categoria,
+.grupo-organizador,
+.grupo-fecha,
+.grupo-hora {
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -81,10 +85,16 @@ body {
 .etiqueta-mensajes-clave,
 .etiqueta-experiencia,
 .etiqueta-relevancia,
-.etiqueta-publico {
+.etiqueta-publico,
+.etiqueta-ubicacion,
+.etiqueta-categoria,
+.etiqueta-organizador,
+.etiqueta-fecha,
+.etiqueta-hora {
     font-size: 16px;
     font-weight: bold;
     color: #FF7B7B;
+    margin-bottom: 5px;
 }
 
 .descripcion-titulo,
@@ -141,6 +151,37 @@ textarea:focus {
     color: #808080;
 }
 
+/* Estilo para Select */
+select {
+    width: 100%;
+    padding: 12px 15px;
+    font-size: 14px;
+    border: 2px solid #EBEAED;
+    border-radius: 30px;
+    color: #000;
+    background-color: white;
+    box-sizing: border-box;
+    font-family: 'DM Sans', sans-serif;
+    appearance: none; /* Elimina estilos nativos */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg fill='%23808080' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    background-size: 18px;
+    cursor: pointer;
+}
+
+select:focus {
+    border-color: #FF7B7B;
+    outline: none;
+}
+
+/* Placeholder color para Select */
+select option[value=""] {
+    color: #808080;
+}
+
 .boton-anadir {
     display: flex;
     justify-content: center;
@@ -169,6 +210,45 @@ textarea:focus {
     text-align: center;
     line-height: 1;
 }
+
+/* Estilo para campos de Fecha y Hora */
+input[type="date"],
+input[type="time"] {
+    width: 100%;
+    padding: 12px 15px;
+    font-size: 14px;
+    border: 2px solid #EBEAED;
+    border-radius: 30px;
+    color: #000;
+    background-color: white;
+    box-sizing: border-box;
+    font-family: 'DM Sans', sans-serif;
+    appearance: none; /* Elimina estilos nativos */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    cursor: pointer;
+}
+
+input[type="date"]:focus,
+input[type="time"]:focus {
+    border-color: #FF7B7B;
+    outline: none;
+}
+
+/* Personalización del ícono de calendario y reloj */
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    filter: invert(0.5); /* Ajusta el color para que combine con el diseño */
+    opacity: 0.6;
+    transition: opacity 0.3s ease;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator:hover,
+input[type="time"]::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+}
+
 
 @media screen and (max-width: 768px) {
     .formulario-anadir {
@@ -206,3 +286,37 @@ textarea:focus {
         font-size: 16px;
     }
 }
+
+@media screen and (max-width: 480px) {
+    .formulario-anadir {
+        padding: 15px;
+    }
+
+    .titulo-principal {
+        font-size: 20px;
+        margin-bottom: 15px;
+    }
+
+    label {
+        font-size: 14px; /* Reduce el tamaño de etiquetas */
+    }
+
+    input[type="text"],
+    textarea,
+    input[type="date"],
+    input[type="time"],
+    select {
+        font-size: 12px; /* Ajusta tamaño de texto en campos */
+        padding: 10px;
+    }
+
+    .boton-anadir .fondo-boton {
+        height: 50px; /* Ajusta el tamaño del botón */
+        width: 100px;
+    }
+
+    .texto-boton {
+        font-size: 14px; /* Reduce el texto del botón */
+    }
+}
+

@@ -169,6 +169,37 @@ textarea:focus {
     line-height: 1;
 }
 
+.texto-placeholder {
+    width: 100%;
+    padding: 12px 15px;
+    font-size: 14px;
+    border: 2px solid #EBEAED;
+    border-radius: 30px;
+    color: #000;
+    background-color: white;
+    box-sizing: border-box;
+    font-family: 'DM Sans', sans-serif;
+    appearance: none; /* Elimina estilos nativos */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg fill='%23808080' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    background-size: 18px;
+    cursor: pointer;
+}
+  
+  .texto-placeholder:focus {
+    border-color: #FF7B7B;
+    outline: none;
+}
+
+  
+  .texto-placeholder option {
+    color: #808080;
+}
+  
+
 @media screen and (max-width: 768px) {
     .formulario-anadir {
         padding: 20px;
