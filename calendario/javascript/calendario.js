@@ -23,11 +23,16 @@ function iniciarCalendario() {
             calendarioGrid.appendChild(diaVacio);
         }
 
-        // Crear los días del mes
+        // Crear los días del mes y guardar las fechas
         const diasEnMes = new Date(anioActual, mesActual + 1, 0).getDate(); // Número de días en el mes
         const hoy = new Date(); // Fecha de hoy para resaltar el día actual
 
+        const fechasDelCalendario = []; // Array para guardar fechas en formato YYYY-MM-DD
+
         for (let i = 1; i <= diasEnMes; i++) {
+            const fechaCompleta = `${anioActual}-${String(mesActual + 1).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
+            fechasDelCalendario.push(fechaCompleta);
+
             const dia = document.createElement('div');
             dia.classList.add('day-box');
             dia.textContent = i;
@@ -44,6 +49,9 @@ function iniciarCalendario() {
             calendarioGrid.appendChild(dia);
         }
 
+        // Guardar las fechas en sessionStorage
+        sessionStorage.setItem('fechasCalendario', JSON.stringify(fechasDelCalendario));
+
         // Añadir días vacíos para completar la cuadrícula
         const totalCeldas = Math.ceil((diasEnMes + primerDia) / 7) * 7;
         for (let i = diasEnMes + primerDia; i < totalCeldas; i++) {
@@ -56,13 +64,20 @@ function iniciarCalendario() {
     // Función para cambiar el mes
     function cambiarMes(offset) {
         fechaActual.setMonth(fechaActual.getMonth() + offset); // Cambia al mes anterior o siguiente
-        cargarCalendario(fechaActual);
+        cargarCalendario(fechaActual); // Cargar el calendario del nuevo mes
+
+        // Llamar a actualizarEventosCalendario para resaltar los eventos después de cambiar de mes
+        if (typeof actualizarEventosCalendario === 'function') {
+            actualizarEventosCalendario();
+        }
     }
 
-    // Botón "Cerrar" para cerrar el calendario
+
+    // Botón "Cerrar" para cerrar el calendario y borrar sessionStorage
     const closeButton = document.querySelector('.sign-up');
     if (closeButton) {
         closeButton.addEventListener('click', () => {
+            sessionStorage.removeItem('fechasCalendario'); // Borrar las fechas guardadas
             if (window.history.length > 1) {
                 window.history.back(); // Vuelve a la página anterior
             } else {
@@ -78,6 +93,8 @@ function iniciarCalendario() {
     document.getElementById('prev-month').addEventListener('click', () => cambiarMes(-1));
     document.getElementById('next-month').addEventListener('click', () => cambiarMes(1));
 }
+
+
 
 // Llama a la función principal al cargar la página
 window.onload = iniciarCalendario;

@@ -1,0 +1,70 @@
+// Función para obtener las fechas y títulos de los eventos desde el endpoint y guardarlas
+async function obtenerFechasEventos() {
+    try {
+        const response = await fetch('http://localhost:3000/fechas-eventos'); // Llamada al endpoint
+        if (!response.ok) {
+            throw new Error('Error al obtener los eventos');
+        }
+
+        const eventos = await response.json(); // Obtenemos el JSON con fechas y títulos
+        sessionStorage.setItem('eventos', JSON.stringify(eventos)); // Guardamos eventos completos en sessionStorage
+    } catch (error) {
+        console.error('Error al obtener fechas de eventos:', error);
+    }
+}
+
+// Función para asignar clics a los días con eventos
+function asignarEventoClickADias() {
+    const eventos = JSON.parse(sessionStorage.getItem('eventos')) || []; // Recuperamos eventos guardados
+    const diasConEventos = document.querySelectorAll('.calendar-grid .evento-dia'); // Días resaltados
+
+    diasConEventos.forEach((dia, index) => {
+        const fechaDia = dia.dataset.fecha; // Recuperamos la fecha asignada como dataset
+        const evento = eventos.find(evento => new Date(evento.fecha).toLocaleDateString('en-CA') === fechaDia);
+
+        if (evento) {
+            dia.style.cursor = 'pointer'; // Indicamos que el día es clicable
+            dia.addEventListener('click', () => {
+                // Guardar título y fecha en sessionStorage
+                sessionStorage.setItem('tituloEvento', evento.titulo);
+                sessionStorage.setItem('fechaEvento', fechaDia);
+
+                // Redirigir a la página de detalles
+                window.location.href = '../detalles-eventos/detalles-eventos.html';
+            });
+        }
+    });
+}
+
+// Función para resaltar los días con eventos
+function resaltarDiasConEventos() {
+    const eventos = JSON.parse(sessionStorage.getItem('eventos')) || [];
+    const fechasCalendario = JSON.parse(sessionStorage.getItem('fechasCalendario')) || [];
+
+    const diasDelCalendario = document.querySelectorAll('.calendar-grid .day-box:not(.empty-day)'); // Días válidos
+
+    diasDelCalendario.forEach((dia, index) => {
+        const fechaDia = fechasCalendario[index]; // Fecha en formato YYYY-MM-DD
+        const evento = eventos.find(evento => new Date(evento.fecha).toLocaleDateString('en-CA') === fechaDia);
+
+        if (evento) {
+            dia.classList.add('evento-dia'); // Resalta el día
+            dia.title = evento.titulo; // Tooltip con el título del evento
+            dia.dataset.fecha = fechaDia; // Guarda la fecha como dataset
+        }
+    });
+
+    // Asignar evento de clic después de resaltar
+    asignarEventoClickADias();
+}
+
+// Actualizar eventos y resaltar
+async function actualizarEventosCalendario() {
+    await obtenerFechasEventos();
+    resaltarDiasConEventos();
+}
+
+// Llamada al cargar el DOM
+document.addEventListener('DOMContentLoaded', async () => {
+    await actualizarEventosCalendario();
+});

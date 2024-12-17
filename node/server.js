@@ -259,6 +259,21 @@ app.get('/titulos-eventos', (req, res) => {
     });
 });
 
+app.get('/fechas-eventos', (req, res) => {
+    const query = 'SELECT fecha, titulo FROM eventos';
+
+    db.query(query, (err, results) => {
+        if (err) {
+            console.error('Error al obtener las fechas de eventos:', err);
+            return res.status(500).json({ mensaje: 'Error al obtener las fechas de eventos' });
+        }
+
+        res.status(200).json(results);
+    });
+});
+
+
+
 // Iniciar el servidor
 app.listen(3000, () => {
     console.log('Servidor corriendo en http://localhost:3000');
