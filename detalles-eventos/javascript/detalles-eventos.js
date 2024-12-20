@@ -44,14 +44,14 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (document.referrer) {
             window.history.back();
         } else {
-            window.location.href = 'index.html';
+            window.location.href = '../inicio/inicio.html';
         }
     });
 
     const cargarDetallesEvento = async () => {
         if (!tituloGuardado) {
             console.warn('No se encontró un título de evento en sessionStorage.');
-            window.location.href = 'index.html';
+            window.location.href = '../inicio/inicio.html';
             return;
         }
 

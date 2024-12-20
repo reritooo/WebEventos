@@ -23,16 +23,17 @@ db.connect((err) => {
     console.log('Conectado a la base de datos MySQL');
 });
 
-// Middleware
+// Middleware para asegurar una buena conexion
 app.use(cors({ origin: 'http://127.0.0.1:5500', credentials: true })); // Permitir solicitudes con credenciales
 app.use(express.json());
 app.use(session({
-    secret: 'mi_secreto_seguro', // Cambiar por un secreto más seguro en producción
+    secret: 'mi_secreto_seguro', 
     resave: false,
     saveUninitialized: true,
-    cookie: { secure: false } // Asegurar en producción usando HTTPS
+    cookie: { secure: false } 
 }));
 
+// Endpoint usado para el login
 app.post('/login', async (req, res) => {
     const { correo, contrasena } = req.body;
 
@@ -83,6 +84,7 @@ app.post('/login', async (req, res) => {
                 titulacion: usuario.titulacion,
             });
         });
+        //Manejamos los errores
     } catch (error) {
         console.error('Error en el servidor:', error);
         res.status(500).json({ message: 'Error en el servidor.' });
@@ -126,7 +128,7 @@ app.post('/registro', (req, res) => {
     });
 });
 
-// Ruta para obtener los eventos destacados
+// Endpoint para obtener la informacion de los eventos que tendremos en la bbdd
 app.get('/eventos-destacados', (req, res) => {
     const query = 'SELECT titulo, descripcion, qr_registro, fecha FROM eventos WHERE estado = "aprobado" ORDER BY fecha ASC';
 
@@ -140,6 +142,7 @@ app.get('/eventos-destacados', (req, res) => {
     });
 });
 
+// Endpoint para manejar la informacion de todos los eventos
 app.get('/todos-eventos', (req, res) => {
     const query = `
         SELECT e.id_evento, e.titulo, e.imagen, e.descripcion, e.publico_objetivo, 
@@ -164,7 +167,7 @@ app.get('/todos-eventos', (req, res) => {
     });
 });
 
-// Endpoint para obtener todas las categorías
+// Endpoint para obtener toda la informacion de las categorías
 app.get('/categorias', (req, res) => {
     const query = 'SELECT * FROM categorias';
 
@@ -191,6 +194,7 @@ app.get('/usuarios-admin', (req, res) => {
     });
 });
 
+// Endpoint para añadir eventos a la base de datos
 app.post('/anadir-evento', (req, res) => {
     const {
         titulo,
@@ -245,7 +249,7 @@ app.post('/anadir-evento', (req, res) => {
     );
 });
 
-
+// Endpoint para seleccionar los titulos de los eventos
 app.get('/titulos-eventos', (req, res) => {
     const query = 'SELECT titulo FROM eventos';
 
@@ -259,6 +263,7 @@ app.get('/titulos-eventos', (req, res) => {
     });
 });
 
+// Endpoint para obtener las fechas de los eventos, solo la fecha
 app.get('/fechas-eventos', (req, res) => {
     const query = 'SELECT fecha, titulo FROM eventos';
 
@@ -271,8 +276,6 @@ app.get('/fechas-eventos', (req, res) => {
         res.status(200).json(results);
     });
 });
-
-
 
 // Iniciar el servidor
 app.listen(3000, () => {

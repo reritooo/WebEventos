@@ -2,7 +2,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     const selectElement = document.querySelector(".campo-titulo select");
 
     try {
-        // Endpoint actualizado a '/anadir-evento'
+        // Endpoint actualizado a '/titulos eventos'
         const response = await fetch('http://localhost:3000/titulos-eventos');
         if (!response.ok) {
             throw new Error('Error al obtener los títulos de eventos');

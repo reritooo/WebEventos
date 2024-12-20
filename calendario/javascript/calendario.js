@@ -94,7 +94,5 @@ function iniciarCalendario() {
     document.getElementById('next-month').addEventListener('click', () => cambiarMes(1));
 }
 
-
-
 // Llama a la función principal al cargar la página
 window.onload = iniciarCalendario;

@@ -49,7 +49,7 @@ function resaltarDiasConEventos() {
 
         if (evento) {
             dia.classList.add('evento-dia'); // Resalta el día
-            dia.title = evento.titulo; // Tooltip con el título del evento
+            dia.title = evento.titulo; 
             dia.dataset.fecha = fechaDia; // Guarda la fecha como dataset
         }
     });
@@ -58,13 +58,13 @@ function resaltarDiasConEventos() {
     asignarEventoClickADias();
 }
 
-// Actualizar eventos y resaltar
+// Actualizar los eventos y resaltar
 async function actualizarEventosCalendario() {
     await obtenerFechasEventos();
     resaltarDiasConEventos();
 }
 
-// Llamada al cargar el DOM
+// Llamadas a las funciones al cargar el DOM
 document.addEventListener('DOMContentLoaded', async () => {
     await actualizarEventosCalendario();
 });

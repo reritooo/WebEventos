@@ -1,6 +1,7 @@
-// Función para cargar categorías con IDs reales
+// Función para cargar las categorías en el opcion categorias
 async function cargarCategorias() {
     try {
+        //Llamamos al endpoint para ob
         const response = await fetch('http://localhost:3000/categorias');
         const categorias = await response.json();
 
@@ -16,7 +17,7 @@ async function cargarCategorias() {
     }
 }
 
-// Función para cargar organizadores con IDs reales
+// Función para cargar los organizadores de manera muy parecida a las categorias
 async function cargarOrganizadores() {
     try {
         const response = await fetch('http://localhost:3000/usuarios-admin');
@@ -34,11 +35,12 @@ async function cargarOrganizadores() {
     }
 }
 
+//Realizamos las funciones para vaciar campos y enviar datos.
 document.addEventListener("DOMContentLoaded", function () {
     const formulario = document.querySelector(".formulario-anadir");
     const botonAñadir = document.querySelector(".boton-anadir");
 
-    // Función para validar campos vacíos
+    // Función para validar campos vacíos y evitar que podamos mandar alguna variable de manera vacia
     function validarCampos() {
         const titulo = document.querySelector(".grupo-titulo input").value.trim();
         const descripcion = document.querySelector(".grupo-descripcion textarea").value.trim();
@@ -78,6 +80,7 @@ document.addEventListener("DOMContentLoaded", function () {
             organizador: idOrganizador
         };
 
+        // Usamos el endpoint del server para enviar los datos a la BBDD
         try {
             const response = await fetch('http://localhost:3000/anadir-evento', {
                 method: 'POST',
@@ -109,6 +112,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
+    // Llamamos a las dos funciones llamadas previamente
     cargarCategorias();
     cargarOrganizadores();
 });
