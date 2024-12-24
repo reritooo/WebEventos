@@ -215,7 +215,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         sessionStorage.setItem('tituloEvento', evento.titulo); // Guardar el título del evento
         window.location.href = `../detalles-eventos/detalles-eventos.html`; // Redirigir
       });
-      
+
       listaEventos.appendChild(eventoDiv);
     });
 
@@ -256,3 +256,33 @@ document.addEventListener('DOMContentLoaded', async () => {
   // Inicializar la carga de eventos
   cargarEventos();
 });
+
+let indiceActual = 0;
+const carrusel = document.querySelector('.carrusel-imagenes');
+const imagenes = document.querySelectorAll('.carrusel-imagenes img');
+const totalImagenes = imagenes.length;
+
+// Clonar la primera imagen para lograr un bucle perfecto
+const primeraImagen = imagenes[0].cloneNode(true);
+carrusel.appendChild(primeraImagen);
+
+function cambiarImagen() {
+  indiceActual++;
+
+  // Desplazar el carrusel
+  carrusel.style.transition = "transform 1s ease";
+  carrusel.style.transform = `translateX(-${indiceActual * 100}%)`;
+
+  // Reiniciar al llegar al final (sin transición visible)
+  if (indiceActual === totalImagenes) {
+    setTimeout(() => {
+      carrusel.style.transition = "none";
+      carrusel.style.transform = "translateX(0)";
+      indiceActual = 0;
+    }, 1000); // Esperar a que termine la transición
+  }
+}
+
+// Cambiar la imagen cada 5 segundos
+setInterval(cambiarImagen, 5000);
+
