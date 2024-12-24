@@ -188,6 +188,11 @@ function cargarCalendarioSemanal(fecha) {
 function cambiarSemana(offset) {
     fechaActual.setDate(fechaActual.getDate() + offset * 7); // Cambia a la semana anterior o siguiente
     cargarCalendarioSemanal(fechaActual);
+
+    // Llamar a actualizarEventosSemanal para resaltar los eventos después de cambiar de mes
+    if (typeof actualizarEventosSemanal === 'function') {
+      actualizarEventosSemanal();
+  }
 }
 
 // Cargar la semana actual al inicio
