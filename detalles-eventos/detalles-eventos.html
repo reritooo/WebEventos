@@ -7,23 +7,68 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <div class="mostrar-detallada">
-        <div class="titulo-container">
-            <h1 class="titulo-evento" id="titulo-evento">Título del Evento</h1>
-            <button id="boton-salir" class="btn-salir">Salir</button>
+    <div class="formulario-anadir">
+        <!-- Botón Back -->
+        <button class="btn-back" onclick="window.history.back();">
+            <i class="fas fa-arrow-left"></i> Volver
+        </button>
+
+        <h1 class="titulo-principal">DETALLES DEL EVENTO</h1>
+
+        <!-- Título -->
+        <div class="grupo-titulo">
+            <label class="etiqueta-titulo">Título del evento</label>
+            <p id="titulo-evento" class="cargando">Cargando...</p>
         </div>
-        <div class="rectangulo">
-            <h2 class="detalles-titulo">Información Detallada</h2>
-            <p id="descripcion-evento" class="descripcion-evento"><strong>Descripción:</strong> ...</p>
-            <p id="fecha-evento" class="fecha-evento"><strong>Fecha:</strong> ...</p>
-            <p id="hora-evento" class="hora-evento"><strong>Hora:</strong> ...</p>
-            <p id="ubicacion-evento" class="ubicacion-evento"><strong>Ubicación:</strong> ...</p>
-            <p id="publico-evento" class="publico-evento"><strong>Público Objetivo:</strong> ...</p>
-            <p id="categoria-evento" class="categoria-evento"><strong>Categoría ID:</strong> ...</p>
-            <p id="organizador-evento" class="organizador-evento"><strong>Organizador ID:</strong> ...</p>
-            <a id="qr-enlace" href="#" target="_blank" class="btn-registro">Registro QR</a>
+
+        <!-- Descripción -->
+        <div class="grupo-descripcion">
+            <label class="etiqueta-descripcion">Descripción</label>
+            <p id="descripcion-evento" class="cargando">Cargando...</p>
+        </div>
+
+        <!-- Público Objetivo -->
+        <div class="grupo-publico">
+            <label class="etiqueta-publico">Público objetivo</label>
+            <p id="publico-evento" class="cargando">Cargando...</p>
+        </div>
+
+        <!-- Fecha -->
+        <div class="grupo-fecha">
+            <label class="etiqueta-fecha">Fecha</label>
+            <p id="fecha-evento" class="cargando">Cargando...</p>
+        </div>
+
+        <!-- Hora -->
+        <div class="grupo-hora">
+            <label class="etiqueta-hora">Hora</label>
+            <p id="hora-evento" class="cargando">Cargando...</p>
+        </div>
+
+        <!-- Ubicación -->
+        <div class="grupo-ubicacion">
+            <label class="etiqueta-ubicacion">Ubicación</label>
+            <p id="ubicacion-evento" class="cargando">Cargando...</p>
+        </div>
+
+        <!-- Categoría -->
+        <div class="grupo-categoria">
+            <label class="etiqueta-categoria">Categoría</label>
+            <p id="categoria-evento" class="cargando">Cargando...</p>
+        </div>
+
+        <!-- Organizador -->
+        <div class="grupo-organizador">
+            <label class="etiqueta-organizador">Organizador</label>
+            <p id="organizador-evento" class="cargando">Cargando...</p>
+        </div>
+
+        <!-- Registro QR -->
+        <div class="grupo-registro">
+            <a id="qr-enlace" href="#" target="_blank" class="btn-registro">Ver Registro QR</a>
         </div>
     </div>
+
     <script src="javascript/detalles-eventos.js"></script>
 </body>
 </html>
