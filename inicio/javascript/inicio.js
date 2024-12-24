@@ -209,6 +209,13 @@ document.addEventListener('DOMContentLoaded', async () => {
           <a href="${evento.qr_registro}" target="_blank">🖷 Registro QR</a>
         </div>
       `;
+
+      // Agregar manejador de clic para redirigir y guardar el título en sessionStorage
+      eventoDiv.addEventListener('click', () => {
+        sessionStorage.setItem('tituloEvento', evento.titulo); // Guardar el título del evento
+        window.location.href = `../detalles-eventos/detalles-eventos.html`; // Redirigir
+      });
+      
       listaEventos.appendChild(eventoDiv);
     });
 
