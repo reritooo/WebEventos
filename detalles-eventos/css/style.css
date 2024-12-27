@@ -1,74 +1,48 @@
 /* Estilos globales */
 body {
     margin: 0;
-    font-family: 'DM Sans', sans-serif;
-    background: white;
+    font-family: 'Arial', sans-serif;
+    background-color: #f7f7f7;
+    color: #333;
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-}
-
-/* Botón Back */
-.btn-back {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    display: inline-flex;
-    align-items: center;
-    padding: 10px 20px;
-    font-size: 14px;
-    font-weight: 600;
-    color: #fff;
-    background-color: #FF7B7B;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-    z-index: 1000;
-}
-  
-.btn-back i {
-    margin-right: 10px;
-}
-  
-.btn-back:hover {
-    background-color: #e66a6a;
+    box-sizing: border-box;
 }
 
 /* Contenedor principal */
 .mostrar-detallada {
-    width: 100%;
+    width: 90%;
     max-width: 800px;
     background-color: #fff;
-    border-radius: 15px;
-    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
-    padding: 40px 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    padding: 30px;
     text-align: center;
 }
 
 /* Título principal */
-.titulo-principal {
-    font-size: 24px;
+.titulo-evento {
+    font-size: 2.5rem;
     font-weight: bold;
-    text-align: center;
-    color: #FF7B7B;
+    color: #ff4c4c;
     margin-bottom: 20px;
 }
 
 /* Rectángulo con detalles */
 .rectangulo {
-    border: 2px solid #EBEAED;
-    border-radius: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
     padding: 20px;
-    background-color: #fff;
-    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    background-color: #ffffff;
 }
 
 /* Subtítulos y texto */
 .detalles-titulo {
-    font-size: 16px;
-    color: #FF7B7B;
+    font-size: 1.8rem;
+    color: #444;
     margin-bottom: 10px;
 }
 
@@ -76,17 +50,24 @@ body {
 .fecha-evento,
 .hora-evento,
 .ubicacion-evento {
-    font-size: 14px;
-    color: #808080;
+    font-size: 1rem;
     margin: 10px 0;
+}
+
+/* Nuevos párrafos de información */
+.rectangulo p {
+    margin: 10px 0;
+    font-size: 1rem;
+    color: #555;
+    text-align: left;
 }
 
 /* Botón Registro QR */
 .btn-registro {
     margin-top: 20px;
     display: inline-block;
-    padding: 10px 20px;
-    background-color: #FF7B7B;
+    padding: 10px 15px;
+    background-color: #ff4c4c;
     color: white;
     text-decoration: none;
     border-radius: 5px;
@@ -95,166 +76,48 @@ body {
 }
 
 .btn-registro:hover {
-    background-color: #e66a6a;
+    background-color: #d93b3b;
 }
 
-/* Estilo del formulario */
-.formulario-anadir {
-    position: relative;
-    width: 100%;
-    max-width: 800px;
-    background: #ffffff;
-    padding: 40px 20px;
-    border-radius: 15px;
-    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+/* Contenedor del título y botón salir */
+.titulo-container {
     display: flex;
-    flex-direction: column;
-    gap: 20px;
-    box-sizing: border-box;
-}
-
-/* Grupo de campos */
-.grupo-titulo,
-.grupo-microdescripcion,
-.grupo-descripcion,
-.grupo-mensajes-clave,
-.grupo-experiencia,
-.grupo-relevancia,
-.grupo-publico,
-.grupo-ubicacion,
-.grupo-categoria,
-.grupo-organizador,
-.grupo-fecha,
-.grupo-hora {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.etiqueta-titulo,
-.etiqueta-microdescripcion,
-.etiqueta-descripcion,
-.etiqueta-mensajes-clave,
-.etiqueta-experiencia,
-.etiqueta-relevancia,
-.etiqueta-publico,
-.etiqueta-ubicacion,
-.etiqueta-categoria,
-.etiqueta-organizador,
-.etiqueta-fecha,
-.etiqueta-hora {
-    font-size: 16px;
-    font-weight: bold;
-    color: #FF7B7B;
-    margin-bottom: 5px;
-}
-
-/* Estilo de los campos de texto */
-.texto-placeholder,
-.area-texto,
-input[type="text"],
-textarea {
-    width: 100%;
-    padding: 12px 15px;
-    font-size: 14px;
-    border: 2px solid #EBEAED;
-    border-radius: 30px;
-    color: #808080;
-    box-sizing: border-box;
-}
-
-/* Estilos para select y campos de fecha y hora */
-select,
-input[type="date"],
-input[type="time"] {
-    width: 100%;
-    padding: 12px 15px;
-    font-size: 14px;
-    border: 2px solid #EBEAED;
-    border-radius: 30px;
-    color: #808080;
-    background-color: white;
-    box-sizing: border-box;
-}
-
-/* Estilo para el botón */
-.boton-anadir .fondo-boton {
-    width: 133px;
-    height: 60px;
-    background-color: #FF7B7B;
-    border-radius: 100px;
-    display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+/* Botón Salir */
+.btn-salir {
+    background-color: #333; /* Color oscuro */
+    color: #fff; /* Texto blanco */
+    border: none;
+    padding: 8px 15px;
+    font-size: 1rem;
     cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
-.cargando {
-    position: relative;
-    padding: 10px 15px;
-    font-size: 14px;
-    color: #808080; /* Gris oscuro para el texto */
-    border: 1px solid #E0E0E0; /* Borde gris más suave */
-    border-radius: 20px; /* Bordes más redondeados */
-    margin-bottom: 10px; /* Espacio entre los elementos */
+.btn-salir:hover {
+    background-color: #555;
+    transform: scale(1.05);
 }
-
-.grupo-titulo, .grupo-descripcion, .grupo-publico, .grupo-fecha, .grupo-hora, .grupo-ubicacion, .grupo-categoria, .grupo-organizador {
-    margin-bottom: 10px;
-}
-
-.etiqueta-titulo, .etiqueta-descripcion, .etiqueta-publico, .etiqueta-fecha, .etiqueta-hora, .etiqueta-ubicacion, .etiqueta-categoria, .etiqueta-organizador {
-    font-weight: bold;
-    font-size: 16px;
-}
-
 
 
 /* Estilos responsivos */
-@media (max-width: 768px) {
+@media (max-width: 600px) {
     .titulo-evento {
-        font-size: 20px; /* Ajustado tamaño */
+        font-size: 2rem;
     }
     .detalles-titulo {
-        font-size: 1.5rem; /* Ajustado tamaño */
+        font-size: 1.5rem;
     }
     .descripcion-evento,
     .fecha-evento,
     .hora-evento,
     .ubicacion-evento {
-        font-size: 0.9rem; /* Ajustado tamaño */
-    }
-}
-
-@media (max-width: 480px) {
-    .formulario-anadir {
-        padding: 15px;
-    }
-
-    .titulo-principal {
-        font-size: 20px;
-        margin-bottom: 15px;
-    }
-
-    label {
-        font-size: 14px;
-    }
-
-    input[type="text"],
-    textarea,
-    input[type="date"],
-    input[type="time"],
-    select {
-        font-size: 12px;
-        padding: 10px;
-    }
-
-    .boton-anadir .fondo-boton {
-        height: 50px;
-        width: 100px;
-    }
-
-    .texto-boton {
-        font-size: 14px;
+        font-size: 0.9rem;
     }
 }
