@@ -24,7 +24,7 @@ db.connect((err) => {
 });
 
 // Middleware para asegurar una buena conexion
-app.use(cors({ origin: 'http://127.0.0.1:5500', credentials: true })); // Permitir solicitudes con credenciales
+app.use(cors({ origin: 'http://127.0.0.1:5501', credentials: true })); // Permitir solicitudes con credenciales
 app.use(express.json());
 app.use(session({
     secret: 'mi_secreto_seguro', 

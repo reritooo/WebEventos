@@ -2,7 +2,8 @@
 body {
     margin: 0;
     font-family: 'Arial', sans-serif;
-    background-color: #f7f7f7;
+    background: url("../fondo-1.jpg") no-repeat center center fixed;
+    background-size: cover;
     color: #333;
     display: flex;
     justify-content: center;
@@ -15,82 +16,65 @@ body {
 .mostrar-detallada {
     width: 90%;
     max-width: 800px;
-    background-color: #fff;
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    padding: 30px;
+    background-color: rgba(255, 255, 255, 0.9); /* Fondo blanco con transparencia */
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); /* Sombra más fuerte */
+    padding: 40px;
     text-align: center;
+    backdrop-filter: blur(10px); /* Efecto de desenfoque en el fondo */
 }
 
 /* Título principal */
 .titulo-evento {
-    font-size: 2.5rem;
+    font-size: 2.8rem;
     font-weight: bold;
-    color: #ff4c4c;
+    color: #FF7B7B;
     margin-bottom: 20px;
+    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.3); /* Efecto de sombra */
 }
 
 /* Rectángulo con detalles */
 .rectangulo {
     border: 1px solid #ddd;
-    border-radius: 8px;
-    padding: 20px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    background-color: #ffffff;
+    border-radius: 10px;
+    padding: 20px 30px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    background-color: #ffffff; /* Fondo blanco puro */
+    text-align: left; /* Alinear el texto a la izquierda */
+    margin-top: 20px;
 }
 
 /* Subtítulos y texto */
 .detalles-titulo {
     font-size: 1.8rem;
     color: #444;
-    margin-bottom: 10px;
+    margin-bottom: 15px;
+    font-weight: bold;
 }
 
 .descripcion-evento,
 .fecha-evento,
 .hora-evento,
-.ubicacion-evento {
+.ubicacion-evento,
+.publico-evento,
+.categoria-evento,
+.organizador-evento {
     font-size: 1rem;
     margin: 10px 0;
+    color: #000000;
+    line-height: 1.6; /* Mejor espaciado entre líneas */
 }
 
 /* Nuevos párrafos de información */
 .rectangulo p {
-    margin: 10px 0;
+    margin: 12px 0;
     font-size: 1rem;
-    color: #555;
-    text-align: left;
-}
-
-/* Botón Registro QR */
-.btn-registro {
-    margin-top: 20px;
-    display: inline-block;
-    padding: 10px 15px;
-    background-color: #ff4c4c;
-    color: white;
-    text-decoration: none;
-    border-radius: 5px;
-    font-weight: bold;
-    transition: background 0.3s;
-}
-
-.btn-registro:hover {
-    background-color: #d93b3b;
-}
-
-/* Contenedor del título y botón salir */
-.titulo-container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-    margin-bottom: 20px;
+    color: #000000;
 }
 
 /* Botón Salir */
 .btn-salir {
-    background-color: #333; /* Color oscuro */
+    background-color: #FF7B7B; /* Color oscuro */
     color: #fff; /* Texto blanco */
     border: none;
     padding: 8px 15px;
@@ -98,13 +82,20 @@ body {
     cursor: pointer;
     border-radius: 5px;
     transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
 .btn-salir:hover {
-    background-color: #555;
+    background-color: #fa6767;
     transform: scale(1.05);
 }
 
+/* Código QR */
+.qr-codigo {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+}
 
 /* Estilos responsivos */
 @media (max-width: 600px) {

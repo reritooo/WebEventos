@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Detalles del Evento</title>
     <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </head>
 <body>
     <div class="mostrar-detallada">
@@ -21,7 +22,7 @@
             <p id="publico-evento" class="publico-evento"><strong>Público Objetivo:</strong> ...</p>
             <p id="categoria-evento" class="categoria-evento"><strong>Categoría ID:</strong> ...</p>
             <p id="organizador-evento" class="organizador-evento"><strong>Organizador ID:</strong> ...</p>
-            <a id="qr-enlace" href="#" target="_blank" class="btn-registro">Registro QR</a>
+            <div id="qr-codigo" class="qr-codigo"></div>
         </div>
     </div>
     <script src="javascript/detalles-eventos.js"></script>

@@ -731,26 +731,72 @@ button[class^="btn-ir"] {
   height: auto;
 }
 
+.carrusel-contenedor {
+  text-align: center;
+  margin: 40px auto;
+  max-width: 1200px; /* Ancho máximo */
+}
+
+.carrusel-titulo {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #FF7B7B;
+  margin-bottom: 10px;
+  text-transform: uppercase; /* Texto en mayúsculas */
+}
+
+.carrusel-descripcion {
+  font-size: 1rem;
+  color: #FF7B7B;
+  margin-bottom: 20px;
+  line-height: 1.5; /* Mejor espaciado entre líneas */
+}
+
+
 .carrusel {
   position: relative;
-  width: 100%; /* Ocupa todo el ancho del contenedor */
-  height: 500px; /* Ajusta según tu diseño */
+  width: 90%; /* Espacio a los lados */
+  max-width: 1200px; /* Ancho máximo del carrusel */
+  height: 500px; /* Altura ajustable */
+  margin: 20px auto; /* Centrado con espacio superior e inferior */
   overflow: hidden;
-  margin-top: 20px;
+  border-radius: 15px; /* Bordes redondeados */
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2); /* Sombra para resaltar el carrusel */
+  background-color: transparent; /* Fondo transparente */
 }
 
 .carrusel-imagenes {
   display: flex;
-  transition: transform 1s ease;
-  width: 100%;
+  transition: transform 1s ease-in-out; /* Transición suave */
+  width: 100%; /* Asegura que las imágenes se alineen correctamente */
+  height: 100%; /* Ocupa toda la altura del carrusel */
 }
 
 .carrusel-imagenes img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover; /* Asegura que la imagen cubra el contenedor */
-  object-position: center top; /* Alinea la imagen en la parte superior */
+  flex-shrink: 0; /* Evita que las imágenes se reduzcan de tamaño */
+  width: 100%; /* Asegura que cada imagen ocupe el 100% del ancho del carrusel */
+  height: 100%; /* Ajusta la imagen al alto del carrusel */
+  object-fit: cover; /* La imagen cubrirá todo el contenedor */
+  object-position: center; /* Centra la imagen en el contenedor */
+  display: block; /* Elimina cualquier espacio en línea adicional */
+  border-radius: 15px; /* Mantiene los bordes redondeados */
 }
+
+
+
+
+/* Estilo responsivo para pantallas más pequeñas */
+@media (max-width: 768px) {
+  .carrusel {
+    height: 300px; /* Ajusta la altura en dispositivos pequeños */
+  }
+
+  .carrusel-indicador {
+    width: 10px;
+    height: 10px;
+  }
+}
+
 
 /* Responsividad */
 @media (max-width: 768px) {

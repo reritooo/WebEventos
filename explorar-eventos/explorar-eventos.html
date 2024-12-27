@@ -24,65 +24,40 @@
 </header>
 
 <section class="seccion-eventos-destacados">
-  <div class="contenedor-eventos">
-    <h2 class="titulo-eventos">Eventos Destacados</h2>
-
-    <!-- Contenedor para la lista de eventos -->
-    <div class="lista-eventos"></div>
-
-    <!-- Controles de navegación -->
-    <div class="navegacion-eventos">
-      <button id="flecha-izquierda" class="flecha" disabled>◀</button>
-      <button id="flecha-derecha" class="flecha" disabled>▶</button>
+  <div class="seccion-eventos-destacados">
+    <div class="contenedor-eventos">
+      <h2 class="titulo-eventos">Eventos que no te puedes perder</h2>
+      <div class="control-navegacion">
+        <button id="flecha-izquierda" class="flecha" disabled>◀</button>
+        <button id="flecha-derecha" class="flecha">▶</button>
+      </div>
+      <div class="lista-eventos">
+        <!-- Los eventos se cargarán dinámicamente aquí -->
+      </div>
     </div>
-  </div>
+  </div>  
 </section>
 
 
-      <!-- Sección del calendario semanal -->
-      <div class="calendar">
-        <!-- Encabezado del calendario semanal -->
-        <div class="week-header">
-            <div class="text-wrapper-2">CALENDARIO SEMANAL</div>
-            <div id="semana-actual">2 de diciembre de 2024 - 8 de diciembre de 2024</div>
-        </div>
 
-        <!-- Días de la semana -->
-        <div class="week-days">
-            <div class="day" data-date="2024-12-02">
-                <span class="day-name">Monday</span>
-                <span class="date">2</span>
-            </div>
-            <div class="day" data-date="2024-12-03">
-                <span class="day-name">Tuesday</span>
-                <span class="date">3</span>
-            </div>
-            <div class="day" data-date="2024-12-04">
-                <span class="day-name">Wednesday</span>
-                <span class="date">4</span>
-            </div>
-            <div class="day" data-date="2024-12-05">
-                <span class="day-name">Thursday</span>
-                <span class="date">5</span>
-            </div>
-            <div class="day" data-date="2024-12-06">
-                <span class="day-name">Friday</span>
-                <span class="date">6</span>
-            </div>
-            <div class="day" data-date="2024-12-07">
-                <span class="day-name">Saturday</span>
-                <span class="date">7</span>
-            </div>
-            <div class="day" data-date="2024-12-08">
-                <span class="day-name">Sunday</span>
-                <span class="date">8</span>
-            </div>
-        </div>
+<!-- Sección del calendario semanal -->
+<div class="calendar">
+  <!-- Encabezado del calendario semanal -->
+  <div class="week-header">
+      <div class="text-wrapper-2">CALENDARIO SEMANAL</div>
+      <div id="semana-actual">2 de diciembre de 2024 - 8 de diciembre de 2024</div>
+  </div>
 
-        <!-- Botones de navegación -->
-        <button id="prev-month">Volver a la semana Anterior</button>
-        <button id="next-month">Ver la semana Siguiente</button>
-    </div>
+  <!-- Días de la semana -->
+  <div class="week-days">
+      <!-- Los días se cargarán dinámicamente aquí -->
+  </div>
+
+  <!-- Botones de navegación -->
+  <button id="prev-month">Volver a la semana Anterior</button>
+  <button id="next-month">Ver la semana Siguiente</button>
+</div>
+
   <!-- Contenido Modificado -->
 <section class="seccion-contenido-2">
   <div class="contenido-2">
@@ -149,8 +124,9 @@
       </div>
     </div>
   </footer>
+  
   <script src="javascript/explorar-eventos.js"></script>
-  <script src="javascript/explorar-eventos-calendario.js"></script>
+  <script src="javascript/calendario-semanal.js"></script>
 
   
 </body>

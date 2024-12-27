@@ -34,24 +34,6 @@ async function cargarOrganizadores() {
     }
 }
 
-// Función para cargar los eventos existentes en un select
-async function cargarEventos() {
-    try {
-        const response = await fetch('http://localhost:3000/eventos');
-        const eventos = await response.json();
-
-        const selectEventos = document.querySelector(".grupo-evento select");
-        eventos.forEach(evento => {
-            const option = document.createElement("option");
-            option.value = evento.id_evento;
-            option.textContent = evento.titulo;
-            selectEventos.appendChild(option);
-        });
-    } catch (error) {
-        console.error('Error al cargar los eventos:', error);
-    }
-}
-
 // Función para cargar los datos de un evento seleccionado
 async function cargarDatosEvento() {
     const idEvento = document.querySelector(".grupo-evento select").value;
@@ -75,6 +57,29 @@ async function cargarDatosEvento() {
         document.querySelector(".grupo-organizador select").value = evento.organizador;
     } catch (error) {
         console.error('Error al cargar los datos del evento:', error);
+    }
+}
+
+// Función para cargar los eventos en el select de eventos
+async function cargarEventos() {
+    try {
+        const response = await fetch('http://localhost:3000/titulos-eventos');
+        if (!response.ok) {
+            throw new Error('Error al obtener los eventos');
+        }
+
+        const eventos = await response.json();
+
+        const selectEventos = document.querySelector(".grupo-evento select");
+        eventos.forEach(evento => {
+            const option = document.createElement("option");
+            option.value = evento.id_evento; // Asume que los eventos tienen un campo "id_evento"
+            option.textContent = evento.titulo; // Asume que los eventos tienen un campo "titulo"
+            selectEventos.appendChild(option);
+        });
+    } catch (error) {
+        console.error('Error al cargar los eventos:', error);
+        alert('Hubo un problema al cargar los eventos. Inténtalo más tarde.');
     }
 }
 
@@ -152,11 +157,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const botonCargar = document.querySelector(".boton-cargar");
     const botonModificar = document.querySelector(".boton-modificar");
 
-    botonCargar.addEventListener("click", function (e) {
-        e.preventDefault();
-        cargarDatosEvento();
-    });
-
     botonModificar.addEventListener("click", function (e) {
         e.preventDefault();
         if (validarCampos()) {
@@ -166,5 +166,5 @@ document.addEventListener("DOMContentLoaded", function () {
 
     cargarCategorias();
     cargarOrganizadores();
-    cargarEventos();
+    cargarEventos(); // Llamada a la función para cargar los eventos
 });
