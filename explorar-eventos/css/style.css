@@ -786,10 +786,32 @@ body {
     transform: scale(1.05);
   }
   
+  /* Estilo para resaltar el día actual en un verde pastel */
   .current-day {
-    background-color: #FFCCCC;
-    border: 1px solid #FF0000;
+    background-color: #d5f5d5; /* Verde pastel */
+    border: 2px solid #73dd73; /* Verde suave para el borde */
+    border-radius: 10px; /* Bordes ligeramente redondeados */
+    color: #2f4f4f; /* Texto en verde oscuro (DarkSlateGray) */
+    font-weight: bold; /* Negrita para el texto */
+    box-shadow: 0 0 5px rgba(162, 213, 162, 0.5); /* Sombra suave */
+    transition: all 0.3s ease; /* Transición suave */
+    text-align: center; /* Asegura que el contenido esté centrado */
   }
+
+  /* Efecto al pasar el mouse sobre el día actual */
+  .current-day:hover {
+    background-color: #eafbe3; /* Verde pastel más claro al pasar el mouse */
+    border-color: #cde9cd; /* Verde más claro para el borde */
+    box-shadow: 0 0 10px rgba(205, 233, 205, 0.6); /* Sombra más intensa */
+    cursor: pointer; /* Mostrar que es interactivo */
+  }
+
+  /* Estilo específico para el título del día actual */
+  .current-day .day-name {
+    color: #474747; /* Verde oscuro para el título */
+    font-weight: bold;
+  }
+
   
   /* Botones de navegación */
   .navigation {
@@ -845,6 +867,64 @@ body {
     outline: none; /* Sin borde de enfoque */
     box-shadow: 0 0 0 3px rgba(255, 111, 97, 0.5); /* Resaltado con sombra */
 }
+
+/* Estilo base para los días con eventos */
+.evento-dia {
+  background-color: #ffefd5; /* Color de fondo resaltado */
+  border: 2px solid #ffa500; /* Borde llamativo */
+  border-radius: 8px; /* Bordes redondeados */
+  color: #333; /* Color de texto */
+  font-weight: bold; /* Negrita para destacar */
+  transition: transform 0.2s ease, background-color 0.2s ease; /* Transición suave */
+}
+
+/* Estilo base para los días con eventos */
+.evento-dia {
+  background-color: #FFCCCB; /* Color de fondo */
+  border: 2px solid #FF5733; /* Borde resaltado */
+  color: #333; /* Color del texto */
+  font-weight: bold; /* Negrita */
+  text-align: center; /* Centrar contenido */
+  transition: transform 0.2s ease, background-color 0.2s ease; /* Transición suave */
+}
+
+/* Cambiar el cursor al pasar el ratón */
+.evento-dia:hover {
+  background-color: #FF7B7B; /* Color más intenso al pasar el ratón */
+  color: white; /* Cambiar el texto a blanco para destacar */
+  transform: scale(1.05); /* Ampliar ligeramente */
+  cursor: pointer; /* Mostrar puntero */
+}
+
+/* Tooltip para los eventos */
+.evento-dia[title] {
+  position: relative;
+}
+
+.evento-dia[title]::after {
+  content: attr(title); /* Mostrar contenido del atributo title */
+  position: absolute;
+  bottom: 110%; /* Posicionar encima del día */
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #333;
+  color: #fff;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease;
+  z-index: 10;
+}
+
+.evento-dia[title]:hover::after {
+  opacity: 1;
+  visibility: visible;
+}
+
+
 
 
   
