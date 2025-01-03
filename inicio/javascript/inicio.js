@@ -177,7 +177,7 @@ document.addEventListener('DOMContentLoaded', () => {
     sessionStorage.clear();
 
     // Redirigir al usuario a la página de inicio de sesión
-    window.location.href = '../login/login.html';
+    window.location.href = '../inicio/inicio.html';
   });
 });
 
@@ -282,4 +282,23 @@ function cambiarImagen() {
 
 // Cambiar la imagen cada 5 segundos
 setInterval(cambiarImagen, 5000);
+
+// Obtener el rol y otros datos del usuario desde el sessionStorage
+const rolUsuario = sessionStorage.getItem("rol");
+
+// Seleccionar las secciones del HTML que deben mostrarse solo para usuarios Admin o cuando hay sesión activa
+const seccionGestionEventos = document.querySelector(".seccion-contenido-2");
+
+// Verificar si el usuario ha iniciado sesión
+if (!rolUsuario) {
+  // Si no hay sesión activa, ocultar la sección y redirigir al inicio de sesión
+  seccionGestionEventos.style.display = "flex";
+} else if (rolUsuario !== "Admin") {
+  // Si el usuario ha iniciado sesión pero no es admin, ocultar la sección
+  seccionGestionEventos.style.display = "none";
+} else {
+  // Mostrar la sección si el usuario es Admin
+  seccionGestionEventos.style.display = "flex";
+}
+
 

@@ -277,6 +277,30 @@ app.get('/fechas-eventos', (req, res) => {
     });
 });
 
+// Endpoint para obtener todas las notificaciones
+app.get('/notificaciones', (req, res) => {
+    const query = `
+        SELECT n.id_notificaciones, n.id_evento, n.id_usuario, n.contenido, 
+               n.fecha_publicacion, n.titulo, 
+               e.titulo AS titulo_evento, 
+               u.nombre_usuario AS nombre_usuario
+        FROM notificaciones AS n
+        LEFT JOIN eventos AS e ON n.id_evento = e.id_evento
+        LEFT JOIN usuarios AS u ON n.id_usuario = u.id_usuario
+        ORDER BY n.fecha_publicacion DESC
+    `;
+
+    db.query(query, (err, results) => {
+        if (err) {
+            console.error('Error al obtener las notificaciones:', err);
+            return res.status(500).json({ mensaje: 'Error al obtener las notificaciones' });
+        }
+
+        res.status(200).json(results);
+    });
+});
+
+
 // Iniciar el servidor
 app.listen(3000, () => {
     console.log('Servidor corriendo en http://localhost:3000');

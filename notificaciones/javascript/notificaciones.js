@@ -104,7 +104,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', () => {
     // Seleccionar elementos del DOM
     const registroBtn = document.querySelector('.registro');
     const inicioSesionBtn = document.querySelector('.boton-inicio-sesion');
@@ -154,5 +154,113 @@ document.addEventListener('DOMContentLoaded', () => {
       // Redirigir al usuario a la página de inicio de sesión
       window.location.href = '../login/login.html';
     });
+
+    
+    
+    
+    
   });
+document.addEventListener('DOMContentLoaded', () => {
+    const NOTIFICATIONS_PER_PAGE = 4; // Número de notificaciones por página
+    let currentPage = 1; // Página actual
+    let notificaciones = []; // Array para almacenar todas las notificaciones
+  
+    const cargarNotificaciones = async () => {
+      try {
+        // Llamar al endpoint para obtener todas las notificaciones
+        const response = await fetch('http://localhost:3000/notificaciones');
+        if (!response.ok) {
+          throw new Error('Error al obtener las notificaciones');
+        }
+  
+        notificaciones = await response.json(); // Guardar todas las notificaciones
+        renderizarPagina(); // Renderizar la primera página
+      } catch (error) {
+        console.error('Error al cargar las notificaciones:', error.message);
+      }
+    };
+  
+    const renderizarPagina = () => {
+      // Calcular el índice de inicio y fin para la página actual
+      const startIndex = (currentPage - 1) * NOTIFICATIONS_PER_PAGE;
+      const endIndex = startIndex + NOTIFICATIONS_PER_PAGE;
+      const notificacionesPagina = notificaciones.slice(startIndex, endIndex);
+  
+      // Seleccionar el contenedor de la lista
+      const notificationList = document.querySelector('.notification-list');
+      if (notificationList) {
+        // Limpiar la lista
+        notificationList.innerHTML = '';
+  
+        // Renderizar las notificaciones de la página actual
+        notificacionesPagina.forEach((notificacion) => {
+          const notificationItem = document.createElement('li');
+          notificationItem.classList.add('notification-item');
+          notificationItem.innerHTML = `
+            <div class="notification-header">${notificacion.titulo || 'Sin título'}</div>
+            <div class="notification-body">${notificacion.contenido || 'Sin contenido'}</div>
+            <div class="notification-time">${formatearFecha(notificacion.fecha_publicacion)}</div>
+          `;
+          notificationList.appendChild(notificationItem);
+        });
+  
+        // Actualizar el estado de los botones de paginación
+        actualizarBotonesPaginacion();
+      }
+    };
+  
+    const actualizarBotonesPaginacion = () => {
+      const prevButton = document.querySelector('.prev-button');
+      const nextButton = document.querySelector('.next-button');
+  
+      // Habilitar o deshabilitar los botones según la página actual
+      prevButton.disabled = currentPage === 1;
+      nextButton.disabled = currentPage * NOTIFICATIONS_PER_PAGE >= notificaciones.length;
+    };
+  
+    // Función para manejar el botón "Anterior"
+    const irPaginaAnterior = () => {
+      if (currentPage > 1) {
+        currentPage--;
+        renderizarPagina();
+      }
+    };
+  
+    // Función para manejar el botón "Siguiente"
+    const irPaginaSiguiente = () => {
+      if (currentPage * NOTIFICATIONS_PER_PAGE < notificaciones.length) {
+        currentPage++;
+        renderizarPagina();
+      }
+    };
+  
+    // Función para formatear la fecha de publicación
+    const formatearFecha = (fechaPublicacion) => {
+      const fecha = new Date(fechaPublicacion);
+      const ahora = new Date();
+      const diferencia = ahora - fecha;
+  
+      const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+      const horas = Math.floor(diferencia / (1000 * 60 * 60));
+      const minutos = Math.floor(diferencia / (1000 * 60));
+  
+      if (dias > 0) {
+        return `Hace ${dias} día(s)`;
+      } else if (horas > 0) {
+        return `Hace ${horas} hora(s)`;
+      } else {
+        return `Hace ${minutos} minuto(s)`;
+      }
+    };
+  
+    // Añadir eventos a los botones de paginación
+    document.querySelector('.prev-button').addEventListener('click', irPaginaAnterior);
+    document.querySelector('.next-button').addEventListener('click', irPaginaSiguiente);
+  
+    // Cargar las notificaciones al cargar la página
+    cargarNotificaciones();
+  });
+
+
+  
   

@@ -196,4 +196,75 @@ document.addEventListener('DOMContentLoaded', () => {
     // Inicializar la carga de eventos
     cargarEventos();
   });
+
+  document.addEventListener('DOMContentLoaded', () => {
+    // Seleccionar elementos del DOM
+    const registroBtn = document.querySelector('.registro');
+    const inicioSesionBtn = document.querySelector('.boton-inicio-sesion');
+    const menuContainer = document.querySelector('.menu-container');
+    const bienvenidaDiv = document.createElement('div'); // Crear un contenedor para el mensaje de bienvenida
+    const cerrarSesionBtn = document.createElement('button'); // Crear un botón de cerrar sesión
+    const inicioBtnFooter = document.querySelector('.menu-pie .enlace-login'); // Ajusta si el selector no coincide
+    const registroBtnFooter = document.querySelector('.menu-pie .enlace-registrarse');
+    const uneteAhoraBtn = document.querySelector('.unete-ahora');
+  
+    // Obtener los datos del usuario desde sessionStorage
+    const nombreCompleto = sessionStorage.getItem('nombre_completo');
+    const tipoUsuario = sessionStorage.getItem('tipo_usuario');
+  
+    // Si el usuario está logueado
+    if (nombreCompleto && tipoUsuario) {
+      // Crear el mensaje de bienvenida
+      bienvenidaDiv.classList.add('mensaje-bienvenida');
+      bienvenidaDiv.textContent = `Bienvenido/a, ${nombreCompleto} (${tipoUsuario})`;
+  
+      // Estilo del botón de cerrar sesión
+      cerrarSesionBtn.textContent = 'Cerrar Sesión';
+      cerrarSesionBtn.classList.add('cerrar-sesion-btn');
+      cerrarSesionBtn.style.marginLeft = '10px';
+  
+      // Añadir el mensaje y el botón al contenedor
+      const bienvenidaContainer = document.createElement('div');
+      bienvenidaContainer.classList.add('bienvenida-container');
+      bienvenidaContainer.appendChild(bienvenidaDiv);
+      bienvenidaContainer.appendChild(cerrarSesionBtn);
+  
+      menuContainer.appendChild(bienvenidaContainer);
+  
+      // Ocultar botones de "Registro" e "Iniciar Sesión"
+      if (registroBtn) registroBtn.style.display = 'none';
+      if (inicioSesionBtn) inicioSesionBtn.style.display = 'none';
+      if (inicioBtnFooter) inicioBtnFooter.style.display = 'none';
+      if (registroBtnFooter) registroBtnFooter.style.display = 'none';
+      if (uneteAhoraBtn) uneteAhoraBtn.style.display = 'none';
+    }
+  
+    // Acción del botón de cerrar sesión
+    cerrarSesionBtn.addEventListener('click', () => {
+      // Eliminar datos del sessionStorage
+      sessionStorage.clear();
+  
+      // Redirigir al usuario a la página de inicio de sesión
+      window.location.href = '../inicio/inicio.html';
+    });
+  });
+
+  // Obtener el rol y otros datos del usuario desde el sessionStorage
+const rolUsuario = sessionStorage.getItem("rol");
+
+// Seleccionar las secciones del HTML que deben mostrarse solo para usuarios Admin o cuando hay sesión activa
+const seccionGestionEventos = document.querySelector(".seccion-contenido-2");
+
+// Verificar si el usuario ha iniciado sesión
+if (!rolUsuario) {
+  // Si no hay sesión activa, ocultar la sección y redirigir al inicio de sesión
+  seccionGestionEventos.style.display = "flex";
+} else if (rolUsuario !== "Admin") {
+  // Si el usuario ha iniciado sesión pero no es admin, ocultar la sección
+  seccionGestionEventos.style.display = "none";
+} else {
+  // Mostrar la sección si el usuario es Admin
+  seccionGestionEventos.style.display = "flex";
+}
+
   

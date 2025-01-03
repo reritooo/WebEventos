@@ -152,7 +152,7 @@ document.addEventListener('DOMContentLoaded', () => {
       sessionStorage.clear();
   
       // Redirigir al usuario a la página de inicio de sesión
-      window.location.href = '../login/login.html';
+      window.location.href = '../inicio/inicio.html';
     });
   });
   

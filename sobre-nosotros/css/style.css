@@ -439,6 +439,82 @@ body {
     }
   }
 
+  /* Estilos para contenido 1 */
+
+.seccion-inicio-1 {
+  display: flex; /* Usamos flexbox para centrar */
+  justify-content: center; /* Centra horizontalmente el contenido */
+  align-items: center; /* Centra verticalmente */
+  background-color: #ffffff; /* Fondo claro */
+  padding: 50px 20px; /* Espaciado superior, inferior y lateral */
+}
+
+.contenido-1 {
+  background-color: white; /* Fondo blanco del bloque */
+  padding: 40px; /* Espaciado interno */
+  border-radius: 8px; /* Bordes redondeados */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Sombra para destacar el bloque */
+  max-width: 900px; /* Ancho máximo */
+  width: 100%; /* Adapta el ancho a su contenedor */
+  text-align: center; /* Centrar el contenido */
+  position: relative; /* Mantiene posicionamiento relativo */
+  left: 25px; /* Mantiene el desplazamiento */
+}
+
+/* Título */
+.titulo-1 {
+  color: #FF7B7B; /* Color del texto del título */
+  font-size: 24px; /* Tamaño de fuente */
+  font-family: "DM Sans", sans-serif;
+  font-weight: 500;
+  margin-bottom: 20px; /* Espaciado inferior */
+  line-height: 1.5; /* Altura de línea */
+}
+
+/* Descripción */
+.descripcion-1 {
+  color: rgba(21, 20, 56, 0.7); /* Color del texto de la descripción */
+  font-size: 16px;
+  font-family: "DM Sans", sans-serif;
+  font-weight: 400;
+  line-height: 1.8; /* Altura de línea */
+}
+
+/* Responsividad */
+@media (max-width: 768px) {
+  .seccion-inicio-1 {
+    padding: 40px 15px; /* Reduce el padding en pantallas medianas */
+  }
+
+  .contenido-1 {
+    left: 0; /* Elimina el desplazamiento lateral en pantallas pequeñas */
+    padding: 30px; /* Reduce el padding interno */
+  }
+
+  .titulo-1 {
+    font-size: 20px; /* Reduce el tamaño del título */
+  }
+
+  .descripcion-1 {
+    font-size: 14px; /* Reduce el tamaño de fuente */
+  }
+}
+
+@media (max-width: 480px) {
+  .contenido-1 {
+    padding: 20px; /* Reduce aún más el padding interno */
+    max-width: 100%; /* Asegura que ocupe todo el ancho disponible */
+  }
+
+  .titulo-1 {
+    font-size: 18px; /* Ajusta el tamaño del título */
+  }
+
+  .descripcion-1 {
+    font-size: 12px; /* Ajusta el tamaño de la descripción */
+  }
+}
+
   /* Contenedor contenido 2 */
 .seccion-contenido-2 {
   display: flex; /* Utilizamos flexbox */

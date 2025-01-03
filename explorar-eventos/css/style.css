@@ -144,6 +144,38 @@ body {
     text-decoration: underline;
   }
   
+  /* Estilo del mensaje de bienvenida */
+.mensaje-bienvenida {
+  font-size: 16px;
+  font-weight: bold;
+  color: #FF7B7B;
+  margin-right: 10px;
+}
+
+/* Estilo del contenedor de bienvenida */
+.bienvenida-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+/* Botón de cerrar sesión */
+.cerrar-sesion-btn {
+  background-color: #FF7B7B;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.cerrar-sesion-btn:hover {
+  background-color: #e06666;
+}
   /* Responsividad */
   @media (max-width: 768px) {
     .menu-container {
@@ -303,33 +335,26 @@ body {
   text-transform: uppercase;
 }
 
-.navegacion-eventos {
+.control-navegacion {
   display: flex;
-  justify-content: center;
-  margin-top: 20px;
+  justify-content: space-between;
+  margin: 10px 0;
 }
 
 .flecha {
-  background-color: #ff6f6f;
-  color: #fff;
+  background-color: #FF7B7B;
+  color: white;
   border: none;
   padding: 10px 20px;
-  font-size: 1rem;
   border-radius: 5px;
-  margin: 0 10px;
   cursor: pointer;
-  transition: background-color 0.3s ease;
+  font-size: 16px;
 }
 
 .flecha:disabled {
-  background-color: #ccc;
+  background-color: #cccccc;
   cursor: not-allowed;
 }
-
-.flecha:hover:not(:disabled) {
-  background-color: #ff4c4c;
-}
-
 /* Título */
 .titulo-eventos {
   font-size: 32px;
@@ -820,6 +845,8 @@ body {
     outline: none; /* Sin borde de enfoque */
     box-shadow: 0 0 0 3px rgba(255, 111, 97, 0.5); /* Resaltado con sombra */
 }
+
+
   
   /* Media query para pantallas pequeñas */
   @media (max-width: 768px) {

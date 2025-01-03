@@ -30,28 +30,20 @@
 </header>
 
 <section>
-    <div class="notification-panel">
-        <button class="back-button" onclick="history.back()">Volver</button>
-        <h1 class="panel-title">Centro de Notificaciones</h1>
-        <ul class="notification-list">
-          <li class="notification-item">
-            <div class="notification-header">Evento Creado</div>
-            <div class="notification-body">Se ha añadido un nuevo evento: "Concierto de Jazz".</div>
-            <div class="notification-time">Hace 2 horas</div>
-          </li>
-          <li class="notification-item">
-            <div class="notification-header">Evento Modificado</div>
-            <div class="notification-body">El horario del evento "Cine al Aire Libre" ha sido actualizado.</div>
-            <div class="notification-time">Hace 1 día</div>
-          </li>
-          <li class="notification-item">
-            <div class="notification-header">Evento Eliminado</div>
-            <div class="notification-body">El evento "Taller de Pintura" ha sido cancelado.</div>
-            <div class="notification-time">Hace 3 días</div>
-          </li>
-        </ul>
-      </div>    
+  <div class="notification-panel">
+    <button class="back-button" onclick="history.back()">Volver</button>
+    <h1 class="panel-title">Centro de Notificaciones</h1>
+    <ul class="notification-list">
+      <!-- Las notificaciones se cargarán dinámicamente aquí -->
+    </ul>
+    <div class="pagination">
+      <button class="prev-button" disabled>&laquo; Anterior</button>
+      <button class="next-button">Siguiente &raquo;</button>
+    </div>
+  </div>
 </section>
+
+
   
 
 <!-- Footer -->
