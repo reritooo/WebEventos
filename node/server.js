@@ -194,7 +194,7 @@ app.get('/usuarios-admin', (req, res) => {
     });
 });
 
-// Endpoint para añadir eventos a la base de datos
+// Endpoint para añadir eventos y crear notificación automáticamente
 app.post('/anadir-evento', (req, res) => {
     const {
         titulo,
@@ -222,13 +222,13 @@ app.post('/anadir-evento', (req, res) => {
     }
 
     // Consulta SQL para insertar un evento
-    const query = `
+    const queryEvento = `
         INSERT INTO eventos (titulo, imagen, descripcion, publico_objetivo, fecha, hora, ubicacion, id_categoria, estado, organizador, qr_registro)
         VALUES (?, NULL, ?, ?, ?, ?, ?, ?, 'pendiente', ?, NULL)
     `;
 
     db.query(
-        query,
+        queryEvento,
         [
             titulo,
             descripcion,
@@ -239,15 +239,43 @@ app.post('/anadir-evento', (req, res) => {
             id_categoria,
             organizador
         ],
-        (err, result) => {
+        (err, resultEvento) => {
             if (err) {
                 console.error('Error al insertar el evento:', err);
                 return res.status(500).json({ mensaje: 'Error al añadir el evento' });
             }
-            res.status(201).json({ mensaje: 'Evento añadido con éxito', id_evento: result.insertId });
+
+            const idEvento = resultEvento.insertId;
+
+            // Crear notificación asociada al evento
+            const queryNotificacion = `
+                INSERT INTO notificaciones (id_evento, id_usuario, contenido, fecha_publicacion, titulo)
+                VALUES (?, ?, ?, NOW(), ?)
+            `;
+
+            const contenido = `Se ha añadido un nuevo evento: "${titulo}"`;
+            const tituloNotificacion = 'Evento Creado';
+
+            db.query(
+                queryNotificacion,
+                [idEvento, organizador, contenido, tituloNotificacion],
+                (err, resultNotificacion) => {
+                    if (err) {
+                        console.error('Error al insertar la notificación:', err);
+                        return res.status(500).json({ mensaje: 'Error al añadir la notificación' });
+                    }
+
+                    res.status(201).json({
+                        mensaje: 'Evento y notificación añadidos con éxito',
+                        id_evento: idEvento,
+                        id_notificacion: resultNotificacion.insertId
+                    });
+                }
+            );
         }
     );
 });
+
 
 // Endpoint para seleccionar los titulos de los eventos
 app.get('/titulos-eventos', (req, res) => {
@@ -276,6 +304,132 @@ app.get('/fechas-eventos', (req, res) => {
         res.status(200).json(results);
     });
 });
+
+
+// Endpoint para obtener la información completa de un evento por título
+app.get('/evento-por-titulo', (req, res) => {
+    const { titulo } = req.query;
+
+    // Validación de parámetros
+    if (!titulo) {
+        return res.status(400).json({ mensaje: 'El título del evento es obligatorio' });
+    }
+
+    // Consulta SQL para obtener el evento por título
+    const query = `
+        SELECT 
+            e.id_evento, 
+            e.titulo, 
+            e.imagen, 
+            e.descripcion, 
+            e.publico_objetivo, 
+            e.fecha, 
+            e.hora, 
+            e.ubicacion, 
+            e.estado, 
+            e.id_categoria, 
+            e.organizador, 
+            c.nombre_categoria, 
+            u.nombre_usuario, 
+            e.qr_registro
+        FROM eventos AS e
+        JOIN categorias AS c ON e.id_categoria = c.id_categoria
+        JOIN usuarios AS u ON e.organizador = u.id_usuario
+        WHERE e.titulo = ?
+    `;
+
+    db.query(query, [titulo], (err, results) => {
+        if (err) {
+            console.error('Error al obtener el evento:', err);
+            return res.status(500).json({ mensaje: 'Error al obtener la información del evento' });
+        }
+
+        if (results.length === 0) {
+            return res.status(404).json({ mensaje: 'Evento no encontrado' });
+        }
+
+        // Devolver los IDs y también los nombres para referencia si se necesitan
+        const evento = results[0];
+        res.status(200).json({
+            id_evento: evento.id_evento,
+            titulo: evento.titulo,
+            imagen: evento.imagen,
+            descripcion: evento.descripcion,
+            publico_objetivo: evento.publico_objetivo,
+            fecha: evento.fecha,
+            hora: evento.hora,
+            ubicacion: evento.ubicacion,
+            estado: evento.estado,
+            id_categoria: evento.id_categoria, // Devuelve el ID de la categoría
+            id_organizador: evento.organizador, // Devuelve el ID del organizador
+            nombre_categoria: evento.nombre_categoria,
+            nombre_organizador: evento.nombre_usuario,
+            qr_registro: evento.qr_registro
+        });
+    });
+});
+
+
+// Endpoint para modificar un evento existente por título
+app.put('/modificar-evento', (req, res) => {
+    const {
+        titulo,
+        descripcion,
+        publico_objetivo,
+        fecha,
+        hora,
+        ubicacion,
+        id_categoria,
+        organizador
+    } = req.body;
+
+    // Validación de campos obligatorios
+    if (
+        !titulo ||
+        !descripcion ||
+        !publico_objetivo ||
+        !fecha ||
+        !hora ||
+        !ubicacion ||
+        !id_categoria ||
+        !organizador
+    ) {
+        return res.status(400).json({ mensaje: 'Todos los campos son obligatorios para modificar el evento' });
+    }
+
+    // Consulta SQL para actualizar el evento basado en el título
+    const query = `
+        UPDATE eventos
+        SET 
+            descripcion = ?,
+            publico_objetivo = ?,
+            fecha = ?,
+            hora = ?,
+            ubicacion = ?,
+            id_categoria = ?,
+            organizador = ?
+        WHERE titulo = ?
+    `;
+
+    db.query(
+        query,
+        [descripcion, publico_objetivo, fecha, hora, ubicacion, id_categoria, organizador, titulo],
+        (err, result) => {
+            if (err) {
+                console.error('Error al modificar el evento:', err);
+                return res.status(500).json({ mensaje: 'Error al modificar el evento' });
+            }
+
+            if (result.affectedRows === 0) {
+                return res.status(404).json({ mensaje: 'Evento no encontrado' });
+            }
+
+            res.status(200).json({ mensaje: 'Evento modificado correctamente' });
+        }
+    );
+});
+
+
 
 // Endpoint para obtener todas las notificaciones
 app.get('/notificaciones', (req, res) => {
