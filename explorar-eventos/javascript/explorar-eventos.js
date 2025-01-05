@@ -105,21 +105,62 @@ document.addEventListener('DOMContentLoaded', () => {
 
     //Botones gestionar eventos
 
+    const verificarSesion = (rolRequerido, redirectUrl) => {
+      const rolUsuario = sessionStorage.getItem('rol'); // Obtener el rol del usuario
+      if (!rolUsuario) {
+        Swal.fire({
+          icon: 'warning',
+          title: 'Acceso Restringido',
+          text: 'Debe iniciar sesión (con un rol de administrador) para acceder a esta funcionalidad.',
+          showCancelButton: true,
+          confirmButtonText: 'Iniciar Sesión',
+          cancelButtonText: 'No Iniciar',
+          confirmButtonColor: '#FF6B6B',
+          cancelButtonColor: '#B0BEC5',
+        }).then((result) => {
+          if (result.isConfirmed) {
+            window.location.href = '../login/login.html'; // Redirige al login si elige "Iniciar Sesión"
+          } else {
+            Swal.fire({
+              icon: 'info',
+              title: 'Continuar sin Iniciar Sesión',
+              text: 'Puedes explorar otras secciones, pero algunas funcionalidades estarán restringidas.',
+              confirmButtonText: 'Entendido',
+              confirmButtonColor: '#FF6B6B',
+            });
+          }
+        });
+        return false;
+      }
+      if (rolRequerido && rolUsuario !== rolRequerido) {
+        Swal.fire({
+          icon: 'error',
+          title: 'Permiso Denegado',
+          text: 'No tiene permisos para acceder a esta funcionalidad.',
+          confirmButtonText: 'Entendido',
+          confirmButtonColor: '#FF6B6B',
+        });
+        return false;
+      }
+      window.location.href = redirectUrl; // Redirige si cumple con los requisitos
+    };
+    
+
     if (BtnAnadir) {
       BtnAnadir.addEventListener('click', () => {
-        window.location.href = '../anadir-evento/anadir-evento.html';
+        verificarSesion('Admin', '../anadir-evento/anadir-evento.html');
       });
     }
-
-    if (BtnEliminar) {
-      BtnEliminar.addEventListener('click', () => {
-        window.location.href = '../eliminar-evento/eliminar-evento.html';
-      });
-    }
-
+    
     if (BtnModificar) {
       BtnModificar.addEventListener('click', () => {
-        window.location.href = '../modificar-evento/modificar-evento.html';
+        verificarSesion('Admin', '../modificar-evento/modificar-evento.html');
+      });
+    }
+    
+    if (BtnEliminar) {
+      BtnEliminar.addEventListener('click', () => {
+        verificarSesion('Admin', '../eliminar-evento/eliminar-evento.html');
       });
     }
   });
@@ -132,6 +173,40 @@ document.addEventListener('DOMContentLoaded', () => {
     const listaEventos = document.querySelector('.lista-eventos');
     const flechaIzquierda = document.getElementById('flecha-izquierda');
     const flechaDerecha = document.getElementById('flecha-derecha');
+
+      // Función para verificar si hay sesión activa
+  const verificarSesionParaDetalles = () => {
+    const rolUsuario = sessionStorage.getItem('rol'); // Obtener el rol del usuario
+    if (!rolUsuario) {
+      Swal.fire({
+        icon: 'warning',
+        title: 'Acceso Restringido',
+        text: 'Debe iniciar sesión para ver los detalles de este evento.',
+        showCancelButton: true,
+        confirmButtonText: 'Iniciar Sesión',
+        cancelButtonText: 'No Iniciar',
+        confirmButtonColor: '#FF6B6B',
+        cancelButtonColor: '#B0BEC5',
+      }).then((result) => {
+        if (result.isConfirmed) {
+          // Redirige al login si elige "Iniciar Sesión"
+          window.location.href = '../login/login.html';
+        } else {
+          // Mostrar una alerta informativa si elige "No Iniciar"
+          Swal.fire({
+            icon: 'info',
+            title: 'Continuar sin Iniciar Sesión',
+            text: 'Puedes explorar otras secciones, pero no podrás acceder a los detalles de los eventos.',
+            confirmButtonText: 'Entendido',
+            confirmButtonColor: '#FF6B6B',
+          });
+        }
+      });
+      return false; // Detener la acción del clic
+    }
+    return true; // Continuar si hay sesión activa
+  };
+
   
     // Función para renderizar una página de eventos
     const renderizarEventos = () => {
@@ -152,9 +227,11 @@ document.addEventListener('DOMContentLoaded', () => {
   
         // Agregar manejador de clic para redirigir y guardar el título en sessionStorage
         eventoDiv.addEventListener('click', () => {
-          sessionStorage.setItem('tituloEvento', evento.titulo); // Guardar el título del evento
-          window.location.href = `../detalles-eventos/detalles-eventos.html`; // Redirigir
-        });
+          if (verificarSesionParaDetalles()) {
+            sessionStorage.setItem('tituloEvento', evento.titulo); // Guardar el título del evento
+            window.location.href = `../detalles-eventos/detalles-eventos.html`; // Redirigir
+          }
+        });;
   
         listaEventos.appendChild(eventoDiv);
       });

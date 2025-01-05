@@ -18,13 +18,34 @@ function asignarEventoClickADias() {
     const eventos = JSON.parse(sessionStorage.getItem('eventos')) || []; // Recuperamos eventos guardados
     const diasConEventos = document.querySelectorAll('.calendar-grid .evento-dia'); // Días resaltados
 
-    diasConEventos.forEach((dia, index) => {
+    diasConEventos.forEach((dia) => {
         const fechaDia = dia.dataset.fecha; // Recuperamos la fecha asignada como dataset
         const evento = eventos.find(evento => new Date(evento.fecha).toLocaleDateString('en-CA') === fechaDia);
 
         if (evento) {
             dia.style.cursor = 'pointer'; // Indicamos que el día es clicable
-            dia.addEventListener('click', () => {
+            dia.addEventListener('click', async () => {
+                // Verificar si el usuario ha iniciado sesión
+                const rolUsuario = sessionStorage.getItem('rol');
+                if (!rolUsuario) {
+                    // Mostrar alerta si no hay sesión activa
+                    await Swal.fire({
+                        icon: 'warning',
+                        title: 'Acceso Restringido',
+                        text: 'Debe iniciar sesión para ver los detalles de este evento.',
+                        showCancelButton: true,
+                        confirmButtonText: 'Iniciar Sesión',
+                        cancelButtonText: 'Cancelar',
+                        confirmButtonColor: '#FF6B6B',
+                        cancelButtonColor: '#B0BEC5',
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            window.location.href = '../login/login.html'; // Redirige al login
+                        }
+                    });
+                    return; // Salir de la función si no hay sesión
+                }
+
                 // Guardar título y fecha en sessionStorage
                 sessionStorage.setItem('tituloEvento', evento.titulo);
                 sessionStorage.setItem('fechaEvento', fechaDia);

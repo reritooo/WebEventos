@@ -13,7 +13,7 @@ async function obtenerFechasEventos() {
     }
 }
 
-// Función para resaltar los días con eventos en el calendario semanal
+// Función para resaltar los días con eventos en el calendario semanal y asignar eventos de clic
 function resaltarDiasConEventosSemana() {
     const eventos = JSON.parse(sessionStorage.getItem('eventos')) || []; // Recuperar eventos
     const diasSemana = document.querySelectorAll('.week-days .day'); // Seleccionar los días renderizados en el calendario semanal
@@ -25,6 +25,38 @@ function resaltarDiasConEventosSemana() {
         if (evento) {
             dia.classList.add('evento-dia'); // Resalta el día
             dia.title = evento.titulo; // Añade el título del evento como tooltip
+            dia.style.cursor = 'pointer'; // Hacer el día clicable
+
+            // Asignar evento de clic
+            dia.addEventListener('click', async () => {
+                // Verificar si el usuario ha iniciado sesión
+                const rolUsuario = sessionStorage.getItem('rol');
+                if (!rolUsuario) {
+                    // Mostrar alerta si no hay sesión activa
+                    await Swal.fire({
+                        icon: 'warning',
+                        title: 'Acceso Restringido',
+                        text: 'Debe iniciar sesión para ver los detalles de este evento.',
+                        showCancelButton: true,
+                        confirmButtonText: 'Iniciar Sesión',
+                        cancelButtonText: 'Cancelar',
+                        confirmButtonColor: '#FF6B6B',
+                        cancelButtonColor: '#B0BEC5',
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            window.location.href = '../login/login.html'; // Redirige al login
+                        }
+                    });
+                    return; // Salir de la función si no hay sesión
+                }
+
+                // Guardar título y fecha en sessionStorage
+                sessionStorage.setItem('tituloEvento', evento.titulo);
+                sessionStorage.setItem('fechaEvento', fechaDia);
+
+                // Redirigir a la página de detalles del evento
+                window.location.href = '../detalles-eventos/detalles-eventos.html';
+            });
         }
     });
 }
