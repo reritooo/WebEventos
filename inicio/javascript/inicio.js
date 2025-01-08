@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const explorarEventosBtn = document.querySelector('.explorar-eventos');
   const BtnEventosImportantes = document.querySelector('.Eventos-Importantes');
   const BtnNotificaciones = document.querySelector('.Notificaciones');
+  const BtnSolicitudes_Admin = document.querySelector('.Solicitudes');
 
   //Botones Eventos
   const BtnAnadir = document.querySelector('.btn-ir-anadir');
@@ -51,7 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
     BtnNotificaciones.addEventListener('click', () => {
       window.location.href = '../notificaciones/notificaciones.html';
     });
-  }
+  } 
 
   if (equipoBtn) {
     equipoBtn.addEventListener('click', () => {
@@ -79,13 +80,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
   //Botones gestionar eventos
 
-  const verificarSesion = (rolRequerido, redirectUrl) => {
+  const verificarSesion = (rolesPermitidos, redirectUrl) => {
     const rolUsuario = sessionStorage.getItem('rol'); // Obtener el rol del usuario
+    
     if (!rolUsuario) {
       Swal.fire({
         icon: 'warning',
         title: 'Acceso Restringido',
-        text: 'Debe iniciar sesión (con un rol de administrador) para acceder a esta funcionalidad.',
+        text: 'Debe iniciar sesión para acceder a esta funcionalidad.',
         showCancelButton: true,
         confirmButtonText: 'Iniciar Sesión',
         cancelButtonText: 'No Iniciar',
@@ -106,7 +108,9 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       return false;
     }
-    if (rolRequerido && rolUsuario !== rolRequerido) {
+  
+    // Verificar si el rol del usuario está en los roles permitidos
+    if (!rolesPermitidos.includes(rolUsuario)) {
       Swal.fire({
         icon: 'error',
         title: 'Permiso Denegado',
@@ -116,28 +120,40 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       return false;
     }
-    window.location.href = redirectUrl; // Redirige si cumple con los requisitos
+  
+    // Redirige si cumple con los requisitos
+    window.location.href = redirectUrl;
   };
+
+  if (BtnSolicitudes_Admin) {
+    BtnSolicitudes_Admin.addEventListener('click', () => {
+      verificarSesion(['Admin'], '../solicitudes-admin/Solicitudes-admin.html');
+    });
+  }
   
-  
-  
+  // Botón Añadir - Permite acceso a Admin y User
   if (BtnAnadir) {
     BtnAnadir.addEventListener('click', () => {
-      verificarSesion('Admin', '../anadir-evento/anadir-evento.html');
+      verificarSesion(['Admin', 'User'], '../anadir-evento/anadir-evento.html');
     });
   }
   
+  // Botón Modificar - Permite acceso a Admin y User
   if (BtnModificar) {
     BtnModificar.addEventListener('click', () => {
-      verificarSesion('Admin', '../modificar-evento/modificar-evento.html');
+      verificarSesion(['Admin', 'User'], '../modificar-evento/modificar-evento.html');
     });
   }
   
+  // Botón Eliminar - Solo Admin
   if (BtnEliminar) {
     BtnEliminar.addEventListener('click', () => {
-      verificarSesion('Admin', '../eliminar-evento/eliminar-evento.html');
+      verificarSesion(['Admin'], '../eliminar-evento/eliminar-evento.html');
     });
   }
+
+
+  
   
 
   // Botones del footer
@@ -186,12 +202,13 @@ document.addEventListener('DOMContentLoaded', () => {
   // Obtener los datos del usuario desde sessionStorage
   const nombreCompleto = sessionStorage.getItem('nombre_completo');
   const tipoUsuario = sessionStorage.getItem('tipo_usuario');
+  const rol = sessionStorage.getItem('rol')
 
   // Si el usuario está logueado
   if (nombreCompleto && tipoUsuario) {
     // Crear el mensaje de bienvenida
     bienvenidaDiv.classList.add('mensaje-bienvenida');
-    bienvenidaDiv.textContent = `Bienvenido/a, ${nombreCompleto} (${tipoUsuario})`;
+    bienvenidaDiv.textContent = `Bienvenido/a, ${nombreCompleto} (${tipoUsuario}) (${rol})`;
 
     // Estilo del botón de cerrar sesión
     cerrarSesionBtn.textContent = 'Cerrar Sesión';
@@ -364,19 +381,27 @@ setInterval(cambiarImagen, 5000);
 // Obtener el rol y otros datos del usuario desde el sessionStorage
 const rolUsuario = sessionStorage.getItem("rol");
 
-// Seleccionar las secciones del HTML que deben mostrarse solo para usuarios Admin o cuando hay sesión activa
+// Seleccionar las secciones del HTML que deben mostrarse
 const seccionGestionEventos = document.querySelector(".seccion-contenido-2");
+const btnIrEliminar = document.querySelector(".btn-ir-eliminar"); // Botón para eliminar eventos
 
 // Verificar si el usuario ha iniciado sesión
 if (!rolUsuario) {
-  // Si no hay sesión activa, ocultar la sección y redirigir al inicio de sesión
-  seccionGestionEventos.style.display = "flex";
-} else if (rolUsuario !== "Admin") {
-  // Si el usuario ha iniciado sesión pero no es admin, ocultar la sección
+  // Si no hay sesión activa, ocultar la sección
   seccionGestionEventos.style.display = "none";
-} else {
-  // Mostrar la sección si el usuario es Admin
+} else if (rolUsuario === "User") {
+  // Si el usuario tiene rol "User", mostrar la sección pero ocultar el botón de eliminar
   seccionGestionEventos.style.display = "flex";
+  if (btnIrEliminar) {
+    btnIrEliminar.parentElement.style.display = "none"; // Ocultar la opción de eliminar
+  }
+} else if (rolUsuario === "Admin") {
+  // Si el usuario es Admin, mostrar toda la sección
+  seccionGestionEventos.style.display = "flex";
+} else {
+  // Si el rol no está reconocido, ocultar la sección
+  seccionGestionEventos.style.display = "none";
 }
+
 
 

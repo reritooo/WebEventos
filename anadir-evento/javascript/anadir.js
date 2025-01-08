@@ -35,12 +35,14 @@ async function cargarOrganizadores() {
     }
 }
 
-//Realizamos las funciones para vaciar campos y enviar datos.
 document.addEventListener("DOMContentLoaded", function () {
     const formulario = document.querySelector(".formulario-anadir");
     const botonAñadir = document.querySelector(".boton-anadir");
+    const rolUsuario = sessionStorage.getItem("rol"); // Obtener el rol del usuario desde el sessionStorage
+    const nombreDemandante = sessionStorage.getItem("nombre_completo"); // Nombre del usuario desde sessionStorage
+    const titulacionDemandante = sessionStorage.getItem("titulacion"); // Titulación del usuario desde sessionStorage
 
-    // Función para validar campos vacíos y evitar que podamos mandar alguna variable de manera vacia
+    // Función para validar campos vacíos
     function validarCampos() {
         const titulo = document.querySelector(".grupo-titulo input").value.trim();
         const descripcion = document.querySelector(".grupo-descripcion textarea").value.trim();
@@ -51,10 +53,17 @@ document.addEventListener("DOMContentLoaded", function () {
         const idCategoria = document.querySelector(".grupo-categoria select").value;
         const idOrganizador = document.querySelector(".grupo-organizador select").value;
 
-        if (!titulo || !descripcion || !publicoObjetivo || !fecha || !hora || !ubicacion || !idCategoria || !idOrganizador) {
+        if (!titulo || !descripcion || !publicoObjetivo || !fecha || !hora || !ubicacion || !idCategoria) {
             alert("Por favor, completa todos los campos antes de continuar.");
             return false;
         }
+
+        // Validar que el campo organizador solo sea obligatorio para administradores
+        if (rolUsuario === "Admin" && !idOrganizador) {
+            alert("Por favor, selecciona un organizador.");
+            return false;
+        }
+
         return true;
     }
 
@@ -69,6 +78,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const idCategoria = document.querySelector(".grupo-categoria select").value;
         const idOrganizador = document.querySelector(".grupo-organizador select").value;
 
+        // Preparar los datos
         const evento = {
             titulo,
             descripcion,
@@ -77,12 +87,25 @@ document.addEventListener("DOMContentLoaded", function () {
             hora,
             ubicacion,
             id_categoria: idCategoria,
-            organizador: idOrganizador
         };
+
+        // Si el usuario es "Admin", enviar directamente como evento
+        if (rolUsuario === "Admin") {
+            evento.organizador = idOrganizador; // Añadir organizador para eventos
+        } else {
+            // Si el usuario es "User", añadir los campos específicos para solicitudes
+            evento.id_usuario = idOrganizador; // id del demandante
+            evento.nombre_demandante = nombreDemandante;
+            evento.titulacion_demandante = titulacionDemandante;
+        }
+
+        // Determinar el endpoint según el rol
+        const endpoint =
+            rolUsuario === "Admin" ? "http://localhost:3000/anadir-evento" : "http://localhost:3000/anadir-solicitud-evento";
 
         // Usamos el endpoint del server para enviar los datos a la BBDD
         try {
-            const response = await fetch('http://localhost:3000/anadir-evento', {
+            const response = await fetch(endpoint, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -92,15 +115,36 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const data = await response.json();
             if (response.ok) {
-                alert("Evento añadido correctamente.");
-                window.location.href = '../inicio/inicio.html';
-
+                // Mensaje bonito con SweetAlert2
+                Swal.fire({
+                    icon: 'success',
+                    title: rolUsuario === "User" ? '¡Solicitud enviada!' : '¡Evento añadido!',
+                    text: rolUsuario === "User"
+                        ? 'Tu solicitud de evento ha sido enviada correctamente. Un administrador la gestionará.'
+                        : 'El evento ha sido añadido correctamente al sistema.',
+                    confirmButtonText: 'Entendido',
+                    confirmButtonColor: '#FF6B6B',
+                }).then(() => {
+                    window.location.href = '../inicio/inicio.html';
+                });
             } else {
-                alert(`Error al añadir el evento: ${data.mensaje}`);
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: `Error al procesar la solicitud: ${data.mensaje}`,
+                    confirmButtonText: 'Entendido',
+                    confirmButtonColor: '#FF6B6B',
+                });
             }
         } catch (error) {
-            console.error('Error al enviar el evento:', error);
-            alert("Error al conectar con el servidor.");
+            console.error('Error al enviar la solicitud:', error);
+            Swal.fire({
+                icon: 'error',
+                title: 'Error de conexión',
+                text: 'No se pudo conectar con el servidor. Inténtalo de nuevo más tarde.',
+                confirmButtonText: 'Entendido',
+                confirmButtonColor: '#FF6B6B',
+            });
         }
     }
 
@@ -112,7 +156,9 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
-    // Llamamos a las dos funciones llamadas previamente
+    // Llamamos a las funciones de cargar categorías y organizadores
     cargarCategorias();
     cargarOrganizadores();
 });
+
+

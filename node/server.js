@@ -276,6 +276,98 @@ app.post('/anadir-evento', (req, res) => {
     );
 });
 
+// Endpoint para añadir solicitudes de eventos y crear notificación automáticamente
+app.post('/anadir-solicitud-evento', (req, res) => {
+    const {
+        titulo,
+        descripcion,
+        publico_objetivo,
+        fecha,
+        hora,
+        ubicacion,
+        id_categoria,
+        id_usuario, // Usuario que está haciendo la solicitud
+        nombre_demandante, // Nuevo campo
+        titulacion_demandante // Nuevo campo
+    } = req.body;
+
+    // Validación de campos obligatorios
+    if (
+        !titulo ||
+        !descripcion ||
+        !publico_objetivo ||
+        !fecha ||
+        !hora ||
+        !ubicacion ||
+        !id_categoria ||
+        !id_usuario ||
+        !nombre_demandante
+    ) {
+        return res.status(400).json({ mensaje: 'Todos los campos obligatorios deben ser completados' });
+    }
+
+    // Consulta SQL para insertar una solicitud de evento
+    const querySolicitud = `
+        INSERT INTO solicitudes_eventos 
+        (titulo, imagen, descripcion, publico_objetivo, fecha, hora, ubicacion, id_categoria, estado_solicitud, id_usuario, nombre_demandante, titulacion_demandante, fecha_solicitud)
+        VALUES (?, NULL, ?, ?, ?, ?, ?, ?, 'pendiente', ?, ?, ?, NOW())
+    `;
+
+    db.query(
+        querySolicitud,
+        [
+            titulo,
+            descripcion,
+            publico_objetivo,
+            fecha,
+            hora,
+            ubicacion,
+            id_categoria,
+            id_usuario,
+            nombre_demandante,
+            titulacion_demandante || null // Acepta NULL si no se proporciona titulación
+        ],
+        (err, resultSolicitud) => {
+            if (err) {
+                console.error('Error al insertar la solicitud de evento:', err);
+                return res.status(500).json({ mensaje: 'Error al añadir la solicitud de evento' });
+            }
+
+            const idSolicitud = resultSolicitud.insertId;
+
+            // Crear notificación asociada a la solicitud
+            const queryNotificacion = `
+                INSERT INTO notificaciones (id_evento, id_usuario, contenido, fecha_publicacion, titulo)
+                VALUES (NULL, ?, ?, NOW(), ?)
+            `;
+
+            const contenido = `Se ha creado una nueva solicitud de evento: "${titulo}" por ${nombre_demandante}`;
+            const tituloNotificacion = 'Solicitud Creada';
+
+            db.query(
+                queryNotificacion,
+                [id_usuario, contenido, tituloNotificacion],
+                (err, resultNotificacion) => {
+                    if (err) {
+                        console.error('Error al insertar la notificación:', err);
+                        return res.status(500).json({ mensaje: 'Error al añadir la notificación' });
+                    }
+
+                    res.status(201).json({
+                        mensaje: 'Solicitud de evento y notificación añadidas con éxito',
+                        id_solicitud: idSolicitud,
+                        id_notificacion: resultNotificacion.insertId
+                    });
+                }
+            );
+        }
+    );
+});
+
+
+
+
+
 
 // Endpoint para seleccionar los titulos de los eventos
 app.get('/titulos-eventos', (req, res) => {
@@ -453,6 +545,141 @@ app.get('/notificaciones', (req, res) => {
         res.status(200).json(results);
     });
 });
+
+
+// Endpoint para obtener todas las solicitudes de eventos
+app.get('/solicitudes-eventos', (req, res) => {
+    // Consulta SQL para obtener todas las solicitudes con sus detalles
+    const query = `
+        SELECT 
+            s.id_solicitud,
+            s.titulo,
+            s.descripcion,
+            s.publico_objetivo,
+            s.fecha,
+            s.hora,
+            s.ubicacion,
+            s.id_categoria,
+            c.nombre_categoria AS categoria,
+            s.estado_solicitud,
+            s.nombre_demandante,
+            s.titulacion_demandante,
+            s.fecha_solicitud
+        FROM solicitudes_eventos s
+        LEFT JOIN categorias c ON s.id_categoria = c.id_categoria
+        ORDER BY s.fecha_solicitud DESC
+    `;
+
+    db.query(query, (err, results) => {
+        if (err) {
+            console.error('Error al obtener las solicitudes de eventos:', err);
+            return res.status(500).json({ mensaje: 'Error al obtener las solicitudes de eventos' });
+        }
+
+        res.status(200).json(results);
+    });
+});
+
+
+// Endpoint para actualizar el estado de una solicitud
+app.put('/actualizar-solicitud/:id', (req, res) => {
+    const { id } = req.params; // ID de la solicitud
+    const { estado_solicitud } = req.body; // Nuevo estado (aceptado o rechazado)
+
+    // Validar que el estado sea válido
+    if (!['aprobado', 'rechazado'].includes(estado_solicitud)) {
+        return res.status(400).json({ mensaje: 'Estado no válido' });
+    }
+
+    // Consulta SQL para actualizar el estado de la solicitud
+    const query = `UPDATE solicitudes_eventos SET estado_solicitud = ? WHERE id_solicitud = ?`;
+
+    db.query(query, [estado_solicitud, id], (err, result) => {
+        if (err) {
+            console.error('Error al actualizar el estado de la solicitud:', err);
+            return res.status(500).json({ mensaje: 'Error al actualizar la solicitud' });
+        }
+
+        if (result.affectedRows === 0) {
+            return res.status(404).json({ mensaje: 'Solicitud no encontrada' });
+        }
+
+        res.status(200).json({ mensaje: 'Estado de la solicitud actualizado con éxito' });
+    });
+});
+
+// Endpoint para aprobar una solicitud y crear un evento
+app.put('/aprobar-solicitud/:id', (req, res) => {
+    const { id } = req.params; // ID de la solicitud
+
+    // Consulta para obtener los datos de la solicitud
+    const queryObtenerSolicitud = `
+        SELECT 
+            titulo, descripcion, publico_objetivo, fecha, hora, ubicacion, id_categoria, id_usuario AS organizador 
+        FROM solicitudes_eventos 
+        WHERE id_solicitud = ?
+    `;
+
+    db.query(queryObtenerSolicitud, [id], (err, resultados) => {
+        if (err) {
+            console.error('Error al obtener la solicitud:', err);
+            return res.status(500).json({ mensaje: 'Error al obtener la solicitud' });
+        }
+
+        if (resultados.length === 0) {
+            return res.status(404).json({ mensaje: 'Solicitud no encontrada' });
+        }
+
+        const solicitud = resultados[0]; // Datos de la solicitud
+        const qr = ''
+
+        // Consulta para insertar en la tabla eventos
+        const queryInsertarEvento = `
+            INSERT INTO eventos (titulo, descripcion, imagen, publico_objetivo, fecha, hora, ubicacion, id_categoria, estado, organizador, qr_registro)
+            VALUES (?, ?, 'logo_uem.png', ?, ?, ?, ?, ?, 'aprobado', ?, 'https://universidadeuropea.com/eventos/')
+        `;
+
+        db.query(
+            queryInsertarEvento,
+            [
+                solicitud.titulo,
+                solicitud.descripcion,
+                solicitud.publico_objetivo,
+                solicitud.fecha,
+                solicitud.hora,
+                solicitud.ubicacion,
+                solicitud.id_categoria,
+                solicitud.organizador,
+            ],
+            (errInsert, resultadoInsert) => {
+                if (errInsert) {
+                    console.error('Error al insertar en la tabla eventos:', errInsert);
+                    return res.status(500).json({ mensaje: 'Error al crear el evento' });
+                }
+
+                // Actualizar el estado de la solicitud a 'aprobado'
+                const queryActualizarSolicitud = `
+                    UPDATE solicitudes_eventos 
+                    SET estado_solicitud = 'aprobado' 
+                    WHERE id_solicitud = ?
+                `;
+
+                db.query(queryActualizarSolicitud, [id], (errUpdate) => {
+                    if (errUpdate) {
+                        console.error('Error al actualizar la solicitud:', errUpdate);
+                        return res.status(500).json({ mensaje: 'Error al actualizar la solicitud' });
+                    }
+
+                    res.status(200).json({
+                        mensaje: 'Solicitud aprobada y evento creado con éxito',
+                        id_evento: resultadoInsert.insertId, // ID del evento creado
+                    });
+                });
+            }
+        );
+    });
+});
+
 
 
 // Iniciar el servidor
