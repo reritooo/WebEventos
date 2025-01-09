@@ -1,0 +1,56 @@
+
+# Documentación del Proyecto: Solicitudes de Administración
+
+## Descripción General
+
+El módulo de Solicitudes de Administración permite a los administradores gestionar solicitudes de eventos realizadas por los usuarios. Proporciona una interfaz intuitiva para revisar, aprobar o rechazar solicitudes de eventos, con paginación dinámica y actualizaciones en tiempo real.
+
+## Tecnologías Utilizadas
+
+1. **HTML**: Estructura de la página, incluyendo una lista dinámica de solicitudes y botones de navegación.
+2. **CSS**: Estilos personalizados que garantizan un diseño profesional, accesible y responsivo.
+3. **JavaScript**:
+   - Manejo de solicitudes mediante la interacción con APIs.
+   - Paginación dinámica para mostrar solicitudes pendientes.
+   - Validación de acciones administrativas como aprobación y rechazo de solicitudes.
+
+## Características Principales
+
+1. **Gestión de Solicitudes**:
+   - Listado de solicitudes pendientes de aprobación.
+   - Opciones para aprobar o rechazar solicitudes con botones interactivos.
+
+2. **Conexión con API**:
+   - `http://localhost:3000/solicitudes-eventos`: Carga de solicitudes desde el servidor.
+   - `http://localhost:3000/aprobar-solicitud/{id}`: Endpoint para aprobar solicitudes.
+   - `http://localhost:3000/actualizar-solicitud/{id}`: Endpoint para actualizar el estado de una solicitud.
+
+3. **Interactividad del Usuario**:
+   - Paginación para navegar entre solicitudes.
+   - Mensajes dinámicos con SweetAlert2 para informar al administrador sobre el estado de las acciones realizadas.
+
+4. **Diseño Responsivo**:
+   - Adaptación automática para dispositivos móviles y de escritorio.
+
+## Estructura de Archivos
+
+1. **HTML**:
+   - Estructura principal de la página, incluyendo la lista de solicitudes y botones de navegación.
+2. **CSS**:
+   - Estilos personalizados para el panel de solicitudes, botones y diseño general.
+3. **JavaScript**:
+   - `Solicitudes.js`: Maneja la lógica para cargar solicitudes, realizar acciones administrativas y gestionar la paginación.
+
+## Flujo de Trabajo
+
+1. **Inicio**:
+   - El administrador accede al Centro de Solicitudes desde el menú principal.
+
+2. **Interacción**:
+   - Navega por la lista de solicitudes.
+   - Aprueba o rechaza solicitudes mediante los botones correspondientes.
+
+3. **Resultados**:
+   - Solicitudes aprobadas: Creación automática del evento en la plataforma.
+   - Solicitudes rechazadas: Actualización del estado de la solicitud en el servidor.
+

@@ -1,0 +1,58 @@
+
+# Documentación del Proyecto: Modificar Evento
+
+## Descripción General
+
+El módulo de modificación de eventos permite a los usuarios editar y actualizar información clave de eventos existentes. Este formulario está diseñado para facilitar la actualización de datos, manteniendo una experiencia de usuario intuitiva y eficiente.
+
+## Tecnologías Utilizadas
+
+1. **HTML**: Estructura del formulario, incluyendo campos interactivos para la edición de eventos.
+2. **CSS**: Estilos personalizados que aseguran una presentación profesional y diseño responsivo.
+3. **JavaScript**:
+   - Gestión de datos dinámicos, como categorías, organizadores y detalles del evento.
+   - Validaciones de campos para garantizar la integridad de los datos.
+   - Conexión con APIs mediante `fetch` para obtener y actualizar información del evento.
+
+## Características Principales
+
+1. **Formulario Interactivo**:
+   - Campos para editar título, descripción, público objetivo, fecha, hora, ubicación, categoría y organizador.
+   - Validación de campos obligatorios.
+
+2. **Cargar Datos Existentes**:
+   - Al seleccionar un evento, se cargan automáticamente sus datos actuales en los campos del formulario.
+
+3. **Conexión con API**:
+   - Obtención de datos de categorías (`http://localhost:3000/categorias`) y organizadores (`http://localhost:3000/usuarios-admin`).
+   - Actualización de eventos en el servidor (`http://localhost:3000/modificar-evento`).
+
+4. **Diseño Responsivo**:
+   - Adaptación automática del diseño para pantallas de diferentes tamaños, asegurando accesibilidad en dispositivos móviles.
+
+5. **Interactividad del Usuario**:
+   - Botón para volver a la página anterior.
+   - Mensajes de error en caso de problemas de conexión o validaciones fallidas.
+
+## Estructura de Archivos
+
+1. **HTML**:
+   - Estructura básica del formulario de modificación de eventos.
+2. **CSS**:
+   - Estilos personalizados para la página, incluyendo estilos de formulario y botones.
+3. **JavaScript**:
+   - `modificar-eventos.js`: Maneja la lógica de carga, validación y actualización de datos.
+
+## Flujo de Trabajo
+
+1. **Inicio**:
+   - El usuario accede al formulario de modificación de eventos.
+
+2. **Interacción**:
+   - Selecciona un evento para cargar sus datos actuales.
+   - Edita los campos deseados y confirma la modificación.
+
+3. **Resultados**:
+   - Modificación exitosa: Redirección a la página de inicio con un mensaje de éxito.
+   - Error: Mensaje de advertencia con detalles del problema.
+

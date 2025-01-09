@@ -1,0 +1,90 @@
+
+# Documentación del Servidor: Gestión de Eventos STEAM Connect
+
+## Descripción General
+
+El servidor de STEAM Connect está desarrollado con Node.js y utiliza Express para manejar las rutas y las solicitudes. Está diseñado para interactuar con una base de datos MySQL y proporcionar funcionalidades clave para la gestión de eventos, autenticación de usuarios, notificaciones y más.
+
+## Tecnologías Utilizadas
+
+1. **Node.js**: Entorno de ejecución para ejecutar JavaScript en el servidor.
+2. **Express**: Framework para manejar rutas y solicitudes HTTP.
+3. **MySQL**: Base de datos utilizada para almacenar usuarios, eventos, notificaciones y solicitudes.
+4. **bcrypt**: Para encriptar y comparar contraseñas de manera segura.
+5. **cors**: Habilita el acceso a recursos desde dominios diferentes.
+6. **express-session**: Para gestionar sesiones de usuario.
+
+## Funcionalidades Principales
+
+1. **Autenticación y Sesión**:
+   - Rutas de login (`/login`) y registro (`/registro`) con validación de credenciales.
+   - Gestión de sesiones de usuario con `express-session`.
+
+2. **Gestión de Eventos**:
+   - Crear, modificar y eliminar eventos.
+   - Obtener eventos destacados (`/eventos-destacados`), todos los eventos (`/todos-eventos`), y eventos finalizados (`/eventos-finalizados`).
+   - Modificar eventos existentes (`/modificar-evento`).
+
+3. **Gestión de Categorías y Usuarios**:
+   - Obtener todas las categorías (`/categorias`).
+   - Obtener usuarios con rol "Admin" (`/usuarios-admin`).
+
+4. **Gestión de Solicitudes**:
+   - Crear solicitudes de eventos (`/anadir-solicitud-evento`).
+   - Obtener solicitudes de eventos (`/solicitudes-eventos`).
+   - Aprobar solicitudes y convertirlas en eventos (`/aprobar-solicitud/:id`).
+   - Rechazar solicitudes (`/actualizar-solicitud/:id`).
+
+5. **Notificaciones**:
+   - Crear notificaciones asociadas a eventos o solicitudes.
+   - Obtener notificaciones recientes (`/notificaciones`).
+
+## Estructura de Rutas
+
+1. **Autenticación**:
+   - `/login`: Iniciar sesión de usuario.
+   - `/registro`: Registrar un nuevo usuario.
+
+2. **Eventos**:
+   - `/eventos-destacados`: Obtener eventos destacados.
+   - `/todos-eventos`: Obtener la lista completa de eventos aprobados.
+   - `/modificar-evento`: Modificar información de un evento existente.
+   - `/titulos-eventos`: Obtener los títulos de todos los eventos.
+   - `/fechas-eventos`: Obtener las fechas y títulos de los eventos.
+   - `/eventos-finalizados`: Listar eventos con estado "finalizado".
+
+3. **Solicitudes**:
+   - `/solicitudes-eventos`: Obtener todas las solicitudes pendientes.
+   - `/aprobar-solicitud/:id`: Aprobar una solicitud y crear un evento.
+   - `/actualizar-solicitud/:id`: Actualizar el estado de una solicitud.
+
+4. **Notificaciones**:
+   - `/notificaciones`: Listar todas las notificaciones.
+
+5. **Categorías y Usuarios**:
+   - `/categorias`: Listar categorías disponibles.
+   - `/usuarios-admin`: Obtener usuarios con rol "Admin".
+
+## Flujo de Trabajo del Servidor
+
+1. **Inicio**:
+   - Al iniciar el servidor, se actualizan los estados temporales de los eventos (por realizar o finalizados) en la base de datos.
+
+2. **Interacción con el Cliente**:
+   - Los usuarios interactúan con la plataforma web para autenticarse, gestionar eventos, solicitudes y notificaciones.
+
+3. **Conexión con la Base de Datos**:
+   - Consultas SQL se ejecutan para leer, insertar, actualizar o eliminar datos en la base de datos MySQL.
+
+4. **Manejo de Errores**:
+   - Respuestas con códigos de estado y mensajes claros en caso de errores del cliente o del servidor.
+
+## Configuración del Servidor
+
+- **Puerto**: El servidor escucha en el puerto `3000`.
+- **Base de Datos**:
+  - Host: `localhost`
+  - Usuario: `root`
+  - Contraseña: Vacío
+  - Nombre de la base de datos: `gestion_eventos`
+

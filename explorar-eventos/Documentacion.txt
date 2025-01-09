@@ -1,0 +1,62 @@
+
+# Documentación del Proyecto: Explorar Eventos y Calendario Semanal
+
+## Descripción General
+
+Este componente integra un calendario semanal dinámico y una sección de eventos destacados, proporcionando a los usuarios una experiencia visual para explorar y gestionar eventos.
+
+## Tecnologías Utilizadas
+
+1. **HTML**: Estructura de la página con encabezado, pie de página, calendario semanal y lista de eventos destacados.
+2. **CSS**: Estilos personalizados para asegurar un diseño moderno y responsivo.
+3. **JavaScript**:
+   - Gestión del DOM para cargar y resaltar eventos dinámicamente.
+   - Conexión con APIs para obtener datos de eventos y fechas importantes.
+   - Validaciones y gestión de la sesión del usuario.
+
+## Características Principales
+
+1. **Calendario Semanal**:
+   - Visualización de una semana completa con eventos resaltados.
+   - Navegación entre semanas con botones "Anterior" y "Siguiente".
+
+2. **Eventos Destacados**:
+   - Listado dinámico de eventos relevantes que se actualizan por página.
+   - Interactividad al hacer clic en eventos para mostrar detalles.
+
+3. **Gestión de Eventos**:
+   - Opciones de añadir, modificar o eliminar eventos desde botones específicos.
+
+4. **Conexión con API**:
+   - Endpoint `http://localhost:3000/fechas-eventos` para obtener fechas y títulos de eventos.
+   - Endpoint `http://localhost:3000/eventos-destacados` para cargar eventos destacados.
+   - Endpoint `http://localhost:3000/eventos-finalizados` para cargar eventos ya realizados.
+
+5. **Diseño Responsivo**:
+   - Ajustes automáticos para diferentes tamaños de pantalla, asegurando accesibilidad desde dispositivos móviles.
+
+## Estructura de Archivos
+
+1. **HTML**:
+   - Contiene la estructura principal de la página, incluyendo el calendario, los eventos destacados y las opciones de gestión de eventos.
+
+2. **CSS**:
+   - Estilos para asegurar consistencia visual y experiencia de usuario atractiva.
+
+3. **JavaScript**:
+   - `calendario-semanal.js`: Lógica para el calendario semanal, incluyendo navegación y resaltado de días con eventos.
+   - `explorar-eventos.js`: Manejo de la lista de eventos destacados, incluyendo paginación y navegación.
+
+## Flujo de Trabajo
+
+1. **Inicio**:
+   - El usuario accede a la página y visualiza la semana actual en el calendario y los eventos destacados.
+
+2. **Interacción**:
+   - Navegación entre semanas en el calendario.
+   - Exploración de eventos destacados y acceso a detalles.
+
+3. **Resultados**:
+   - Se muestra información detallada de los eventos seleccionados.
+   - Acceso a opciones de gestión de eventos según el rol del usuario.
+

@@ -1,0 +1,132 @@
+
+# Documentación General del Proyecto: STEAM Connect
+
+## Descripción General
+
+STEAM Connect es una plataforma diseñada para facilitar la gestión y organización de eventos académicos. El proyecto incluye múltiples módulos, cada uno con funcionalidades específicas, como el manejo de eventos, notificaciones, solicitudes, registro de usuarios y mucho más. Este documento proporciona una visión general y detallada de la arquitectura, las tecnologías utilizadas, y las funcionalidades clave de la plataforma.
+
+---
+
+## Tecnologías Principales
+
+### **Node.js**
+Node.js es un entorno de ejecución de JavaScript del lado del servidor, utilizado para desarrollar aplicaciones escalables y de alto rendimiento. Permite manejar múltiples solicitudes simultáneamente gracias a su modelo de entrada/salida no bloqueante basado en eventos.
+
+- **En el proyecto**: Node.js se utiliza junto con Express para manejar las rutas y las solicitudes HTTP. También se integra con MySQL para interactuar con la base de datos.
+
+### **Express**
+Express es un framework minimalista para Node.js que simplifica la creación de servidores web y APIs REST. Es altamente configurable y cuenta con un sistema robusto de middleware.
+
+- **En el proyecto**: Express gestiona rutas como `/login`, `/registro`, `/eventos-destacados`, entre otras. Además, proporciona middleware para el manejo de sesiones (`express-session`) y solicitudes JSON (`express.json`).
+
+### **MySQL**
+MySQL es un sistema de gestión de bases de datos relacional. En este proyecto, se utiliza para almacenar y gestionar datos de usuarios, eventos, notificaciones, y solicitudes.
+
+- **En el proyecto**: Todas las consultas de datos, como creación de usuarios, eventos y solicitudes, se realizan mediante consultas SQL desde Node.js.
+
+### **SweetAlert2**
+SweetAlert2 es una librería JavaScript utilizada para mostrar mensajes emergentes interactivos y personalizables. Proporciona una mejor experiencia de usuario al mostrar alertas visualmente atractivas.
+
+- **En el proyecto**:
+  - Alerta de éxito: Se utiliza al aprobar o crear eventos.
+  - Alerta de error: Informa al usuario sobre problemas en el registro, login o fallos de conexión.
+  - Configuración: SweetAlert2 permite personalizar el diseño, colores, íconos y botones de las alertas, asegurando coherencia con la interfaz visual del proyecto.
+
+### **QRCode.js**
+QRCode.js es una librería de JavaScript que permite generar códigos QR de manera sencilla. Los códigos QR son gráficos bidimensionales que almacenan información y pueden ser escaneados para acceder a datos rápidamente.
+
+- **En el proyecto**:
+  - Se generan códigos QR dinámicamente para eventos aprobados.
+  - Estos códigos permiten a los usuarios registrar su asistencia a eventos o acceder a detalles adicionales.
+  - Configuración: La librería permite especificar el tamaño, color y margen del QR generado.
+
+### **bcrypt**
+bcrypt es una librería para encriptar y comparar contraseñas de forma segura. Utiliza un algoritmo de hashing que incluye un "salt" para hacer más robustas las contraseñas.
+
+- **En el proyecto**: bcrypt se usa para:
+  - Encriptar contraseñas durante el registro de usuarios.
+  - Validar contraseñas durante el inicio de sesión.
+
+### **CORS**
+CORS (Cross-Origin Resource Sharing) permite que el servidor acepte solicitudes de diferentes dominios.
+
+- **En el proyecto**: Se configura para permitir solicitudes desde `http://127.0.0.1:5501`, asegurando la comunicación entre el cliente y el servidor durante el desarrollo.
+
+---
+
+## Arquitectura del Servidor
+
+### Configuración Inicial
+Al iniciar el servidor, se conecta a la base de datos MySQL y actualiza automáticamente los estados de los eventos (finalizado o por realizar).
+
+### Rutas Principales
+1. **Autenticación**:
+   - `/login`: Valida las credenciales del usuario.
+   - `/registro`: Registra nuevos usuarios con datos encriptados.
+
+2. **Gestión de Eventos**:
+   - `/eventos-destacados`: Lista eventos aprobados.
+   - `/modificar-evento`: Permite actualizar detalles de eventos.
+
+3. **Solicitudes**:
+   - `/solicitudes-eventos`: Lista solicitudes pendientes de aprobación.
+   - `/aprobar-solicitud/:id`: Convierte solicitudes en eventos.
+
+4. **Notificaciones**:
+   - `/notificaciones`: Muestra notificaciones recientes.
+
+### Middleware
+- `express-session`: Gestiona sesiones de usuario y autentica usuarios.
+- `cors`: Configura permisos de acceso.
+- `express.json()`: Permite leer datos JSON en las solicitudes.
+
+---
+
+## Descripción de Módulos
+
+### **Página de Inicio**
+- Muestra una introducción a la plataforma y los valores de STEAM Connect.
+- Botones interactivos para explorar funcionalidades.
+
+### **Gestión de Eventos**
+- Permite añadir, modificar y eliminar eventos.
+- Los eventos aprobados incluyen códigos QR generados dinámicamente.
+
+### **Centro de Notificaciones**
+- Proporciona mensajes sobre nuevas solicitudes o eventos.
+- Utiliza SweetAlert2 para notificaciones visuales.
+
+### **Registro y Login**
+- Registro de nuevos usuarios con validación de contraseñas.
+- Inicio de sesión con autenticación segura.
+
+### **Solicitudes**
+- Permite a los usuarios enviar solicitudes de eventos.
+- Los administradores pueden aprobar o rechazar solicitudes.
+
+---
+
+## Flujo de Trabajo
+
+1. **Inicio**:
+   - El servidor verifica los estados de los eventos en la base de datos.
+   - Los usuarios acceden a la plataforma e interactúan con las funcionalidades.
+
+2. **Gestión de Datos**:
+   - Consultas a MySQL para obtener o modificar información.
+   - Uso de endpoints REST para interactuar con los módulos.
+
+3. **Validaciones**:
+   - Contraseñas encriptadas con bcrypt.
+   - Validación de campos obligatorios en formularios.
+
+4. **Interacciones Dinámicas**:
+   - SweetAlert2 para alertas personalizadas.
+   - QRCode.js para generación de códigos QR.
+
+---
+
+## Conclusión
+
+STEAM Connect combina tecnologías modernas para ofrecer una solución robusta y eficiente en la gestión de eventos académicos. Con Node.js en el backend, una base de datos estructurada en MySQL, y librerías como SweetAlert2 y QRCode.js, el sistema garantiza una experiencia de usuario intuitiva y segura. Este diseño permite una escalabilidad futura, adaptándose a nuevas necesidades.
+

@@ -12,39 +12,37 @@ body {
     box-sizing: border-box;
 }
 
-/* Contenedor principal */
+
 .mostrar-detallada {
     width: 90%;
     max-width: 800px;
-    background-color: rgba(255, 255, 255, 0.9); /* Fondo blanco con transparencia */
+    background-color: rgba(255, 255, 255, 0.9); 
     border-radius: 15px;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); /* Sombra más fuerte */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
     padding: 40px;
     text-align: center;
-    backdrop-filter: blur(10px); /* Efecto de desenfoque en el fondo */
+    backdrop-filter: blur(10px); 
 }
 
-/* Título principal */
+
 .titulo-evento {
     font-size: 2.8rem;
     font-weight: bold;
     color: #FF7B7B;
     margin-bottom: 20px;
-    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.3); /* Efecto de sombra */
+    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.3); 
 }
 
-/* Rectángulo con detalles */
 .rectangulo {
     border: 1px solid #ddd;
     border-radius: 10px;
     padding: 20px 30px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-    background-color: #ffffff; /* Fondo blanco puro */
-    text-align: left; /* Alinear el texto a la izquierda */
+    background-color: #ffffff; 
+    text-align: left; 
     margin-top: 20px;
 }
 
-/* Subtítulos y texto */
 .detalles-titulo {
     font-size: 1.8rem;
     color: #444;
@@ -62,20 +60,18 @@ body {
     font-size: 1rem;
     margin: 10px 0;
     color: #000000;
-    line-height: 1.6; /* Mejor espaciado entre líneas */
+    line-height: 1.6; 
 }
 
-/* Nuevos párrafos de información */
 .rectangulo p {
     margin: 12px 0;
     font-size: 1rem;
     color: #000000;
 }
 
-/* Botón Salir */
 .btn-salir {
-    background-color: #FF7B7B; /* Color oscuro */
-    color: #fff; /* Texto blanco */
+    background-color: #FF7B7B; 
+    color: #fff;
     border: none;
     padding: 8px 15px;
     font-size: 1rem;
@@ -90,14 +86,12 @@ body {
     transform: scale(1.05);
 }
 
-/* Código QR */
 .qr-codigo {
     margin-top: 20px;
     display: flex;
     justify-content: center;
 }
 
-/* Estilos responsivos */
 @media (max-width: 600px) {
     .titulo-evento {
         font-size: 2rem;

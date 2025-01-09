@@ -1,9 +1,9 @@
 document.addEventListener('DOMContentLoaded', () => {
   const formulario = document.querySelector('.formulario-contenedor');
   const selectRol = document.querySelector('#rol');
-  const passwordAdmin = 'admin123'; // Contraseña para el rol Admin
+  const passwordAdmin = 'admin123'; 
 
-  // Escuchar cambios en el selector de rol
+
   selectRol.addEventListener('change', async () => {
       if (selectRol.value === 'Admin') {
           let intentos = 0;
@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
                   confirmButtonColor: '#FF6B6B',
                   cancelButtonColor: '#B0BEC5',
                   customClass: {
-                      input: 'custom-swal-input', // Clases personalizadas para el input
+                      input: 'custom-swal-input',
                   },
                   inputValidator: (value) => {
                       if (!value) {
@@ -31,13 +31,12 @@ document.addEventListener('DOMContentLoaded', () => {
                   },
               });
 
-              // Si el usuario cancela, salir de la validación
               if (!isConfirmed) {
-                  selectRol.value = ''; // Reiniciar selección de rol
+                  selectRol.value = ''; 
                   return false;
               }
 
-              // Validar la contraseña
+      
               if (inputContrasena === passwordAdmin) {
                   Swal.fire({
                       icon: 'success',
@@ -55,7 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
                           text: 'Has agotado los intentos. No puedes registrarte como Administrador.',
                           confirmButtonColor: '#FF6B6B',
                       });
-                      selectRol.value = ''; // Reiniciar selección de rol
+                      selectRol.value = '';
                       return false;
                   } else {
                       Swal.fire({
@@ -64,14 +63,14 @@ document.addEventListener('DOMContentLoaded', () => {
                           text: `Intento ${intentos} de 2.`,
                           confirmButtonColor: '#FF6B6B',
                       });
-                      return await pedirContrasena(); // Volver a pedir la contraseña
+                      return await pedirContrasena(); 
                   }
               }
           };
 
           contrasenaCorrecta = await pedirContrasena();
           if (!contrasenaCorrecta) {
-              selectRol.value = ''; // Reiniciar selección de rol si no pasa la validación
+              selectRol.value = ''; 
           }
       }
   });
@@ -104,9 +103,9 @@ document.addEventListener('DOMContentLoaded', () => {
               confirmButtonColor: '#FF6B6B',
           });
 
-          // Redirigir al inicio si el registro fue exitoso
+          
           if (resultado.exito) {
-              window.location.href = '../inicio/inicio.html'; // Cambia la ruta si es necesario
+              window.location.href = '../inicio/inicio.html';
           }
       } catch (error) {
           console.error('Error:', error);

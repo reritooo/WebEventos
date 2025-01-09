@@ -1,0 +1,64 @@
+
+# Documentación del Proyecto: Página de Inicio
+
+## Descripción General
+
+La página de inicio de STEAM Connect actúa como el punto de entrada principal a la plataforma. Su objetivo es proporcionar una presentación atractiva y funcional de las principales características y funcionalidades de la herramienta, promoviendo la gestión de eventos académicos.
+
+## Tecnologías Utilizadas
+
+1. **HTML**: Estructura de la página que incluye el encabezado, el carrusel, secciones destacadas, y el pie de página.
+2. **CSS**: Estilos personalizados para asegurar un diseño moderno y responsivo.
+3. **JavaScript**:
+   - Gestión de interacciones de usuario, incluyendo botones de navegación y sesión.
+   - Configuración de un carrusel dinámico para la sección "Explora Nuestro Campus".
+   - Validaciones y gestión de sesión del usuario.
+
+## Características Principales
+
+1. **Encabezado**:
+   - Contiene el logotipo de STEAM Connect, un menú de navegación y botones de registro e inicio de sesión.
+   - Enlace a secciones clave como calendario, equipo y eventos importantes.
+
+2. **Sección de Bienvenida**:
+   - Mensaje introductorio con un enfoque inspirador para los usuarios.
+   - Botones interactivos para explorar eventos y registrarse en la plataforma.
+
+3. **Carrusel Dinámico**:
+   - Galería de imágenes que resalta las instalaciones y la vida en el campus.
+   - Transiciones automáticas y suaves entre imágenes.
+
+4. **Sección de Eventos Destacados**:
+   - Listado dinámico de eventos relevantes que los usuarios no se pueden perder.
+   - Navegación entre eventos destacados mediante flechas de control.
+
+5. **Sección de Gestión de Eventos**:
+   - Accesos directos para añadir, modificar y eliminar eventos.
+   - Botones con validación de roles según el tipo de usuario.
+
+6. **Pie de Página**:
+   - Contiene enlaces a secciones como login, registro, eventos y contacto.
+   - Enlaces a redes sociales con íconos interactivos.
+
+## Estructura de Archivos
+
+1. **HTML**:
+   - Contiene la estructura principal de la página.
+
+2. **CSS**:
+   - Estilos personalizados para asegurar consistencia visual y accesibilidad.
+
+3. **JavaScript**:
+   - `inicio.js`: Manejo de interacciones del usuario, gestión de sesión y lógica del carrusel.
+
+## Flujo de Trabajo
+
+1. **Inicio**:
+   - El usuario accede a la página de inicio y visualiza el mensaje de bienvenida.
+
+2. **Interacción**:
+   - Navegación a través del menú, botones de gestión de eventos y carrusel.
+
+3. **Resultados**:
+   - Los usuarios acceden a diferentes funcionalidades de la plataforma según sus roles y preferencias.
+

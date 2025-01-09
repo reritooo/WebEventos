@@ -8,11 +8,11 @@ body {
     min-height: 100vh;
 }
 
-/* Botón Back */
+
 .btn-back {
-    position: absolute; /* Posicionamiento absoluto */
-    top: 20px; /* Espaciado desde la parte superior */
-    right: 20px; /* Espaciado desde la parte derecha */
+    position: absolute; 
+    top: 20px; 
+    right: 20px; 
     display: inline-flex;
     align-items: center;
     padding: 10px 20px;
@@ -25,7 +25,7 @@ body {
     border-radius: 5px;
     cursor: pointer;
     transition: background-color 0.3s ease;
-    z-index: 1000; /* Asegura que se superpone a otros elementos */
+    z-index: 1000; 
   }
   
   .btn-back i {
@@ -33,12 +33,12 @@ body {
   }
   
   .btn-back:hover {
-    background-color: #e66a6a; /* Color más oscuro en hover */
+    background-color: #e66a6a; 
   }
   
-  /* Ajuste del contenedor para que no afecte al botón */
+
   .formulario-anadir {
-    position: relative; /* Necesario para que el botón se posicione dentro de este contenedor */
+    position: relative; 
   }
 
 .formulario-anadir {
@@ -179,7 +179,7 @@ textarea:focus {
     background-color: white;
     box-sizing: border-box;
     font-family: 'DM Sans', sans-serif;
-    appearance: none; /* Elimina estilos nativos */
+    appearance: none; 
     -webkit-appearance: none;
     -moz-appearance: none;
     background-image: url("data:image/svg+xml;utf8,<svg fill='%23808080' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");

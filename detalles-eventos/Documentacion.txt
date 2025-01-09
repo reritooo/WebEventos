@@ -1,0 +1,55 @@
+
+# Documentación del Proyecto: Detalles del Evento
+
+## Descripción General
+
+Este componente permite a los usuarios visualizar información detallada de un evento específico. Integra elementos visuales como un código QR y una interfaz limpia para mostrar detalles del evento seleccionado.
+
+## Tecnologías Utilizadas
+
+1. **HTML**: Estructura de la página, incluyendo encabezados, botones y contenedores para detalles del evento.
+2. **CSS**: Estilos modernos y responsivos que garantizan claridad visual y compatibilidad con dispositivos móviles.
+3. **JavaScript**:
+   - Obtención dinámica de información del evento desde un servidor mediante `fetch`.
+   - Generación de código QR para registro o identificación del evento.
+
+## Características Principales
+
+1. **Visualización de Detalles del Evento**:
+   - Campos como título, descripción, fecha, hora, ubicación, público objetivo, categoría, organizador, y estado temporal.
+   - Código QR generado dinámicamente.
+
+2. **Interacción del Usuario**:
+   - Botón para regresar a la página anterior o al inicio en caso de acceso directo.
+
+3. **Diseño Responsivo**:
+   - Ajustes automáticos para dispositivos móviles y pantallas pequeñas.
+
+4. **Conexión con API**:
+   - `fetch` para obtener eventos desde el endpoint `http://localhost:3000/todos-eventos`.
+
+5. **Generación de Código QR**:
+   - Uso de la librería QRCode.js para crear códigos QR a partir de datos específicos del evento.
+
+## Estructura de Archivos
+
+1. **HTML**:
+   - Define la estructura de la página y los elementos interactivos.
+
+2. **CSS**:
+   - Estilos personalizados para un diseño limpio y profesional.
+
+3. **JavaScript**:
+   - `detalles-eventos.js`: Maneja la lógica de obtención y presentación de datos del evento, así como la generación de códigos QR.
+
+## Flujo de Trabajo
+
+1. **Inicio**:
+   - El usuario selecciona un evento en otra página y es redirigido a esta sección con el título del evento almacenado en `sessionStorage`.
+
+2. **Interacción**:
+   - Carga de detalles dinámicos del evento seleccionado.
+   - Posibilidad de volver a la página anterior mediante el botón "Salir".
+
+3. **Resultados**:
+   - Visualización completa de los detalles del evento junto con un código QR generado.

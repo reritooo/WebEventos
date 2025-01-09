@@ -1,0 +1,65 @@
+
+# Documentación del Proyecto: Calendario de Eventos
+
+## Descripción General
+
+Este componente ofrece una funcionalidad completa de calendario para gestionar eventos. Permite a los usuarios visualizar eventos, resaltar días con eventos importantes, y proporciona una interfaz interactiva y amigable para la navegación entre meses. También incluye roles de usuario para determinar los permisos de acceso.
+
+## Tecnologías Utilizadas
+
+1. **HTML**: Para la estructura de la página, incluyendo el encabezado, el calendario, y el pie de página.
+2. **CSS**: Estilos personalizados para el diseño del calendario y elementos interactivos.
+3. **JavaScript**:
+   - Gestión del DOM para la interacción del calendario.
+   - Lógica para navegar por los meses y resaltar días con eventos.
+   - Conexión con APIs para obtener datos de eventos.
+4. **Librerías Externas**:
+   - **SweetAlert2**: Para notificaciones emergentes con mensajes claros e interactivos.
+
+## Características Principales
+
+1. **Visualización de Eventos**:
+   - Resalta días con eventos en el calendario con diferentes estilos visuales según el estado del evento (por hacer, finalizado).
+   - Uso de `title` en los días para mostrar descripciones de eventos.
+
+2. **Navegación del Calendario**:
+   - Botones para avanzar y retroceder entre meses.
+   - Resalte automático del día actual en el calendario.
+
+3. **Gestión de Sesión**:
+   - Validación de roles de usuario mediante `sessionStorage` para restringir el acceso a ciertas funcionalidades.
+   - Mensajes de advertencia y redirecciones en caso de accesos no autorizados.
+
+4. **Conexión con API**:
+   - `fetch` para obtener y actualizar información de eventos desde endpoints locales.
+   - Guardado de datos en `sessionStorage` para mejorar la experiencia del usuario.
+
+5. **Diseño Responsivo**:
+   - Ajustes automáticos de diseño para dispositivos móviles y pantallas más pequeñas.
+
+## Estructura de Archivos
+
+1. **HTML**:
+   - Contiene la estructura principal del calendario y sus elementos de navegación.
+
+2. **CSS**:
+   - Estilos modernos y responsivos, con un enfoque en accesibilidad y claridad visual.
+
+3. **JavaScript**:
+   - `calendario.js`: Lógica para inicializar y gestionar el calendario.
+   - `calendario-eventos.js`: Gestión de eventos y asignación de clics en los días del calendario.
+
+## Flujo de Trabajo
+
+1. **Inicio**:
+   - El usuario accede al calendario desde el menú de navegación.
+   - Los eventos se cargan automáticamente desde el servidor y se resaltan los días correspondientes.
+
+2. **Interacción**:
+   - Navegación entre meses mediante botones de avance/retroceso.
+   - Clic en días con eventos para ver detalles (requiere inicio de sesión).
+
+3. **Resultados**:
+   - **Usuario autenticado**: Puede acceder a detalles del evento.
+   - **Usuario no autenticado**: Se muestra un mensaje de advertencia con opción para iniciar sesión.
+

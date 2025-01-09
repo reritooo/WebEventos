@@ -19,18 +19,17 @@ body {
   padding: 20px 10px;
 }
 
-/* Barra de navegación superior */
+
 .menu-container {
   display: flex;
-  justify-content: space-between; /* Distribuye el logo y los botones */
-  align-items: center; /* Alinea verticalmente todos los elementos */
+  justify-content: space-between; 
+  align-items: center; 
   width: 90%;
   max-width: 1200px;
   margin: 0 auto;
   padding: 10px 0;
 }
 
-/* Logo */
 .logo {
   color: #FF7B7B;
   font-size: 20px;
@@ -38,12 +37,11 @@ body {
   margin-right: 20px;
 }
 
-/* Menú */
 .menu {
   display: flex;
-  justify-content: center; /* Centra los elementos del menú */
+  justify-content: center; 
   align-items: center;
-  gap: 20px; /* Espaciado entre elementos del menú */
+  gap: 20px;
 }
 
 .menu div {
@@ -57,7 +55,6 @@ body {
   color: #FF7B7B;
 }
 
-/* Botones */
 .boton-inicio-sesion {
   background: #FF7B7B;
   color: white;
@@ -77,14 +74,14 @@ body {
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
-  margin-right: 20px; /* Espacio entre Registro e Iniciar Sesión */
+  margin-right: 20px; 
 }
 
 .registro:hover {
   color: #FF7B7B;
 }
 
-/* Contenido principal */
+
 .contenedor-texto {
   margin: 40px auto;
   text-align: center;
@@ -106,7 +103,6 @@ body {
   margin: 20px 0;
 }
 
-/* Botones principales */
 .contenedor-botones {
   display: flex;
   flex-direction: column;
@@ -145,7 +141,6 @@ body {
   text-decoration: underline;
 }
 
-/* Estilo del mensaje de bienvenida */
 .mensaje-bienvenida {
   font-size: 16px;
   font-weight: bold;
@@ -153,7 +148,6 @@ body {
   margin-right: 10px;
 }
 
-/* Estilo del contenedor de bienvenida */
 .bienvenida-container {
   display: flex;
   align-items: center;
@@ -161,7 +155,6 @@ body {
   margin-left: auto;
 }
 
-/* Botón de cerrar sesión */
 .cerrar-sesion-btn {
   background-color: #FF7B7B;
   color: white;
@@ -180,39 +173,38 @@ body {
 
 
 
-/* Responsividad */
 @media (max-width: 768px) {
   .menu-container {
     flex-wrap: wrap;
-    justify-content: center; /* Centra todos los elementos en pantallas medianas */
+    justify-content: center;
   }
 
   .logo {
-    margin-bottom: 10px; /* Espacio debajo del logo */
+    margin-bottom: 10px; 
     text-align: center;
   }
 
   .menu {
-    flex-wrap: wrap; /* Permite que el menú se ajuste automáticamente */
+    flex-wrap: wrap; 
     gap: 10px;
   }
 
   .boton-inicio-sesion,
   .registro {
-    margin: 5px 0; /* Espaciado vertical en pantallas pequeñas */
+    margin: 5px 0;
     justify-content: center;
   }
 }
 
 @media (max-width: 480px) {
   .menu-container {
-    flex-direction: column; /* Apila todos los elementos */
+    flex-direction: column;
     text-align: center;
     gap: 10px;
   }
 
   .menu {
-    flex-direction: column; /* Apila los elementos del menú */
+    flex-direction: column;
     gap: 10px;
   }
 
@@ -250,7 +242,6 @@ body {
   padding-bottom: 10px;
 }
 
-/* Back button styles */
 .back-button {
   position: absolute;
   top: 15px;
@@ -270,7 +261,6 @@ body {
   background-color: #ff5050;
 }
 
-/* Solicitud list styles */
 .solicitud-list {
   list-style: none;
   margin: 0;
@@ -316,21 +306,21 @@ body {
   margin: 0 5px;
   font-size: 16px;
   border: none;
-  background-color: #f8d7da; /* Color rosado similar al diseño */
-  color: #721c24; /* Texto oscuro para contraste */
+  background-color: #f8d7da;
+  color: #721c24;
   border-radius: 5px;
   cursor: pointer;
   transition: all 0.3s ease;
 }
 
 .pagination button:hover {
-  background-color: #f5c6cb; /* Un tono más claro al pasar el mouse */
+  background-color: #f5c6cb; 
 }
 
 .pagination button:disabled {
   cursor: not-allowed;
   opacity: 0.6;
-  background-color: #f8d7da; /* Mantiene el color rosado pero más tenue */
+  background-color: #f8d7da; 
 }
 
 .solicitud-actions {
@@ -349,7 +339,7 @@ body {
 }
 
 .aceptar-button {
-  background-color: #28a745; /* Verde */
+  background-color: #28a745; 
   color: white;
 }
 
@@ -358,7 +348,7 @@ body {
 }
 
 .rechazar-button {
-  background-color: #dc3545; /* Rojo */
+  background-color: #dc3545; 
   color: white;
 }
 
@@ -366,7 +356,6 @@ body {
   background-color: #c82333;
 }
 
-/* Responsive styles */
 @media (max-width: 768px) {
   .solicitud-panel {
     padding: 15px;
@@ -402,7 +391,6 @@ body {
 
 /* Footer */
 
-/* Contenedor principal del pie de página */
 .pie-pagina {
   width: 100%;
   background: white;
@@ -420,7 +408,6 @@ body {
   gap: 20px;
 }
 
-/* Redes sociales */
 .redes-sociales {
   display: flex;
   justify-content: center;
@@ -442,7 +429,6 @@ body {
   color: #FF4C4C;
 }
 
-/* Descripción */
 .descripcion-pie {
   font-size: 16px;
   font-family: "DM Sans", sans-serif;
@@ -453,7 +439,6 @@ body {
   max-width: 800px;
 }
 
-/* Línea divisora */
 .linea-divisora {
   width: 100%;
   height: 2px;
@@ -461,7 +446,6 @@ body {
   opacity: 0.5;
 }
 
-/* Título del pie */
 .titulo-pie {
   font-size: 24px;
   font-family: "DM Sans", sans-serif;
@@ -470,7 +454,6 @@ body {
   text-align: center;
 }
 
-/* Menú del pie */
 .menu-pie {
   display: flex;
   justify-content: center;
@@ -491,7 +474,6 @@ body {
   color: #FF4C4C;
 }
 
-/* Imagen del pie */
 .imagen-pie {
   display: flex;
   justify-content: center;
@@ -502,7 +484,6 @@ body {
   height: auto;
 }
 
-/* Responsividad */
 @media (max-width: 768px) {
   .redes-sociales {
     gap: 15px;
@@ -514,11 +495,11 @@ body {
 
   .menu-pie {
     gap: 20px;
-    flex-direction: column; /* Apila los enlaces */
+    flex-direction: column; 
   }
 
   .imagen-pie img {
-    max-width: 150px; /* Reduce el tamaño de la imagen */
+    max-width: 150px; 
   }
 }
 

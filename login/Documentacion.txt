@@ -1,0 +1,54 @@
+
+# Documentación del Proyecto: Página de Inicio de Sesión
+
+## Descripción General
+
+La página de inicio de sesión de STEAM Connect permite a los usuarios autenticarse de forma segura para acceder a las funcionalidades de la plataforma. Su diseño limpio y responsivo asegura una experiencia de usuario fluida en cualquier dispositivo.
+
+## Tecnologías Utilizadas
+
+1. **HTML**: Estructura de la página, que incluye un formulario de inicio de sesión y enlaces a la página de registro.
+2. **CSS**: Estilos personalizados para un diseño profesional y adaptativo.
+3. **JavaScript**:
+   - Validación y envío de credenciales del formulario al servidor.
+   - Gestión de sesiones mediante `sessionStorage`.
+   - Integración de mensajes interactivos con SweetAlert2.
+
+## Características Principales
+
+1. **Formulario de Inicio de Sesión**:
+   - Campos para ingresar correo electrónico y contraseña.
+   - Botón de envío con validación y mensajes de error en caso de credenciales incorrectas.
+
+2. **Gestión de Sesiones**:
+   - Almacenamiento de datos del usuario autenticado en `sessionStorage` (nombre, rol, tipo de usuario, titulación).
+   - Redirección automática a la página de inicio tras un inicio de sesión exitoso.
+
+3. **Enlace a Registro**:
+   - Opción para redirigir a los usuarios no registrados a la página de registro.
+
+4. **Interactividad**:
+   - Uso de SweetAlert2 para mostrar mensajes de éxito, error o problemas de conexión.
+
+5. **Diseño Responsivo**:
+   - Optimizado para dispositivos móviles y de escritorio mediante media queries.
+
+## Estructura de Archivos
+
+1. **HTML**:
+   - Estructura básica de la página, incluyendo el formulario y enlaces.
+2. **CSS**:
+   - Estilos personalizados para un diseño atractivo y funcional.
+3. **JavaScript**:
+   - `login.js`: Maneja la lógica de autenticación y gestión de sesiones.
+
+## Flujo de Trabajo
+
+1. **Inicio**:
+   - El usuario accede a la página de inicio de sesión.
+2. **Interacción**:
+   - Introduce sus credenciales en el formulario y envía la solicitud.
+3. **Resultados**:
+   - Inicio de sesión exitoso: Redirección a la página de inicio.
+   - Error de inicio de sesión: Mensaje interactivo informando al usuario.
+

@@ -19,18 +19,18 @@ body {
   padding: 20px 10px;
 }
 
-/* Barra de navegación superior */
+
 .menu-container {
   display: flex;
-  justify-content: space-between; /* Distribuye el logo y los botones */
-  align-items: center; /* Alinea verticalmente todos los elementos */
+  justify-content: space-between; 
+  align-items: center; 
   width: 90%;
   max-width: 1200px;
   margin: 0 auto;
   padding: 10px 0;
 }
 
-/* Logo */
+
 .logo {
   color: #FF7B7B;
   font-size: 20px;
@@ -38,12 +38,12 @@ body {
   margin-right: 20px;
 }
 
-/* Menú */
+
 .menu {
   display: flex;
-  justify-content: center; /* Centra los elementos del menú */
+  justify-content: center; 
   align-items: center;
-  gap: 20px; /* Espaciado entre elementos del menú */
+  gap: 20px; 
 }
 
 .menu div {
@@ -57,7 +57,6 @@ body {
   color: #FF7B7B;
 }
 
-/* Botones */
 .boton-inicio-sesion {
   background: #FF7B7B;
   color: white;
@@ -77,14 +76,14 @@ body {
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
-  margin-right: 20px; /* Espacio entre Registro e Iniciar Sesión */
+  margin-right: 20px;
 }
 
 .registro:hover {
   color: #FF7B7B;
 }
 
-/* Contenido principal */
+
 .contenedor-texto {
   margin: 40px auto;
   text-align: center;
@@ -106,7 +105,7 @@ body {
   margin: 20px 0;
 }
 
-/* Botones principales */
+
 .contenedor-botones {
   display: flex;
   flex-direction: column;
@@ -145,7 +144,7 @@ body {
   text-decoration: underline;
 }
 
-/* Estilo del mensaje de bienvenida */
+
 .mensaje-bienvenida {
   font-size: 16px;
   font-weight: bold;
@@ -153,7 +152,7 @@ body {
   margin-right: 10px;
 }
 
-/* Estilo del contenedor de bienvenida */
+
 .bienvenida-container {
   display: flex;
   align-items: center;
@@ -161,7 +160,7 @@ body {
   margin-left: auto;
 }
 
-/* Botón de cerrar sesión */
+
 .cerrar-sesion-btn {
   background-color: #FF7B7B;
   color: white;
@@ -179,39 +178,39 @@ body {
 }
 
 
-/* Responsividad */
+
 @media (max-width: 768px) {
   .menu-container {
     flex-wrap: wrap;
-    justify-content: center; /* Centra todos los elementos en pantallas medianas */
+    justify-content: center;
   }
 
   .logo {
-    margin-bottom: 10px; /* Espacio debajo del logo */
+    margin-bottom: 10px; 
     text-align: center;
   }
 
   .menu {
-    flex-wrap: wrap; /* Permite que el menú se ajuste automáticamente */
+    flex-wrap: wrap;
     gap: 10px;
   }
 
   .boton-inicio-sesion,
   .registro {
-    margin: 5px 0; /* Espaciado vertical en pantallas pequeñas */
+    margin: 5px 0; 
     justify-content: center;
   }
 }
 
 @media (max-width: 480px) {
   .menu-container {
-    flex-direction: column; /* Apila todos los elementos */
+    flex-direction: column; 
     text-align: center;
     gap: 10px;
   }
 
   .menu {
-    flex-direction: column; /* Apila los elementos del menú */
+    flex-direction: column;
     gap: 10px;
   }
 
@@ -228,101 +227,98 @@ body {
  /* Estilos para contenido 1 */
 
  .seccion-inicio-1 {
-  display: flex; /* Usamos flexbox para centrar */
-  justify-content: center; /* Centra horizontalmente el contenido */
-  align-items: center; /* Centra verticalmente */
-  background-color: #ffffff; /* Fondo claro */
-  padding: 50px 20px; /* Espaciado superior, inferior y lateral */
+  display: flex; 
+  justify-content: center; 
+  align-items: center;
+  background-color: #ffffff; 
+  padding: 50px 20px; 
 }
 
 .contenido-1 {
-  background-color: white; /* Fondo blanco del bloque */
-  padding: 40px; /* Espaciado interno */
-  border-radius: 8px; /* Bordes redondeados */
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Sombra para destacar el bloque */
-  max-width: 900px; /* Ancho máximo */
-  width: 100%; /* Adapta el ancho a su contenedor */
-  text-align: center; /* Centrar el contenido */
-  position: relative; /* Mantiene posicionamiento relativo */
-  left: 25px; /* Mantiene el desplazamiento */
+  background-color: white; 
+  padding: 40px; 
+  border-radius: 8px; 
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  max-width: 900px;
+  width: 100%; 
+  text-align: center; 
+  position: relative; 
+  left: 25px; 
 }
 
-/* Título */
 .titulo-1 {
-  color: #FF7B7B; /* Color del texto del título */
-  font-size: 24px; /* Tamaño de fuente */
+  color: #FF7B7B; 
+  font-size: 24px; 
   font-family: "DM Sans", sans-serif;
   font-weight: 500;
-  margin-bottom: 20px; /* Espaciado inferior */
-  line-height: 1.5; /* Altura de línea */
+  margin-bottom: 20px; 
+  line-height: 1.5; 
 }
 
-/* Descripción */
 .descripcion-1 {
-  color: rgba(21, 20, 56, 0.7); /* Color del texto de la descripción */
+  color: rgba(21, 20, 56, 0.7);
   font-size: 16px;
   font-family: "DM Sans", sans-serif;
   font-weight: 400;
-  line-height: 1.8; /* Altura de línea */
+  line-height: 1.8;
 }
 
-/* Responsividad */
 @media (max-width: 768px) {
   .seccion-inicio-1 {
-    padding: 40px 15px; /* Reduce el padding en pantallas medianas */
+    padding: 40px 15px; 
   }
 
   .contenido-1 {
-    left: 0; /* Elimina el desplazamiento lateral en pantallas pequeñas */
-    padding: 30px; /* Reduce el padding interno */
+    left: 0; 
+    padding: 30px; 
   }
 
   .titulo-1 {
-    font-size: 20px; /* Reduce el tamaño del título */
+    font-size: 20px; 
   }
 
   .descripcion-1 {
-    font-size: 14px; /* Reduce el tamaño de fuente */
+    font-size: 14px; 
   }
 }
 
 @media (max-width: 480px) {
   .contenido-1 {
-    padding: 20px; /* Reduce aún más el padding interno */
-    max-width: 100%; /* Asegura que ocupe todo el ancho disponible */
+    padding: 20px;
+    max-width: 100%; 
   }
 
   .titulo-1 {
-    font-size: 18px; /* Ajusta el tamaño del título */
+    font-size: 18px; 
   }
 
   .descripcion-1 {
-    font-size: 12px; /* Ajusta el tamaño de la descripción */
+    font-size: 12px; 
   }
 }
 
 /* Contenedor contenido 2 */
 .seccion-contenido-2 {
-  display: flex; /* Utilizamos flexbox */
-  flex-direction: column; /* Alineación vertical */
-  justify-content: center; /* Centra el contenido verticalmente */
-  align-items: center; /* Centra el contenido horizontalmente */
-  padding: 50px 20px; /* Espaciado superior, inferior y lateral */
+  display: flex;
+  flex-direction: column;
+  justify-content: center; 
+  align-items: center; 
+  padding: 50px 20px; 
   background-color: #fff;
-  width: 100%; /* Asegura que ocupe todo el ancho */
-  box-sizing: border-box; /* Incluye padding en el ancho */
+  width: 100%;
+  box-sizing: border-box; 
 }
 
-/* Contenedor interno */
+
 .contenido-2 {
   width: 100%;
-  max-width: 1200px; /* Ancho máximo */
+  max-width: 1200px; 
   text-align: center;
-  box-sizing: border-box; /* Asegura que el padding no desborde */
-  margin: 0 auto; /* Centra el contenedor internamente */
+  box-sizing: border-box;
+  margin: 0 auto;
 }
 
-/* Título */
+
 .titulo-2 {
   font-size: 32px;
   font-family: "DM Sans", sans-serif;
@@ -331,30 +327,28 @@ body {
   margin-bottom: 40px;
 }
 
-/* Contenedor de Características */
 .caracteristicas-2 {
-  display: flex; /* Utilizamos flexbox para organizar las características */
-  flex-wrap: wrap; /* Permite que los elementos se ajusten automáticamente */
-  justify-content: center; /* Centra las características */
-  gap: 30px; /* Espaciado uniforme entre los elementos */
-  width: 100%; /* Asegura que ocupe todo el ancho */
-  box-sizing: border-box; /* Ajusta para que padding no desborde */
-  margin: 0 auto; /* Centra las tarjetas en el layout */
+  display: flex; 
+  flex-wrap: wrap; 
+  justify-content: center; 
+  gap: 30px; 
+  width: 100%; 
+  box-sizing: border-box; 
+  margin: 0 auto;
 }
 
-/* Característica genérica */
+
 .caracteristica {
-  text-align: center; /* Centra el contenido */
-  padding: 20px; /* Espaciado interno */
-  min-width: 200px; /* Ancho mínimo */
-  max-width: 350px; /* Ancho máximo */
-  background-color: #ffffff; /* Fondo blanco */
-  border-radius: 8px; /* Bordes redondeados */
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Sombra ligera */
-  box-sizing: border-box; /* Asegura que el padding no desborde */
+  text-align: center; 
+  padding: 20px; 
+  min-width: 200px; 
+  max-width: 350px; 
+  background-color: #ffffff; 
+  border-radius: 8px; 
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  box-sizing: border-box; 
 }
 
-/* Subtítulos */
 .caracteristica .subtitulo {
   color: #FF7B7B;
   font-size: 16px;
@@ -364,7 +358,6 @@ body {
   margin-bottom: 10px;
 }
 
-/* Descripción */
 .caracteristica .descripcion {
   color: rgba(21, 20, 56, 0.6);
   font-size: 14px;
@@ -374,7 +367,6 @@ body {
   margin: 0 auto;
 }
 
-/* Botón base */
 button[class^="btn-ir"] {
   display: inline-block;
   margin-top: 10px;
@@ -389,7 +381,6 @@ button[class^="btn-ir"] {
   transition: background-color 0.3s ease;
 }
 
-/* Botón Añadir */
 .btn-ir-anadir {
   background-color: #FF7B7B;
 }
@@ -398,7 +389,6 @@ button[class^="btn-ir"] {
   background-color: #ff5a5a;
 }
 
-/* Botón Modificar */
 .btn-ir-modificar {
   background-color: #FF7B7B;
 }
@@ -407,7 +397,6 @@ button[class^="btn-ir"] {
   background-color: #ff5a5a;
 }
 
-/* Botón Eliminar */
 .btn-ir-eliminar {
   background-color: #FF7B7B;
 }
@@ -419,65 +408,64 @@ button[class^="btn-ir"] {
 
 
 
-/* Responsividad */
 @media (max-width: 768px) {
   .seccion-contenido-2 {
-    padding: 40px 15px; /* Reduce el padding para pantallas medianas */
+    padding: 40px 15px;
   }
 
   .titulo-2 {
-    font-size: 28px; /* Ajusta el tamaño del título */
-    margin-bottom: 30px; /* Reduce el margen inferior */
+    font-size: 28px; 
+    margin-bottom: 30px; 
   }
 
   .caracteristicas-2 {
-    gap: 20px; /* Reduce el espacio entre las características */
+    gap: 20px; 
   }
 
   .caracteristica {
-    min-width: 180px; /* Reduce el ancho mínimo */
+    min-width: 180px; 
   }
 }
 
 @media (max-width: 480px) {
   .titulo-2 {
-    font-size: 24px; /* Ajusta el tamaño del título */
+    font-size: 24px; 
   }
 
   .caracteristicas-2 {
-    flex-direction: column; /* Apila las características verticalmente */
-    gap: 15px; /* Reduce aún más el espacio */
+    flex-direction: column; 
+    gap: 15px; 
   }
 
   .caracteristica {
-    width: 100%; /* Ocupa todo el ancho disponible */
-    max-width: none; /* Elimina el ancho máximo */
+    width: 100%; 
+    max-width: none; 
   }
 
   .caracteristica .subtitulo {
-    font-size: 14px; /* Ajusta el tamaño del subtítulo */
+    font-size: 14px;
   }
 
   .caracteristica .descripcion {
-    font-size: 12px; /* Ajusta el tamaño de la descripción */
+    font-size: 12px; 
   }
 }
 
 /* Sección de eventos destacados */
 .seccion-eventos-destacados {
   display: flex;
-  flex-direction: column; /* Alineación vertical */
-  justify-content: center; /* Centra verticalmente */
-  align-items: center; /* Centra horizontalmente */
-  padding: 60px 20px; /* Espaciado interno */
+  flex-direction: column; 
+  justify-content: center; 
+  align-items: center; 
+  padding: 60px 20px; 
   background-color: #fff;
 }
 
-/* Contenedor principal de eventos */
+
 .contenedor-eventos {
   width: 100%;
-  max-width: 1200px; /* Ancho máximo */
-  text-align: center; /* Centra el título */
+  max-width: 1200px; 
+  text-align: center; 
   margin: 0 auto;
 }
 
@@ -503,76 +491,69 @@ button[class^="btn-ir"] {
 }
 
 
-/* Título */
 .titulo-eventos {
   font-size: 32px;
   font-family: "DM Sans", sans-serif;
   font-weight: 700;
   color: #FF7B7B;
   text-align: center;
-  margin-bottom: 40px; /* Separación del título con los eventos */
+  margin-bottom: 40px; 
 }
 
-/* Lista de eventos */
 .lista-eventos {
-  display: grid; /* Usamos grid para organizar los eventos */
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Columnas adaptables */
-  gap: 30px; /* Espaciado entre eventos */
-  width: 100%; /* Ocupa todo el ancho disponible */
+  display: grid; 
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+  gap: 30px; 
+  width: 100%;
   max-width: 1200px;
-  margin: 0 auto; /* Centrado automático */
+  margin: 0 auto; 
 }
 
-/* Estilo genérico para cada evento */
 .evento {
-  background-color: #fff; /* Fondo blanco */
-  text-align: left; /* Alineación del texto a la izquierda */
-  padding: 20px; /* Espaciado interno */
-  border-radius: 8px; /* Bordes redondeados */
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Sombra ligera */
-  display: flex; /* Flexbox para alinear texto */
-  flex-direction: column; /* Elementos en columna */
+  background-color: #fff; 
+  text-align: left; 
+  padding: 20px;
+  border-radius: 8px; 
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  display: flex; 
+  flex-direction: column; 
   justify-content: space-between;
-  transition: transform 0.3s ease, box-shadow 0.3s ease; /* Efectos suaves */
+  transition: transform 0.3s ease, box-shadow 0.3s ease; 
 }
 
-/* Hover para los eventos */
 .evento:hover {
-  transform: translateY(-5px); /* Efecto de elevación */
-  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2); /* Sombra más fuerte */
-}
+  transform: translateY(-5px); 
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);  }
 
-/* Estilo del título de cada evento */
 .evento .titulo-evento {
   font-size: 18px;
   font-family: "DM Sans", sans-serif;
   font-weight: 700;
   color: #FF7B7B;
-  margin-bottom: 10px; /* Separación con la descripción */
+  margin-bottom: 10px; 
 }
 
-/* Estilo de la descripción de cada evento */
 .evento .descripcion-evento {
   font-size: 14px;
   font-family: "DM Sans", sans-serif;
   font-weight: 400;
   color: rgba(21, 20, 56, 0.7);
-  line-height: 1.6; /* Espaciado entre líneas */
+  line-height: 1.6; 
 }
 
 .evento .estado-evento {
-  font-size: 16px; /* Incrementa el tamaño de la fuente */
+  font-size: 16px;
   font-family: "DM Sans", sans-serif;
-  font-weight: 700; /* Hace el texto más grueso */
-  color: #ffffff; /* Color blanco para el texto */
-  background-color: #FF6B6B; /* Fondo rojo llamativo */
-  padding: 8px 12px; /* Añade relleno interno */
-  border-radius: 8px; /* Bordes redondeados */
-  text-transform: uppercase; /* Convierte el texto a mayúsculas */
-  display: inline-block; /* Asegura que sea un bloque independiente */
-  margin-top: 10px; /* Añade espacio superior */
-  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); /* Sombra para destacar más */
-  animation: blink 1.5s infinite; /* Animación para captar más atención */
+  font-weight: 700;
+  color: #ffffff; 
+  background-color: #FF6B6B; 
+  padding: 8px 12px; 
+  border-radius: 8px; 
+  text-transform: uppercase; 
+  display: inline-block; 
+  margin-top: 10px;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); 
+  animation: blink 1.5s infinite; 
 }
 
 .fecha-evento {
@@ -598,55 +579,54 @@ button[class^="btn-ir"] {
   text-decoration: underline;
 }
 
-/* Responsividad para pantallas medianas */
 @media (max-width: 768px) {
   .seccion-eventos-destacados {
-    padding: 40px 15px; /* Reduce el padding */
+    padding: 40px 15px; 
   }
 
   .titulo-eventos {
-    font-size: 28px; /* Ajusta el tamaño del título */
+    font-size: 28px; 
   }
 
   .lista-eventos {
-    gap: 20px; /* Reduce el espacio entre eventos */
+    gap: 20px; 
   }
 
   .evento {
-    padding: 15px; /* Reduce el espaciado interno */
+    padding: 15px; 
   }
 
   .evento .titulo-evento {
-    font-size: 16px; /* Reduce el tamaño del título */
+    font-size: 16px; 
   }
 
   .evento .descripcion-evento {
-    font-size: 13px; /* Reduce el tamaño de la descripción */
+    font-size: 13px; 
   }
 }
 
-/* Responsividad para pantallas pequeñas */
+
 @media (max-width: 480px) {
   .titulo-eventos {
-    font-size: 24px; /* Ajusta el tamaño del título */
-    margin-bottom: 30px; /* Reduce el margen inferior */
+    font-size: 24px;
+    margin-bottom: 30px; 
   }
 
   .lista-eventos {
-    grid-template-columns: 1fr; /* Apila los eventos verticalmente */
-    gap: 15px; /* Reduce el espacio entre los eventos */
+    grid-template-columns: 1fr; 
+    gap: 15px;
   }
 
   .evento {
-    padding: 10px; /* Reduce el espaciado interno */
+    padding: 10px; 
   }
 
   .evento .titulo-evento {
-    font-size: 14px; /* Ajusta el tamaño del título */
+    font-size: 14px; 
   }
 
   .evento .descripcion-evento {
-    font-size: 12px; /* Ajusta el tamaño de la descripción */
+    font-size: 12px; 
   }
 }
 
@@ -654,7 +634,7 @@ button[class^="btn-ir"] {
 
 /* Footer */
 
-/* Contenedor principal del pie de página */
+
 .pie-pagina {
   width: 100%;
   background: white;
@@ -672,7 +652,6 @@ button[class^="btn-ir"] {
   gap: 20px;
 }
 
-/* Redes sociales */
 .redes-sociales {
   display: flex;
   justify-content: center;
@@ -694,7 +673,7 @@ button[class^="btn-ir"] {
   color: #FF4C4C;
 }
 
-/* Descripción */
+
 .descripcion-pie {
   font-size: 16px;
   font-family: "DM Sans", sans-serif;
@@ -705,7 +684,6 @@ button[class^="btn-ir"] {
   max-width: 800px;
 }
 
-/* Línea divisora */
 .linea-divisora {
   width: 100%;
   height: 2px;
@@ -713,7 +691,7 @@ button[class^="btn-ir"] {
   opacity: 0.5;
 }
 
-/* Título del pie */
+
 .titulo-pie {
   font-size: 24px;
   font-family: "DM Sans", sans-serif;
@@ -722,7 +700,7 @@ button[class^="btn-ir"] {
   text-align: center;
 }
 
-/* Menú del pie */
+
 .menu-pie {
   display: flex;
   justify-content: center;
@@ -743,7 +721,7 @@ button[class^="btn-ir"] {
   color: #FF4C4C;
 }
 
-/* Imagen del pie */
+
 .imagen-pie {
   display: flex;
   justify-content: center;
@@ -757,7 +735,7 @@ button[class^="btn-ir"] {
 .carrusel-contenedor {
   text-align: center;
   margin: 40px auto;
-  max-width: 1200px; /* Ancho máximo */
+  max-width: 1200px;
 }
 
 .carrusel-titulo {
@@ -765,53 +743,52 @@ button[class^="btn-ir"] {
   font-weight: bold;
   color: #FF7B7B;
   margin-bottom: 10px;
-  text-transform: uppercase; /* Texto en mayúsculas */
+  text-transform: uppercase; 
 }
 
 .carrusel-descripcion {
   font-size: 1rem;
   color: #FF7B7B;
   margin-bottom: 20px;
-  line-height: 1.5; /* Mejor espaciado entre líneas */
+  line-height: 1.5; 
 }
 
 
 .carrusel {
   position: relative;
-  width: 90%; /* Espacio a los lados */
-  max-width: 1200px; /* Ancho máximo del carrusel */
-  height: 500px; /* Altura ajustable */
-  margin: 20px auto; /* Centrado con espacio superior e inferior */
+  width: 90%;
+  max-width: 1200px;
+  height: 500px;
+  margin: 20px auto; 
   overflow: hidden;
-  border-radius: 15px; /* Bordes redondeados */
-  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2); /* Sombra para resaltar el carrusel */
-  background-color: transparent; /* Fondo transparente */
+  border-radius: 15px; 
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+  background-color: transparent; 
 }
 
 .carrusel-imagenes {
   display: flex;
-  transition: transform 1s ease-in-out; /* Transición suave */
-  width: 100%; /* Asegura que las imágenes se alineen correctamente */
-  height: 100%; /* Ocupa toda la altura del carrusel */
+  transition: transform 1s ease-in-out;
+  width: 100%;
+  height: 100%; 
 }
 
 .carrusel-imagenes img {
-  flex-shrink: 0; /* Evita que las imágenes se reduzcan de tamaño */
-  width: 100%; /* Asegura que cada imagen ocupe el 100% del ancho del carrusel */
-  height: 100%; /* Ajusta la imagen al alto del carrusel */
-  object-fit: cover; /* La imagen cubrirá todo el contenedor */
-  object-position: center; /* Centra la imagen en el contenedor */
-  display: block; /* Elimina cualquier espacio en línea adicional */
-  border-radius: 15px; /* Mantiene los bordes redondeados */
+  flex-shrink: 0;
+  width: 100%; 
+  height: 100%; 
+  object-fit: cover; 
+  object-position: center; 
+  display: block; 
+  border-radius: 15px; 
 }
 
 
 
 
-/* Estilo responsivo para pantallas más pequeñas */
 @media (max-width: 768px) {
   .carrusel {
-    height: 300px; /* Ajusta la altura en dispositivos pequeños */
+    height: 300px; 
   }
 
   .carrusel-indicador {
@@ -821,7 +798,6 @@ button[class^="btn-ir"] {
 }
 
 
-/* Responsividad */
 @media (max-width: 768px) {
   .redes-sociales {
     gap: 15px;
@@ -833,11 +809,11 @@ button[class^="btn-ir"] {
 
   .menu-pie {
     gap: 20px;
-    flex-direction: column; /* Apila los enlaces */
+    flex-direction: column; 
   }
 
   .imagen-pie img {
-    max-width: 150px; /* Reduce el tamaño de la imagen */
+    max-width: 150px; 
   }
 }
 

@@ -1,0 +1,57 @@
+
+# Documentación del Proyecto: Sobre Nosotros
+
+## Descripción General
+
+La sección "Sobre Nosotros" presenta información clave acerca del equipo y la misión de STEAM Connect. Está diseñada para ofrecer a los usuarios una visión clara y atractiva de los valores y objetivos de la plataforma.
+
+## Tecnologías Utilizadas
+
+1. **HTML**: Estructura de la página, incluyendo secciones para el equipo, misión y características principales.
+2. **CSS**: Estilos personalizados para asegurar un diseño moderno, accesible y estéticamente agradable.
+3. **JavaScript**:
+   - Manejo de navegación y redirecciones dinámicas.
+   - Gestión de sesiones y personalización basada en el usuario.
+
+## Características Principales
+
+1. **Sección de Equipo**:
+   - Muestra a los miembros principales del equipo, con nombres, roles y enlaces a redes sociales.
+   - Imágenes de perfil con estilos personalizados.
+
+2. **Misión y Valores**:
+   - Texto destacado que describe la misión de STEAM Connect.
+   - Enfoque en la colaboración y la innovación tecnológica.
+
+3. **Características de la Plataforma**:
+   - Listado de funcionalidades principales como el calendario, registro de eventos, foros de comentarios y más.
+
+4. **Conexión con API**:
+   - Validación de sesión mediante datos almacenados en `sessionStorage`.
+   - Redirección dinámica a otras secciones según la navegación del usuario.
+
+5. **Diseño Responsivo**:
+   - Adaptación automática para dispositivos móviles y de escritorio.
+
+## Estructura de Archivos
+
+1. **HTML**:
+   - Estructura básica de la página, dividida en encabezado, contenido principal y pie de página.
+2. **CSS**:
+   - Estilos personalizados para las diferentes secciones, incluyendo diseño del equipo y botones interactivos.
+3. **JavaScript**:
+   - `nosotros.js`: Maneja redirecciones y validaciones de sesión.
+
+## Flujo de Trabajo
+
+1. **Inicio**:
+   - El usuario accede a la sección desde el menú principal.
+
+2. **Interacción**:
+   - Navega por la información del equipo y la misión.
+   - Explora características clave de la plataforma.
+
+3. **Resultados**:
+   - Mayor comprensión de la misión y valores de STEAM Connect.
+   - Acceso a enlaces relevantes para conectar con el equipo o explorar otras funcionalidades.
+

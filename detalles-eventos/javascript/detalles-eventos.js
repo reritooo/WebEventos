@@ -40,7 +40,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         organizadorEvento.innerHTML = `<strong>Organizador:</strong> ${evento.organizador}`;
         Estado_Temporal.innerHTML = `<strong>Estado-Temporal:</strong> ${evento.estado_temporal}`;
 
-        // Generar QR para el enlace del evento
         new QRCode(qrCodigo, {
             text: evento.qr_registro,
             width: 120,

@@ -17,11 +17,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const BtnEliminar = document.querySelector('.btn-ir-eliminar');
 
   // Botones del footer
-  const inicioBtnFooter = document.querySelector('.menu-pie .enlace-login'); // Ajusta si el selector no coincide
+  const inicioBtnFooter = document.querySelector('.menu-pie .enlace-login'); 
   const registroBtnFooter = document.querySelector('.menu-pie .enlace-registrarse');
   const calendarioBtnFooter = document.querySelector('.menu-pie .enlace-calendario');
   const eventosBtnFooter = document.querySelector('.menu-pie .enlace-eventos');
-  const contactoBtnFooter = document.querySelector('.menu-pie .enlace-conocenos'); // Ahora será "Contacto"
+  const contactoBtnFooter = document.querySelector('.menu-pie .enlace-conocenos'); 
 
   // Botones principales del header
   if (registroBtn) {
@@ -62,7 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (inicioBtnHeader) {
     inicioBtnHeader.addEventListener('click', () => {
-      window.location.href = 'inicio.html'; // Misma página
+      window.location.href = 'inicio.html'; 
     });
   }
 
@@ -81,7 +81,7 @@ document.addEventListener('DOMContentLoaded', () => {
   //Botones gestionar eventos
 
   const verificarSesion = (rolesPermitidos, redirectUrl) => {
-    const rolUsuario = sessionStorage.getItem('rol'); // Obtener el rol del usuario
+    const rolUsuario = sessionStorage.getItem('rol'); 
     
     if (!rolUsuario) {
       Swal.fire({
@@ -95,7 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
         cancelButtonColor: '#B0BEC5',
       }).then((result) => {
         if (result.isConfirmed) {
-          window.location.href = '../login/login.html'; // Redirige al login si elige "Iniciar Sesión"
+          window.location.href = '../login/login.html'; 
         } else {
           Swal.fire({
             icon: 'info',
@@ -109,7 +109,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return false;
     }
   
-    // Verificar si el rol del usuario está en los roles permitidos
+ 
     if (!rolesPermitidos.includes(rolUsuario)) {
       Swal.fire({
         icon: 'error',
@@ -121,7 +121,6 @@ document.addEventListener('DOMContentLoaded', () => {
       return false;
     }
   
-    // Redirige si cumple con los requisitos
     window.location.href = redirectUrl;
   };
 
@@ -131,21 +130,18 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
   
-  // Botón Añadir - Permite acceso a Admin y User
   if (BtnAnadir) {
     BtnAnadir.addEventListener('click', () => {
       verificarSesion(['Admin', 'User'], '../anadir-evento/anadir-evento.html');
     });
   }
   
-  // Botón Modificar - Permite acceso a Admin y User
   if (BtnModificar) {
     BtnModificar.addEventListener('click', () => {
       verificarSesion(['Admin', 'User'], '../modificar-evento/modificar-evento.html');
     });
   }
   
-  // Botón Eliminar - Solo Admin
   if (BtnEliminar) {
     BtnEliminar.addEventListener('click', () => {
       verificarSesion(['Admin'], '../eliminar-evento/eliminar-evento.html');
@@ -156,10 +152,9 @@ document.addEventListener('DOMContentLoaded', () => {
   
   
 
-  // Botones del footer
   if (inicioBtnFooter) {
     inicioBtnFooter.addEventListener('click', () => {
-      window.location.href = '../login/login.html'; // Misma página
+      window.location.href = '../login/login.html'; 
     });
   }
 
@@ -189,33 +184,27 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Seleccionar elementos del DOM
   const registroBtn = document.querySelector('.registro');
   const inicioSesionBtn = document.querySelector('.boton-inicio-sesion');
   const menuContainer = document.querySelector('.menu-container');
-  const bienvenidaDiv = document.createElement('div'); // Crear un contenedor para el mensaje de bienvenida
-  const cerrarSesionBtn = document.createElement('button'); // Crear un botón de cerrar sesión
-  const inicioBtnFooter = document.querySelector('.menu-pie .enlace-login'); // Ajusta si el selector no coincide
+  const bienvenidaDiv = document.createElement('div'); 
+  const cerrarSesionBtn = document.createElement('button'); 
+  const inicioBtnFooter = document.querySelector('.menu-pie .enlace-login'); 
   const registroBtnFooter = document.querySelector('.menu-pie .enlace-registrarse');
   const uneteAhoraBtn = document.querySelector('.unete-ahora');
 
-  // Obtener los datos del usuario desde sessionStorage
   const nombreCompleto = sessionStorage.getItem('nombre_completo');
   const tipoUsuario = sessionStorage.getItem('tipo_usuario');
   const rol = sessionStorage.getItem('rol')
 
-  // Si el usuario está logueado
   if (nombreCompleto && tipoUsuario) {
-    // Crear el mensaje de bienvenida
     bienvenidaDiv.classList.add('mensaje-bienvenida');
     bienvenidaDiv.textContent = `Bienvenido/a, ${nombreCompleto} (${tipoUsuario}) (${rol})`;
 
-    // Estilo del botón de cerrar sesión
     cerrarSesionBtn.textContent = 'Cerrar Sesión';
     cerrarSesionBtn.classList.add('cerrar-sesion-btn');
     cerrarSesionBtn.style.marginLeft = '10px';
 
-    // Añadir el mensaje y el botón al contenedor
     const bienvenidaContainer = document.createElement('div');
     bienvenidaContainer.classList.add('bienvenida-container');
     bienvenidaContainer.appendChild(bienvenidaDiv);
@@ -223,7 +212,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     menuContainer.appendChild(bienvenidaContainer);
 
-    // Ocultar botones de "Registro" e "Iniciar Sesión"
     if (registroBtn) registroBtn.style.display = 'none';
     if (inicioSesionBtn) inicioSesionBtn.style.display = 'none';
     if (inicioBtnFooter) inicioBtnFooter.style.display = 'none';
@@ -231,12 +219,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (uneteAhoraBtn) uneteAhoraBtn.style.display = 'none';
   }
 
-  // Acción del botón de cerrar sesión
   cerrarSesionBtn.addEventListener('click', () => {
-    // Eliminar datos del sessionStorage
     sessionStorage.clear();
 
-    // Redirigir al usuario a la página de inicio de sesión
     window.location.href = '../inicio/inicio.html';
   });
 });
@@ -248,7 +233,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // Función para verificar si hay sesión activa
   const verificarSesionParaDetalles = () => {
-    const rolUsuario = sessionStorage.getItem('rol'); // Obtener el rol del usuario
+    const rolUsuario = sessionStorage.getItem('rol'); 
     if (!rolUsuario) {
       Swal.fire({
         icon: 'warning',
@@ -261,10 +246,10 @@ document.addEventListener('DOMContentLoaded', async () => {
         cancelButtonColor: '#B0BEC5',
       }).then((result) => {
         if (result.isConfirmed) {
-          // Redirige al login si elige "Iniciar Sesión"
+          
           window.location.href = '../login/login.html';
         } else {
-          // Mostrar una alerta informativa si elige "No Iniciar"
+          
           Swal.fire({
             icon: 'info',
             title: 'Continuar sin Iniciar Sesión',
@@ -274,18 +259,17 @@ document.addEventListener('DOMContentLoaded', async () => {
           });
         }
       });
-      return false; // Detener la acción del clic
+      return false; 
     }
-    return true; // Continuar si hay sesión activa
+    return true; 
   };
 
   const listaEventos = document.querySelector('.lista-eventos');
   const flechaIzquierda = document.getElementById('flecha-izquierda');
   const flechaDerecha = document.getElementById('flecha-derecha');
 
-  // Función para renderizar una página de eventos
   const renderizarEventos = () => {
-    listaEventos.innerHTML = ''; // Limpiar eventos actuales
+    listaEventos.innerHTML = ''; 
 
     const inicio = paginaActual * eventosPorPagina;
     const fin = inicio + eventosPorPagina;
@@ -295,26 +279,24 @@ document.addEventListener('DOMContentLoaded', async () => {
       const eventoDiv = document.createElement('div');
       eventoDiv.classList.add('evento');
     
-      // Generar contenido del evento
       eventoDiv.innerHTML = `
         <div class="titulo-evento">${evento.titulo}</div>
         <div class="descripcion-evento">${evento.descripcion}</div>
         <div class="fecha-evento">Fecha: ${new Date(evento.fecha).toLocaleDateString()}</div>
       `;
     
-      // Si el estado del evento es "finalizado", añadir el estado destacado
       if (evento.estado_temporal === 'finalizado') {
         const estadoDiv = document.createElement('div');
         estadoDiv.textContent = 'Evento Finalizado';
-        estadoDiv.classList.add('estado-evento'); // Clase CSS para resaltar el estado
+        estadoDiv.classList.add('estado-evento'); 
         eventoDiv.appendChild(estadoDiv);
       }
     
-      // Agregar manejador de clic para redirigir y guardar el título en sessionStorage
+     
       eventoDiv.addEventListener('click', () => {
         if (verificarSesionParaDetalles()) {
-          sessionStorage.setItem('tituloEvento', evento.titulo); // Guardar el título del evento
-          window.location.href = `../detalles-eventos/detalles-eventos.html`; // Redirigir
+          sessionStorage.setItem('tituloEvento', evento.titulo); 
+          window.location.href = `../detalles-eventos/detalles-eventos.html`; 
         }
       });
     
@@ -322,7 +304,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
     
 
-    // Habilitar o deshabilitar flechas según la página
     flechaIzquierda.disabled = paginaActual === 0;
     flechaDerecha.disabled = fin >= eventos.length;
   };
@@ -365,52 +346,45 @@ const carrusel = document.querySelector('.carrusel-imagenes');
 const imagenes = document.querySelectorAll('.carrusel-imagenes img');
 const totalImagenes = imagenes.length;
 
-// Clonar la primera imagen para lograr un bucle perfecto
+
 const primeraImagen = imagenes[0].cloneNode(true);
 carrusel.appendChild(primeraImagen);
 
 function cambiarImagen() {
   indiceActual++;
 
-  // Desplazar el carrusel
+
   carrusel.style.transition = "transform 1s ease";
   carrusel.style.transform = `translateX(-${indiceActual * 100}%)`;
 
-  // Reiniciar al llegar al final (sin transición visible)
   if (indiceActual === totalImagenes) {
     setTimeout(() => {
       carrusel.style.transition = "none";
       carrusel.style.transform = "translateX(0)";
       indiceActual = 0;
-    }, 1000); // Esperar a que termine la transición
+    }, 1000); 
   }
 }
 
-// Cambiar la imagen cada 5 segundos
 setInterval(cambiarImagen, 5000);
 
-// Obtener el rol y otros datos del usuario desde el sessionStorage
 const rolUsuario = sessionStorage.getItem("rol");
 
-// Seleccionar las secciones del HTML que deben mostrarse
 const seccionGestionEventos = document.querySelector(".seccion-contenido-2");
-const btnIrEliminar = document.querySelector(".btn-ir-eliminar"); // Botón para eliminar eventos
+const btnIrEliminar = document.querySelector(".btn-ir-eliminar"); 
 
-// Verificar si el usuario ha iniciado sesión
 if (!rolUsuario) {
-  // Si no hay sesión activa, ocultar la sección
   seccionGestionEventos.style.display = "flex";
 } else if (rolUsuario === "User") {
-  // Si el usuario tiene rol "User", mostrar la sección pero ocultar el botón de eliminar
   seccionGestionEventos.style.display = "flex";
   if (btnIrEliminar) {
-    btnIrEliminar.parentElement.style.display = "none"; // Ocultar la opción de eliminar
+    btnIrEliminar.parentElement.style.display = "none"; 
   }
 } else if (rolUsuario === "Admin") {
-  // Si el usuario es Admin, mostrar toda la sección
+
   seccionGestionEventos.style.display = "flex";
 } else {
-  // Si el rol no está reconocido, ocultar la sección
+
   seccionGestionEventos.style.display = "none";
 }
 

@@ -1,0 +1,57 @@
+
+# Documentación del Proyecto: Página de Contacto
+
+## Descripción General
+
+Esta página tiene como objetivo permitir que los usuarios se pongan en contacto con el equipo de STEAM Connect. Proporciona información básica de contacto, un formulario para enviar mensajes, y detalles visuales agradables para una experiencia óptima.
+
+## Tecnologías Utilizadas
+
+1. **HTML**: Estructura de la página, encabezado, formulario de contacto y pie de página.
+2. **CSS**: Estilización para diseño responsivo, incluyendo estilos para el formulario, botones y elementos de contacto.
+3. **JavaScript**:
+   - Gestión de redirecciones desde el encabezado y pie de página.
+   - Validación básica para el formulario de contacto.
+
+## Características Principales
+
+1. **Información de Contacto**:
+   - Detalles como teléfono, correo electrónico y dirección.
+   - Elementos visuales (íconos) que facilitan la identificación de la información.
+
+2. **Formulario de Contacto**:
+   - Campos para ingresar dirección de correo, mensaje y nombre.
+   - Botón para enviar el formulario.
+   - Validación básica mediante `input` y `textarea`.
+
+3. **Diseño Responsivo**:
+   - Adaptación automática para pantallas de diferentes tamaños, garantizando accesibilidad en dispositivos móviles y de escritorio.
+
+4. **Interacciones del Usuario**:
+   - Navegación dinámica hacia diferentes secciones de la plataforma desde el encabezado y pie de página.
+   - Integración con `sessionStorage` para gestión de la sesión del usuario.
+
+## Estructura de Archivos
+
+1. **HTML**:
+   - Define la estructura de la página, el formulario y la disposición de los elementos visuales.
+
+2. **CSS**:
+   - Estilos personalizados para la página, con un enfoque en accesibilidad y claridad visual.
+   - Compatibilidad con dispositivos móviles y ajustes dinámicos mediante consultas de medios (`@media`).
+
+3. **JavaScript**:
+   - `contacto.js`: Implementa redirecciones y validaciones básicas.
+
+## Flujo de Trabajo
+
+1. **Inicio**:
+   - El usuario accede a la página de contacto desde el encabezado o pie de página.
+   - Se muestra información básica de contacto.
+
+2. **Interacción**:
+   - Completar y enviar el formulario de contacto.
+
+3. **Resultados**:
+   - Envío exitoso del formulario.
+   - Redirección opcional según los enlaces seleccionados.

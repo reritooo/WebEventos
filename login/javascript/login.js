@@ -1,8 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Seleccionar el formulario y elementos adicionales
-    const loginForm = document.querySelector('.formulario-contenedor'); // Selector actualizado a la clase
-    const bienvenidaDiv = document.querySelector('#bienvenida'); // Contenedor para el mensaje de bienvenida
-    const enlaceRegistro = document.querySelector('.enlace-registro'); // Contenedor del enlace de registro
+    const loginForm = document.querySelector('.formulario-contenedor');
+    const bienvenidaDiv = document.querySelector('#bienvenida');
+    const enlaceRegistro = document.querySelector('.enlace-registro');
 
     if (loginForm) {
         loginForm.addEventListener('submit', async (event) => {
@@ -21,25 +20,38 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (response.ok) {
                     const resultado = await response.json();
 
-                    // Guardar datos del usuario en sessionStorage
                     sessionStorage.setItem('nombre_completo', resultado.nombre_completo);
                     sessionStorage.setItem('rol', resultado.rol);
-                    sessionStorage.setItem('tipo_usuario', resultado.tipo_usuario); // Añadido tipo_usuario
-                    sessionStorage.setItem('titulacion', resultado.titulacion); // Añadida titulacion
+                    sessionStorage.setItem('tipo_usuario', resultado.tipo_usuario);
+                    sessionStorage.setItem('titulacion', resultado.titulacion);
 
-                    // Ocultar formulario y enlace de registro
                     loginForm.style.display = 'none';
                     enlaceRegistro.style.display = 'none';
-                    window.location.href = '../inicio/inicio.html';
 
-                    alert(resultado.message || 'Inicio de sesión exitoso');
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Inicio de sesión exitoso',
+                        text: resultado.message || 'Bienvenido a la plataforma',
+                        confirmButtonColor: '#FF6B6B'
+                    }).then(() => {
+                        window.location.href = '../inicio/inicio.html';
+                    });
                 } else {
                     const errorMessage = await response.json();
-                    alert(errorMessage.message || 'Credenciales incorrectas');
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error de inicio de sesión',
+                        text: errorMessage.message || 'Credenciales incorrectas',
+                        confirmButtonColor: '#FF6B6B'
+                    });
                 }
             } catch (error) {
-                console.error('Error:', error);
-                alert('Error al iniciar sesión.');
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error de conexión',
+                    text: 'Hubo un problema al conectar con el servidor.',
+                    confirmButtonColor: '#FF6B6B'
+                });
             }
         });
     }

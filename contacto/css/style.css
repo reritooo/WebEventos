@@ -18,18 +18,17 @@ body {
   padding: 20px 10px;
 }
 
-/* Barra de navegación superior */
+
 .menu-container {
   display: flex;
-  justify-content: space-between; /* Distribuye el logo y los botones */
-  align-items: center; /* Alinea verticalmente todos los elementos */
+  justify-content: space-between;
+  align-items: center; 
   width: 90%;
   max-width: 1200px;
   margin: 0 auto;
   padding: 10px 0;
 }
 
-/* Logo */
 .logo {
   color: #FF7B7B;
   font-size: 20px;
@@ -37,12 +36,11 @@ body {
   margin-right: 20px;
 }
 
-/* Menú */
 .menu {
   display: flex;
-  justify-content: center; /* Centra los elementos del menú */
+  justify-content: center; 
   align-items: center;
-  gap: 20px; /* Espaciado entre elementos del menú */
+  gap: 20px; 
 }
 
 .menu div {
@@ -56,7 +54,6 @@ body {
   color: #FF7B7B;
 }
 
-/* Botones */
 .boton-inicio-sesion {
   background: #FF7B7B;
   color: white;
@@ -76,14 +73,13 @@ body {
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
-  margin-right: 20px; /* Espacio entre Registro e Iniciar Sesión */
+  margin-right: 20px; 
 }
 
 .registro:hover {
   color: #FF7B7B;
 }
 
-/* Contenido principal */
 .contenedor-texto {
   margin: 40px auto;
   text-align: center;
@@ -105,7 +101,6 @@ body {
   margin: 20px 0;
 }
 
-/* Botones principales */
 .contenedor-botones {
   display: flex;
   flex-direction: column;
@@ -144,7 +139,6 @@ body {
   text-decoration: underline;
 }
 
-/* Estilo del mensaje de bienvenida */
 .mensaje-bienvenida {
   font-size: 16px;
   font-weight: bold;
@@ -152,7 +146,6 @@ body {
   margin-right: 10px;
 }
 
-/* Estilo del contenedor de bienvenida */
 .bienvenida-container {
   display: flex;
   align-items: center;
@@ -160,7 +153,6 @@ body {
   margin-left: auto;
 }
 
-/* Botón de cerrar sesión */
 .cerrar-sesion-btn {
   background-color: #FF7B7B;
   color: white;
@@ -178,39 +170,38 @@ body {
 }
 
 
-/* Responsividad */
 @media (max-width: 768px) {
   .menu-container {
     flex-wrap: wrap;
-    justify-content: center; /* Centra todos los elementos en pantallas medianas */
+    justify-content: center; 
   }
 
   .logo {
-    margin-bottom: 10px; /* Espacio debajo del logo */
+    margin-bottom: 10px; 
     text-align: center;
   }
 
   .menu {
-    flex-wrap: wrap; /* Permite que el menú se ajuste automáticamente */
+    flex-wrap: wrap; 
     gap: 10px;
   }
 
   .boton-inicio-sesion,
   .registro {
-    margin: 5px 0; /* Espaciado vertical en pantallas pequeñas */
+    margin: 5px 0; 
     justify-content: center;
   }
 }
 
 @media (max-width: 480px) {
   .menu-container {
-    flex-direction: column; /* Apila todos los elementos */
+    flex-direction: column; 
     text-align: center;
     gap: 10px;
   }
 
   .menu {
-    flex-direction: column; /* Apila los elementos del menú */
+    flex-direction: column; 
     gap: 10px;
   }
 
@@ -245,20 +236,20 @@ body {
   
   .contenedor {
     display: flex;
-    justify-content: center; /* Centra horizontalmente los elementos */
-    align-items: center; /* Alinea verticalmente los elementos */
-    flex-wrap: wrap; /* Permite que los elementos se apilen en pantallas pequeñas */
+    justify-content: center; 
+    align-items: center;
+    flex-wrap: wrap; 
     max-width: 1200px;
     width: 100%;
-    gap: 60px; /* Espaciado entre columnas */
+    gap: 60px; 
   }
   
   .seccion-contacto {
-    flex: 1 1 45%; /* Cada sección ocupa el 45% del ancho disponible */
+    flex: 1 1 45%; 
     display: flex;
     flex-direction: column;
-    gap: 20px; /* Espaciado entre los elementos internos */
-    max-width: 500px; /* Limita el ancho máximo */
+    gap: 20px; 
+    max-width: 500px; 
   }
   
   .titulo-contacto {
@@ -279,7 +270,7 @@ body {
   .detalles-contacto {
     display: flex;
     flex-direction: column;
-    gap: 15px; /* Espaciado entre líneas de contacto */
+    gap: 15px; 
   }
   
   .info-telefono,
@@ -287,22 +278,21 @@ body {
   .texto-direccion {
     display: flex;
     align-items: center;
-    gap: 10px; /* Espaciado entre icono y texto */
+    gap: 10px; 
     font-size: 16px;
     color: #000;
   }
   
-  /* Sección del formulario */
   .formulario-contacto {
-    flex: 1 1 45%; /* Cada sección ocupa el 45% del ancho disponible */
+    flex: 1 1 45%; 
     background: #f9f9f9;
     padding: 40px;
     border-radius: 15px;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
     display: flex;
     flex-direction: column;
-    gap: 30px; /* Espaciado entre los bloques internos */
-    max-width: 500px; /* Limita el ancho máximo */
+    gap: 30px; 
+    max-width: 500px; 
   }
   
   .invitacion-email {
@@ -321,7 +311,7 @@ body {
   .formulario-contenedor {
     display: flex;
     flex-direction: column;
-    gap: 25px; /* Espaciado entre campos del formulario */
+    gap: 25px;
   }
   
   .etiqueta {
@@ -375,106 +365,104 @@ body {
     box-shadow: 0 4px 15px rgba(255, 123, 123, 0.3);
   }
   
-  /* Iconos en la sección de contacto */
+ 
   .icono-telefono,
   .icono-correo {
     font-size: 20px;
   }
 
-  /* Media query para pantallas medianas (≤768px) */
 @media (max-width: 768px) {
   .contenedor {
-    flex-direction: column; /* Apila las secciones en una columna */
-    gap: 40px; /* Reduce el espacio entre las secciones */
-    padding: 20px; /* Ajusta el padding */
+    flex-direction: column; 
+    gap: 40px; 
+    padding: 20px;
   }
 
   .seccion-contacto,
   .formulario-contacto {
-    flex: 1 1 100%; /* Cada sección ocupa el 100% del ancho disponible */
-    max-width: 100%; /* Ajusta al ancho completo */
+    flex: 1 1 100%; 
+    max-width: 100%; 
   }
 
   .titulo-contacto {
-    font-size: 28px; /* Reduce el tamaño del título */
-    text-align: center; /* Centra el texto */
+    font-size: 28px; 
+    text-align: center; 
   }
 
   .informacion-producto {
-    font-size: 14px; /* Reduce el tamaño del texto */
-    text-align: justify; /* Justifica el texto para mejor lectura */
+    font-size: 14px; 
+    text-align: justify; 
   }
 
   .invitacion-email {
-    font-size: 24px; /* Reduce el tamaño del encabezado */
-    text-align: center; /* Centra el texto */
+    font-size: 24px;
+    text-align: center; 
   }
 
   .subtitulo {
-    font-size: 12px; /* Reduce el tamaño del subtítulo */
-    text-align: center; /* Centra el subtítulo */
+    font-size: 12px; 
+    text-align: center; 
   }
 
   .detalles-contacto {
-    gap: 10px; /* Reduce el espacio entre líneas */
+    gap: 10px; 
   }
 
   .info-telefono,
   .correo-info,
   .texto-direccion {
-    font-size: 14px; /* Ajusta el tamaño del texto */
+    font-size: 14px; 
   }
 
   .boton-enviar {
-    width: 100%; /* Botón ocupa todo el ancho disponible */
-    align-self: center; /* Centra el botón */
-    font-size: 14px; /* Reduce el tamaño de fuente */
+    width: 100%; 
+    align-self: center; 
+    font-size: 14px;
   }
 }
 
-/* Media query para pantallas pequeñas (≤480px) */
 @media (max-width: 480px) {
   .pagina-contacto {
-    padding: 15px; /* Reduce el padding */
+    padding: 15px; 
   }
 
   .contenedor {
-    gap: 20px; /* Reduce aún más el espacio entre secciones */
+    gap: 20px; 
   }
 
   .titulo-contacto {
-    font-size: 24px; /* Reduce el tamaño del título */
-    margin-bottom: 10px; /* Reduce el margen inferior */
+    font-size: 24px; 
+    margin-bottom: 10px; 
   }
 
   .informacion-producto {
-    font-size: 12px; /* Reduce el tamaño del texto */
-    margin-bottom: 15px; /* Reduce el margen inferior */
+    font-size: 12px; 
+    margin-bottom: 15px; 
   }
 
   .invitacion-email {
-    font-size: 20px; /* Reduce el tamaño del encabezado */
-    margin-bottom: 5px; /* Ajusta el espacio inferior */
+    font-size: 20px;
+    margin-bottom: 5px; 
   }
 
   .subtitulo {
-    font-size: 10px; /* Reduce el tamaño del subtítulo */
+    font-size: 10px;
   }
 
   input[type="email"],
   input[type="text"],
   textarea {
-    padding: 10px; /* Reduce el padding */
-    font-size: 12px; /* Reduce el tamaño de fuente */
+    padding: 10px; 
+    font-size: 12px; 
   }
 
   textarea {
-    height: 80px; /* Ajusta la altura del textarea */
+    height: 80px; 
   }
 
   .boton-enviar {
-    font-size: 12px; /* Ajusta el tamaño de fuente */
-    padding: 10px; /* Reduce el padding */
+    font-size: 12px; 
+    padding: 10px; 
   }
 }
 
@@ -483,7 +471,7 @@ body {
   
  /* Footer */
 
-/* Contenedor principal del pie de página */
+
 .pie-pagina {
   width: 100%;
   background: white;
@@ -501,7 +489,6 @@ body {
   gap: 20px;
 }
 
-/* Redes sociales */
 .redes-sociales {
   display: flex;
   justify-content: center;
@@ -523,7 +510,6 @@ body {
   color: #FF4C4C;
 }
 
-/* Descripción */
 .descripcion-pie {
   font-size: 16px;
   font-family: "DM Sans", sans-serif;
@@ -534,7 +520,6 @@ body {
   max-width: 800px;
 }
 
-/* Línea divisora */
 .linea-divisora {
   width: 100%;
   height: 2px;
@@ -542,7 +527,6 @@ body {
   opacity: 0.5;
 }
 
-/* Título del pie */
 .titulo-pie {
   font-size: 24px;
   font-family: "DM Sans", sans-serif;
@@ -551,7 +535,6 @@ body {
   text-align: center;
 }
 
-/* Menú del pie */
 .menu-pie {
   display: flex;
   justify-content: center;
@@ -572,7 +555,6 @@ body {
   color: #FF4C4C;
 }
 
-/* Imagen del pie */
 .imagen-pie {
   display: flex;
   justify-content: center;
@@ -586,7 +568,7 @@ body {
 .carrusel-contenedor {
   text-align: center;
   margin: 40px auto;
-  max-width: 1200px; /* Ancho máximo */
+  max-width: 1200px; 
 }
 
 .carrusel-titulo {
@@ -594,53 +576,52 @@ body {
   font-weight: bold;
   color: #FF7B7B;
   margin-bottom: 10px;
-  text-transform: uppercase; /* Texto en mayúsculas */
+  text-transform: uppercase; 
 }
 
 .carrusel-descripcion {
   font-size: 1rem;
   color: #FF7B7B;
   margin-bottom: 20px;
-  line-height: 1.5; /* Mejor espaciado entre líneas */
+  line-height: 1.5; 
 }
 
 
 .carrusel {
   position: relative;
-  width: 90%; /* Espacio a los lados */
-  max-width: 1200px; /* Ancho máximo del carrusel */
-  height: 500px; /* Altura ajustable */
-  margin: 20px auto; /* Centrado con espacio superior e inferior */
+  width: 90%;
+  max-width: 1200px; 
+  height: 500px; 
+  margin: 20px auto; 
   overflow: hidden;
-  border-radius: 15px; /* Bordes redondeados */
-  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2); /* Sombra para resaltar el carrusel */
-  background-color: transparent; /* Fondo transparente */
+  border-radius: 15px; 
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+  background-color: transparent; 
 }
 
 .carrusel-imagenes {
   display: flex;
-  transition: transform 1s ease-in-out; /* Transición suave */
-  width: 100%; /* Asegura que las imágenes se alineen correctamente */
-  height: 100%; /* Ocupa toda la altura del carrusel */
+  transition: transform 1s ease-in-out;
+  width: 100%; 
+  height: 100%; 
 }
 
 .carrusel-imagenes img {
-  flex-shrink: 0; /* Evita que las imágenes se reduzcan de tamaño */
-  width: 100%; /* Asegura que cada imagen ocupe el 100% del ancho del carrusel */
-  height: 100%; /* Ajusta la imagen al alto del carrusel */
-  object-fit: cover; /* La imagen cubrirá todo el contenedor */
-  object-position: center; /* Centra la imagen en el contenedor */
-  display: block; /* Elimina cualquier espacio en línea adicional */
-  border-radius: 15px; /* Mantiene los bordes redondeados */
+  flex-shrink: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center; 
+  display: block; 
+  border-radius: 15px; 
 }
 
 
 
 
-/* Estilo responsivo para pantallas más pequeñas */
 @media (max-width: 768px) {
   .carrusel {
-    height: 300px; /* Ajusta la altura en dispositivos pequeños */
+    height: 300px; 
   }
 
   .carrusel-indicador {
@@ -650,7 +631,6 @@ body {
 }
 
 
-/* Responsividad */
 @media (max-width: 768px) {
   .redes-sociales {
     gap: 15px;
@@ -662,11 +642,11 @@ body {
 
   .menu-pie {
     gap: 20px;
-    flex-direction: column; /* Apila los enlaces */
+    flex-direction: column;
   }
 
   .imagen-pie img {
-    max-width: 150px; /* Reduce el tamaño de la imagen */
+    max-width: 150px;
   }
 }
 

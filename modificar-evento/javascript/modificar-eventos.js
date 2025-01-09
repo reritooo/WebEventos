@@ -5,10 +5,10 @@ async function cargarCategorias() {
         const categorias = await response.json();
 
         const selectCategorias = document.querySelector("#categoria");
-        selectCategorias.innerHTML = '<option value="">Seleccionar categoría</option>'; // Reinicia opciones
+        selectCategorias.innerHTML = '<option value="">Seleccionar categoría</option>'; 
         categorias.forEach(categoria => {
             const option = document.createElement("option");
-            option.value = categoria.id_categoria; // Asegúrate de que id_categoria es un número o string consistente
+            option.value = categoria.id_categoria; 
             option.textContent = categoria.nombre_categoria;
             selectCategorias.appendChild(option);
         });
@@ -24,10 +24,10 @@ async function cargarOrganizadores() {
         const administradores = await response.json();
 
         const selectOrganizadores = document.querySelector("#organizador");
-        selectOrganizadores.innerHTML = '<option value="">Seleccionar organizador</option>'; // Reinicia opciones
+        selectOrganizadores.innerHTML = '<option value="">Seleccionar organizador</option>'; 
         administradores.forEach(admin => {
             const option = document.createElement("option");
-            option.value = admin.id_usuario; // Asegúrate de que id_usuario es consistente
+            option.value = admin.id_usuario;
             option.textContent = admin.nombre_usuario;
             selectOrganizadores.appendChild(option);
         });
@@ -53,10 +53,10 @@ async function cargarDatosEvento() {
         }
 
         const evento = await response.json();
-                // Asegúrate de que el backend devuelve los datos correctos
+               
         console.log("Datos del evento desde backend:", evento);
 
-        // Cargar los datos del evento en los campos
+       
         document.querySelector(".grupo-titulo input").value = evento.titulo || "";
         document.querySelector(".grupo-descripcion textarea").value = evento.descripcion || "";
         document.querySelector(".grupo-publico input").value = evento.publico_objetivo || "";
@@ -109,15 +109,14 @@ async function cargarTitulosEventos() {
         const eventos = await response.json();
 
         const selectEventos = document.querySelector(".grupo-evento select");
-        selectEventos.innerHTML = '<option value="">Seleccionar un evento</option>'; // Reinicia opciones
+        selectEventos.innerHTML = '<option value="">Seleccionar un evento</option>'; 
         eventos.forEach(evento => {
             const option = document.createElement("option");
-            option.value = evento.id_evento; // Asume que los eventos tienen un campo "id_evento"
-            option.textContent = evento.titulo; // Asume que los eventos tienen un campo "titulo"
+            option.value = evento.id_evento; 
+            option.textContent = evento.titulo; 
             selectEventos.appendChild(option);
         });
 
-        // Agregar event listener al select para cargar los datos del evento cuando se seleccione
         selectEventos.addEventListener("change", cargarDatosEvento);
     } catch (error) {
         console.error('Error al cargar los eventos:', error);
@@ -146,7 +145,7 @@ function validarCampos() {
 // Función para enviar los datos modificados al servidor
 async function modificarEvento() {
     const selectEventos = document.querySelector(".grupo-evento select");
-    const tituloOriginal = selectEventos.selectedOptions[0]?.text; // Obtén el título del evento seleccionado
+    const tituloOriginal = selectEventos.selectedOptions[0]?.text; 
 
     if (!tituloOriginal) {
         alert("Por favor, selecciona un evento para modificar.");
@@ -163,7 +162,7 @@ async function modificarEvento() {
     const idOrganizador = document.querySelector(".grupo-organizador select").value;
 
     const eventoModificado = {
-        titulo: tituloOriginal, // Usa el título original como identificador
+        titulo: tituloOriginal, 
         descripcion,
         publico_objetivo: publicoObjetivo,
         fecha,
@@ -196,7 +195,6 @@ async function modificarEvento() {
 }
 
 
-// Configuración de eventos al cargar la página
 // Configuración inicial al cargar la página
 document.addEventListener("DOMContentLoaded", async function () {
     await cargarCategorias();

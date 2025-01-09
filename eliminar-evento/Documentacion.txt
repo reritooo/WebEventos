@@ -1,0 +1,51 @@
+
+# Documentación del Proyecto: Eliminar Evento
+
+## Descripción General
+
+Este componente permite a los usuarios eliminar un evento previamente creado. La interfaz presenta un formulario sencillo y claro para seleccionar un evento por título y proceder a su eliminación.
+
+## Tecnologías Utilizadas
+
+1. **HTML**: Define la estructura básica de la página, incluyendo el formulario y los elementos interactivos.
+2. **CSS**: Estiliza la interfaz para garantizar un diseño moderno y responsivo.
+3. **JavaScript**:
+   - Obtención dinámica de los títulos de los eventos desde un servidor mediante `fetch`.
+   - Rellenado dinámico del campo de selección con los títulos obtenidos.
+
+## Características Principales
+
+1. **Formulario de Eliminación**:
+   - Campo de selección dinámico para elegir el título del evento a eliminar.
+   - Botón de "Eliminar" que inicia el proceso de eliminación.
+
+2. **Conexión con API**:
+   - Uso de `fetch` para obtener los títulos de los eventos desde el endpoint `http://localhost:3000/titulos-eventos`.
+
+3. **Diseño Responsivo**:
+   - Ajustes automáticos para dispositivos móviles y pantallas pequeñas.
+
+4. **Interacción del Usuario**:
+   - Mensajes de error en caso de problemas al cargar los títulos de eventos.
+
+## Estructura de Archivos
+
+1. **HTML**:
+   - Estructura de la página con un formulario de selección de eventos y botón de eliminación.
+
+2. **CSS**:
+   - Estilos personalizados para un diseño limpio y profesional.
+
+3. **JavaScript**:
+   - `eliminar.js`: Maneja la lógica para cargar dinámicamente los títulos de eventos en el formulario.
+
+## Flujo de Trabajo
+
+1. **Inicio**:
+   - El usuario accede a la página para eliminar eventos.
+
+2. **Interacción**:
+   - Selección de un título de evento desde el campo de selección dinámico.
+
+3. **Resultados**:
+   - Se procede a eliminar el evento seleccionado (pendiente de integración con el proceso de eliminación en el backend).

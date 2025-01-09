@@ -1,0 +1,58 @@
+
+# Documentación del Proyecto: Página de Registro
+
+## Descripción General
+
+La página de registro permite a los nuevos usuarios crear una cuenta en STEAM Connect. Ofrece un formulario estructurado y validaciones dinámicas para garantizar una experiencia de registro segura y eficiente.
+
+## Tecnologías Utilizadas
+
+1. **HTML**: Estructura del formulario de registro, incluyendo campos para la información del usuario.
+2. **CSS**: Estilos personalizados para un diseño moderno y accesible.
+3. **JavaScript**:
+   - Validación dinámica del formulario.
+   - Gestión de roles mediante contraseñas administrativas.
+   - Envío de datos a través de una API.
+
+## Características Principales
+
+1. **Formulario de Registro**:
+   - Campos para nombre completo, correo electrónico, expediente, titulación, contraseña, rol y tipo de usuario.
+   - Validaciones obligatorias en cada campo.
+
+2. **Gestión de Roles**:
+   - Los usuarios que seleccionan el rol de "Administrador" deben validar su acceso mediante una contraseña especial.
+   - Hasta dos intentos para ingresar la contraseña correcta.
+
+3. **Conexión con API**:
+   - Endpoint `http://localhost:3000/registro` para enviar los datos del formulario al servidor.
+
+4. **Interactividad del Usuario**:
+   - Mensajes de éxito o error mediante SweetAlert2.
+   - Redirección a la página de inicio tras un registro exitoso.
+
+5. **Diseño Responsivo**:
+   - Adaptación automática para dispositivos móviles y de escritorio.
+
+## Estructura de Archivos
+
+1. **HTML**:
+   - Estructura básica del formulario de registro.
+2. **CSS**:
+   - Estilos personalizados para el diseño del formulario y botones.
+3. **JavaScript**:
+   - `registro.js`: Maneja la lógica de validación y envío del formulario.
+
+## Flujo de Trabajo
+
+1. **Inicio**:
+   - El usuario accede a la página de registro.
+
+2. **Interacción**:
+   - Completa los campos obligatorios.
+   - Si selecciona el rol de administrador, valida su acceso mediante una contraseña.
+
+3. **Resultados**:
+   - Registro exitoso: Redirección a la página de inicio.
+   - Error en el registro: Mensaje informando del problema.
+

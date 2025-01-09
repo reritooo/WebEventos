@@ -1,14 +1,13 @@
 // Función para cargar las categorías en el opcion categorias
 async function cargarCategorias() {
     try {
-        //Llamamos al endpoint para ob
         const response = await fetch('http://localhost:3000/categorias');
         const categorias = await response.json();
 
         const selectCategorias = document.querySelector(".grupo-categoria select");
         categorias.forEach(categoria => {
             const option = document.createElement("option");
-            option.value = categoria.id_categoria; // Usar ID real de la base de datos
+            option.value = categoria.id_categoria; 
             option.textContent = categoria.nombre_categoria;
             selectCategorias.appendChild(option);
         });
@@ -26,7 +25,7 @@ async function cargarOrganizadores() {
         const selectOrganizadores = document.querySelector(".grupo-organizador select");
         administradores.forEach(admin => {
             const option = document.createElement("option");
-            option.value = admin.id_usuario; // Usar ID real de la base de datos
+            option.value = admin.id_usuario; 
             option.textContent = admin.nombre_usuario;
             selectOrganizadores.appendChild(option);
         });
@@ -38,13 +37,12 @@ async function cargarOrganizadores() {
 document.addEventListener("DOMContentLoaded", function () {
     const formulario = document.querySelector(".formulario-anadir");
     const botonAñadir = document.querySelector(".boton-anadir");
-    const rolUsuario = sessionStorage.getItem("rol"); // Obtener el rol del usuario desde el sessionStorage
-    const nombreDemandante = sessionStorage.getItem("nombre_completo"); // Nombre del usuario desde sessionStorage
-    const titulacionDemandante = sessionStorage.getItem("titulacion"); // Titulación del usuario desde sessionStorage
+    const rolUsuario = sessionStorage.getItem("rol"); 
+    const nombreDemandante = sessionStorage.getItem("nombre_completo"); 
+    const titulacionDemandante = sessionStorage.getItem("titulacion"); 
 
-    // Obtener el input de fecha y configurar la fecha mínima
     const inputFecha = document.querySelector(".grupo-fecha input");
-    const hoy = new Date().toISOString().split("T")[0]; // Fecha actual en formato YYYY-MM-DD
+    const hoy = new Date().toISOString().split("T")[0]; 
     inputFecha.setAttribute("min", hoy);
 
     // Función para validar campos vacíos
@@ -58,7 +56,6 @@ document.addEventListener("DOMContentLoaded", function () {
         const idCategoria = document.querySelector(".grupo-categoria select").value;
         const idOrganizador = document.querySelector(".grupo-organizador select").value;
 
-        // Validar fecha
         if (fecha < hoy) {
             Swal.fire({
                 icon: 'error',
@@ -75,7 +72,6 @@ document.addEventListener("DOMContentLoaded", function () {
             return false;
         }
 
-        // Validar que el campo organizador solo sea obligatorio para administradores
         if (rolUsuario === "Admin" && !idOrganizador) {
             alert("Por favor, selecciona un organizador.");
             return false;
@@ -95,7 +91,6 @@ document.addEventListener("DOMContentLoaded", function () {
         const idCategoria = document.querySelector(".grupo-categoria select").value;
         const idOrganizador = document.querySelector(".grupo-organizador select").value;
 
-        // Preparar los datos
         const evento = {
             titulo,
             descripcion,
@@ -106,21 +101,19 @@ document.addEventListener("DOMContentLoaded", function () {
             id_categoria: idCategoria,
         };
 
-        // Si el usuario es "Admin", enviar directamente como evento
         if (rolUsuario === "Admin") {
-            evento.organizador = idOrganizador; // Añadir organizador para eventos
+            evento.organizador = idOrganizador; 
         } else {
-            // Si el usuario es "User", añadir los campos específicos para solicitudes
-            evento.id_usuario = idOrganizador; // id del demandante
+            evento.id_usuario = idOrganizador; 
             evento.nombre_demandante = nombreDemandante;
             evento.titulacion_demandante = titulacionDemandante;
         }
 
-        // Determinar el endpoint según el rol
+    
         const endpoint =
             rolUsuario === "Admin" ? "http://localhost:3000/anadir-evento" : "http://localhost:3000/anadir-solicitud-evento";
 
-        // Usamos el endpoint del server para enviar los datos a la BBDD
+ 
         try {
             const response = await fetch(endpoint, {
                 method: 'POST',
@@ -132,7 +125,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const data = await response.json();
             if (response.ok) {
-                // Mensaje bonito con SweetAlert2
+               
                 Swal.fire({
                     icon: 'success',
                     title: rolUsuario === "User" ? '¡Solicitud enviada!' : '¡Evento añadido!',
@@ -165,7 +158,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    // Evento para enviar el formulario
+
     botonAñadir.addEventListener("click", function (e) {
         e.preventDefault();
         if (validarCampos()) {

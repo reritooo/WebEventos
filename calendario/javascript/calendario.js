@@ -62,7 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
   
     if (inicioBtnHeader) {
       inicioBtnHeader.addEventListener('click', () => {
-        window.location.href = '../inicio/inicio.html'; // Misma página
+        window.location.href = '../inicio/inicio.html'; 
       });
     }
   
@@ -77,9 +77,9 @@ document.addEventListener('DOMContentLoaded', () => {
         window.location.href = '../explorar-eventos/explorar-eventos.html';
       });
     }
-
+// Funcion para verificar si hemos iniciado sesion y usar la libreria swal para mostrar avisos interactivos
     const verificarSesion = (rolesPermitidos, redirectUrl) => {
-      const rolUsuario = sessionStorage.getItem('rol'); // Obtener el rol del usuario
+      const rolUsuario = sessionStorage.getItem('rol'); 
       
       if (!rolUsuario) {
         Swal.fire({
@@ -93,7 +93,7 @@ document.addEventListener('DOMContentLoaded', () => {
           cancelButtonColor: '#B0BEC5',
         }).then((result) => {
           if (result.isConfirmed) {
-            window.location.href = '../login/login.html'; // Redirige al login si elige "Iniciar Sesión"
+            window.location.href = '../login/login.html'; 
           } else {
             Swal.fire({
               icon: 'info',
@@ -107,7 +107,6 @@ document.addEventListener('DOMContentLoaded', () => {
         return false;
       }
     
-      // Verificar si el rol del usuario está en los roles permitidos
       if (!rolesPermitidos.includes(rolUsuario)) {
         Swal.fire({
           icon: 'error',
@@ -119,7 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return false;
       }
     
-      // Redirige si cumple con los requisitos
+
       window.location.href = redirectUrl;
     };
 
@@ -153,7 +152,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Botones del footer
     if (inicioBtnFooter) {
       inicioBtnFooter.addEventListener('click', () => {
-        window.location.href = '../login/login.html'; // Misma página
+        window.location.href = '../login/login.html'; 
       });
     }
   
@@ -194,23 +193,19 @@ document.addEventListener('DOMContentLoaded', () => {
     const uneteAhoraBtn = document.querySelector('.unete-ahora');
 
   
-    // Obtener los datos del usuario desde sessionStorage
+
     const nombreCompleto = sessionStorage.getItem('nombre_completo');
     const tipoUsuario = sessionStorage.getItem('tipo_usuario');
     const rol = sessionStorage.getItem('rol')
 
 
-    // Si el usuario está logueado
     if (nombreCompleto && tipoUsuario) {
-      // Crear el mensaje de bienvenida
       bienvenidaDiv.classList.add('mensaje-bienvenida');
       bienvenidaDiv.textContent = `Bienvenido/a, ${nombreCompleto} (${tipoUsuario}) (${rol})`;
-      // Estilo del botón de cerrar sesión
       cerrarSesionBtn.textContent = 'Cerrar Sesión';
       cerrarSesionBtn.classList.add('cerrar-sesion-btn');
       cerrarSesionBtn.style.marginLeft = '10px';
   
-      // Añadir el mensaje y el botón al contenedor
       const bienvenidaContainer = document.createElement('div');
       bienvenidaContainer.classList.add('bienvenida-container');
       bienvenidaContainer.appendChild(bienvenidaDiv);
@@ -218,7 +213,6 @@ document.addEventListener('DOMContentLoaded', () => {
   
       menuContainer.appendChild(bienvenidaContainer);
   
-      // Ocultar botones de "Registro" e "Iniciar Sesión"
       if (registroBtn) registroBtn.style.display = 'none';
       if (inicioSesionBtn) inicioSesionBtn.style.display = 'none';
       if (inicioBtnFooter) inicioBtnFooter.style.display = 'none';
@@ -226,46 +220,41 @@ document.addEventListener('DOMContentLoaded', () => {
       if (uneteAhoraBtn) uneteAhoraBtn.style.display = 'none';
     }
   
-    // Acción del botón de cerrar sesión
     cerrarSesionBtn.addEventListener('click', () => {
-      // Eliminar datos del sessionStorage
       sessionStorage.clear();
   
-      // Redirigir al usuario a la página de inicio de sesión
       window.location.href = '../inicio/inicio.html';
     });
   });
 
+  //Funcion que nos permite iniciar el calendario mensual y actualizarlo de manera mensual
 function iniciarCalendario() {
-    let fechaActual = new Date(); // Fecha inicial para mostrar
+    let fechaActual = new Date(); 
 
-    // Función principal para cargar el calendario
     function cargarCalendario(fecha) {
-        const mesActual = fecha.getMonth(); // 0 es enero
+        const mesActual = fecha.getMonth(); 
         const anioActual = fecha.getFullYear();
 
-        // Establecemos el nombre del mes y el año
+
         const opcionesMes = { month: 'long', year: 'numeric' };
         const nombreMes = fecha.toLocaleDateString('es-ES', opcionesMes).toUpperCase();
         document.getElementById('mes-actual').textContent = nombreMes;
 
-        // Limpiar el calendario
         const calendarioGrid = document.querySelector('.calendar-grid');
         calendarioGrid.innerHTML = '';
 
-        // Crear los días vacíos hasta el primer día del mes
-        const primerDia = (new Date(anioActual, mesActual, 1).getDay() + 6) % 7; // Ajuste para que el lunes sea el inicio de la semana
+
+        const primerDia = (new Date(anioActual, mesActual, 1).getDay() + 6) % 7; 
         for (let i = 0; i < primerDia; i++) {
             const diaVacio = document.createElement('div');
             diaVacio.classList.add('day-box', 'empty-day');
             calendarioGrid.appendChild(diaVacio);
         }
 
-        // Crear los días del mes y guardar las fechas
-        const diasEnMes = new Date(anioActual, mesActual + 1, 0).getDate(); // Número de días en el mes
-        const hoy = new Date(); // Fecha de hoy para resaltar el día actual
+        const diasEnMes = new Date(anioActual, mesActual + 1, 0).getDate(); 
+        const hoy = new Date();
 
-        const fechasDelCalendario = []; // Array para guardar fechas en formato YYYY-MM-DD
+        const fechasDelCalendario = []; 
 
         for (let i = 1; i <= diasEnMes; i++) {
             const fechaCompleta = `${anioActual}-${String(mesActual + 1).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
@@ -275,7 +264,6 @@ function iniciarCalendario() {
             dia.classList.add('day-box');
             dia.textContent = i;
 
-            // Resaltar el día actual
             if (
                 i === hoy.getDate() &&
                 mesActual === hoy.getMonth() &&
@@ -287,10 +275,8 @@ function iniciarCalendario() {
             calendarioGrid.appendChild(dia);
         }
 
-        // Guardar las fechas en sessionStorage
         sessionStorage.setItem('fechasCalendario', JSON.stringify(fechasDelCalendario));
 
-        // Añadir días vacíos para completar la cuadrícula
         const totalCeldas = Math.ceil((diasEnMes + primerDia) / 7) * 7;
         for (let i = diasEnMes + primerDia; i < totalCeldas; i++) {
             const diaVacio = document.createElement('div');
@@ -301,17 +287,15 @@ function iniciarCalendario() {
 
     // Función para cambiar el mes
     function cambiarMes(offset) {
-        fechaActual.setMonth(fechaActual.getMonth() + offset); // Cambia al mes anterior o siguiente
-        cargarCalendario(fechaActual); // Cargar el calendario del nuevo mes
+        fechaActual.setMonth(fechaActual.getMonth() + offset);
+        cargarCalendario(fechaActual); 
 
-        // Llamar a actualizarEventosCalendario para resaltar los eventos después de cambiar de mes
         if (typeof actualizarEventosCalendario === 'function') {
             actualizarEventosCalendario();
         }
     }
 
 
-    // Botón "Cerrar" para cerrar el calendario y borrar sessionStorage
     const closeButton = document.querySelector('.sign-up');
     if (closeButton) {
         closeButton.addEventListener('click', () => {
@@ -321,10 +305,8 @@ function iniciarCalendario() {
     }
 
 
-    // Cargar el mes actual al inicio
     cargarCalendario(fechaActual);
 
-    // Eventos para cambiar el mes
     document.getElementById('prev-month').addEventListener('click', () => cambiarMes(-1));
     document.getElementById('next-month').addEventListener('click', () => cambiarMes(1));
 }

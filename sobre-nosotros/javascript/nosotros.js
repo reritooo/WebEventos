@@ -12,11 +12,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const BtnSolicitudes_Admin = document.querySelector('.Solicitudes');
   
     // Botones del footer
-    const inicioBtnFooter = document.querySelector('.menu-pie .enlace-login'); // Ajusta si el selector no coincide
+    const inicioBtnFooter = document.querySelector('.menu-pie .enlace-login');
     const registroBtnFooter = document.querySelector('.menu-pie .enlace-registrarse');
     const calendarioBtnFooter = document.querySelector('.menu-pie .enlace-calendario');
     const eventosBtnFooter = document.querySelector('.menu-pie .enlace-eventos');
-    const contactoBtnFooter = document.querySelector('.menu-pie .enlace-conocenos'); // Ahora será "Contacto"
+    const contactoBtnFooter = document.querySelector('.menu-pie .enlace-conocenos'); 
   
     // Botones principales del header
     if (registroBtn) {
@@ -57,7 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
   
     if (inicioBtnHeader) {
       inicioBtnHeader.addEventListener('click', () => {
-        window.location.href = '../inicio/inicio.html'; // Misma página
+        window.location.href = '../inicio/inicio.html'; 
       });
     }
   
@@ -76,7 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Botones del footer
     if (inicioBtnFooter) {
       inicioBtnFooter.addEventListener('click', () => {
-        window.location.href = '../login/login.html'; // Misma página
+        window.location.href = '../login/login.html'; 
       });
     }
   
@@ -105,7 +105,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const verificarSesion = (rolesPermitidos, redirectUrl) => {
-      const rolUsuario = sessionStorage.getItem('rol'); // Obtener el rol del usuario
+      const rolUsuario = sessionStorage.getItem('rol'); 
       
       if (!rolUsuario) {
         Swal.fire({
@@ -119,7 +119,7 @@ document.addEventListener('DOMContentLoaded', () => {
           cancelButtonColor: '#B0BEC5',
         }).then((result) => {
           if (result.isConfirmed) {
-            window.location.href = '../login/login.html'; // Redirige al login si elige "Iniciar Sesión"
+            window.location.href = '../login/login.html'; 
           } else {
             Swal.fire({
               icon: 'info',
@@ -145,7 +145,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return false;
       }
     
-      // Redirige si cumple con los requisitos
+
       window.location.href = redirectUrl;
     };
   
@@ -161,30 +161,27 @@ document.addEventListener('DOMContentLoaded', () => {
     const registroBtn = document.querySelector('.registro');
     const inicioSesionBtn = document.querySelector('.boton-inicio-sesion');
     const menuContainer = document.querySelector('.menu-container');
-    const bienvenidaDiv = document.createElement('div'); // Crear un contenedor para el mensaje de bienvenida
-    const cerrarSesionBtn = document.createElement('button'); // Crear un botón de cerrar sesión
-    const inicioBtnFooter = document.querySelector('.menu-pie .enlace-login'); // Ajusta si el selector no coincide
+    const bienvenidaDiv = document.createElement('div'); 
+    const cerrarSesionBtn = document.createElement('button'); 
+    const inicioBtnFooter = document.querySelector('.menu-pie .enlace-login'); 
     const registroBtnFooter = document.querySelector('.menu-pie .enlace-registrarse');
     const uneteAhoraBtn = document.querySelector('.unete-ahora');
     const BtnSolicitudes_Admin = document.querySelector('.Solicitudes');
   
-    // Obtener los datos del usuario desde sessionStorage
+   
     const nombreCompleto = sessionStorage.getItem('nombre_completo');
     const tipoUsuario = sessionStorage.getItem('tipo_usuario');
     const rol = sessionStorage.getItem('rol')
 
-    // Si el usuario está logueado
+    
     if (nombreCompleto && tipoUsuario) {
-      // Crear el mensaje de bienvenida
       bienvenidaDiv.classList.add('mensaje-bienvenida');
       bienvenidaDiv.textContent = `Bienvenido/a, ${nombreCompleto} (${tipoUsuario}) (${rol})`;
   
-      // Estilo del botón de cerrar sesión
       cerrarSesionBtn.textContent = 'Cerrar Sesión';
       cerrarSesionBtn.classList.add('cerrar-sesion-btn');
       cerrarSesionBtn.style.marginLeft = '10px';
   
-      // Añadir el mensaje y el botón al contenedor
       const bienvenidaContainer = document.createElement('div');
       bienvenidaContainer.classList.add('bienvenida-container');
       bienvenidaContainer.appendChild(bienvenidaDiv);
@@ -192,7 +189,6 @@ document.addEventListener('DOMContentLoaded', () => {
   
       menuContainer.appendChild(bienvenidaContainer);
   
-      // Ocultar botones de "Registro" e "Iniciar Sesión"
       if (registroBtn) registroBtn.style.display = 'none';
       if (inicioSesionBtn) inicioSesionBtn.style.display = 'none';
       if (inicioBtnFooter) inicioBtnFooter.style.display = 'none';
@@ -201,7 +197,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const verificarSesion = (rolesPermitidos, redirectUrl) => {
-      const rolUsuario = sessionStorage.getItem('rol'); // Obtener el rol del usuario
+      const rolUsuario = sessionStorage.getItem('rol'); 
       
       if (!rolUsuario) {
         Swal.fire({
@@ -215,7 +211,7 @@ document.addEventListener('DOMContentLoaded', () => {
           cancelButtonColor: '#B0BEC5',
         }).then((result) => {
           if (result.isConfirmed) {
-            window.location.href = '../login/login.html'; // Redirige al login si elige "Iniciar Sesión"
+            window.location.href = '../login/login.html'; 
           } else {
             Swal.fire({
               icon: 'info',
@@ -229,7 +225,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return false;
       }
     
-      // Verificar si el rol del usuario está en los roles permitidos
+      
       if (!rolesPermitidos.includes(rolUsuario)) {
         Swal.fire({
           icon: 'error',
@@ -241,7 +237,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return false;
       }
     
-      // Redirige si cumple con los requisitos
+      
       window.location.href = redirectUrl;
     };
 
@@ -251,12 +247,12 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
   
-    // Acción del botón de cerrar sesión
+    
     cerrarSesionBtn.addEventListener('click', () => {
-      // Eliminar datos del sessionStorage
+      
       sessionStorage.clear();
   
-      // Redirigir al usuario a la página de inicio de sesión
+      
       window.location.href = '../inicio/inicio.html';
     });
   });

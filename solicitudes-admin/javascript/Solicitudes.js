@@ -11,11 +11,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const BtnNotificaciones = document.querySelector('.Notificaciones');
   
     // Botones del footer
-    const inicioBtnFooter = document.querySelector('.menu-pie .enlace-login'); // Ajusta si el selector no coincide
+    const inicioBtnFooter = document.querySelector('.menu-pie .enlace-login'); 
     const registroBtnFooter = document.querySelector('.menu-pie .enlace-registrarse');
     const calendarioBtnFooter = document.querySelector('.menu-pie .enlace-calendario');
     const eventosBtnFooter = document.querySelector('.menu-pie .enlace-eventos');
-    const contactoBtnFooter = document.querySelector('.menu-pie .enlace-conocenos'); // Ahora será "Contacto"
+    const contactoBtnFooter = document.querySelector('.menu-pie .enlace-conocenos'); 
   
     // Botones principales del header
     if (registroBtn) {
@@ -56,7 +56,7 @@ document.addEventListener('DOMContentLoaded', () => {
   
     if (inicioBtnHeader) {
       inicioBtnHeader.addEventListener('click', () => {
-        window.location.href = '../inicio/inicio.html'; // Misma página
+        window.location.href = '../inicio/inicio.html';
       });
     }
   
@@ -75,7 +75,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Botones del footer
     if (inicioBtnFooter) {
       inicioBtnFooter.addEventListener('click', () => {
-        window.location.href = '../login/login.html'; // Misma página
+        window.location.href = '../login/login.html'; 
       });
     }
   
@@ -109,29 +109,24 @@ document.addEventListener('DOMContentLoaded', () => {
     const registroBtn = document.querySelector('.registro');
     const inicioSesionBtn = document.querySelector('.boton-inicio-sesion');
     const menuContainer = document.querySelector('.menu-container');
-    const bienvenidaDiv = document.createElement('div'); // Crear un contenedor para el mensaje de bienvenida
-    const cerrarSesionBtn = document.createElement('button'); // Crear un botón de cerrar sesión
-    const inicioBtnFooter = document.querySelector('.menu-pie .enlace-login'); // Ajusta si el selector no coincide
+    const bienvenidaDiv = document.createElement('div'); 
+    const cerrarSesionBtn = document.createElement('button'); 
+    const inicioBtnFooter = document.querySelector('.menu-pie .enlace-login'); 
     const registroBtnFooter = document.querySelector('.menu-pie .enlace-registrarse');
     const uneteAhoraBtn = document.querySelector('.unete-ahora');
   
-    // Obtener los datos del usuario desde sessionStorage
     const nombreCompleto = sessionStorage.getItem('nombre_completo');
     const tipoUsuario = sessionStorage.getItem('tipo_usuario');
     const rol = sessionStorage.getItem('rol')
 
-    // Si el usuario está logueado
     if (nombreCompleto && tipoUsuario) {
-      // Crear el mensaje de bienvenida
       bienvenidaDiv.classList.add('mensaje-bienvenida');
       bienvenidaDiv.textContent = `Bienvenido/a, ${nombreCompleto} (${tipoUsuario}) (${rol})`;
   
-      // Estilo del botón de cerrar sesión
       cerrarSesionBtn.textContent = 'Cerrar Sesión';
       cerrarSesionBtn.classList.add('cerrar-sesion-btn');
       cerrarSesionBtn.style.marginLeft = '10px';
   
-      // Añadir el mensaje y el botón al contenedor
       const bienvenidaContainer = document.createElement('div');
       bienvenidaContainer.classList.add('bienvenida-container');
       bienvenidaContainer.appendChild(bienvenidaDiv);
@@ -139,7 +134,6 @@ document.addEventListener('DOMContentLoaded', () => {
   
       menuContainer.appendChild(bienvenidaContainer);
   
-      // Ocultar botones de "Registro" e "Iniciar Sesión"
       if (registroBtn) registroBtn.style.display = 'none';
       if (inicioSesionBtn) inicioSesionBtn.style.display = 'none';
       if (inicioBtnFooter) inicioBtnFooter.style.display = 'none';
@@ -147,12 +141,9 @@ document.addEventListener('DOMContentLoaded', () => {
       if (uneteAhoraBtn) uneteAhoraBtn.style.display = 'none';
     }
   
-    // Acción del botón de cerrar sesión
     cerrarSesionBtn.addEventListener('click', () => {
-      // Eliminar datos del sessionStorage
       sessionStorage.clear();
   
-      // Redirigir al usuario a la página de inicio de sesión
       window.location.href = '../login/login.html';
     });
 
@@ -168,37 +159,36 @@ document.addEventListener('DOMContentLoaded', () => {
     const nextButton = document.querySelector(".next-button");
 
     const SOLICITUDES_POR_PAGINA = 2;
-    let solicitudes = []; // Array para almacenar todas las solicitudes
+    let solicitudes = []; 
     let paginaActual = 1;
 
-// Cargar todas las solicitudes desde el servidor
+
 async function cargarSolicitudes() {
   try {
       const response = await fetch("http://localhost:3000/solicitudes-eventos");
       const todasLasSolicitudes = await response.json();
 
-      // Filtrar las solicitudes con estado 'pendiente'
+      
       solicitudes = todasLasSolicitudes.filter((solicitud) => solicitud.estado_solicitud === "pendiente");
 
-      renderizarSolicitudes(); // Mostrar las solicitudes de la primera página
-      actualizarBotonesPaginacion(); // Actualizar el estado de los botones
+      renderizarSolicitudes(); 
+      actualizarBotonesPaginacion(); 
   } catch (error) {
       console.error("Error al cargar las solicitudes:", error);
   }
 }
 
 
-    // Renderizar las solicitudes en la página actual
+  
     function renderizarSolicitudes() {
-        solicitudList.innerHTML = ""; // Limpiar la lista
+        solicitudList.innerHTML = ""; 
 
-        // Calcular el índice inicial y final de las solicitudes para la página actual
+        
         const inicio = (paginaActual - 1) * SOLICITUDES_POR_PAGINA;
         const fin = inicio + SOLICITUDES_POR_PAGINA;
 
-        const solicitudesPagina = solicitudes.slice(inicio, fin); // Obtener las solicitudes de la página actual
+        const solicitudesPagina = solicitudes.slice(inicio, fin); 
 
-        // Renderizar las solicitudes
         solicitudesPagina.forEach((solicitud) => {
             const solicitudItem = document.createElement("li");
             solicitudItem.classList.add("solicitud-item");
@@ -282,7 +272,6 @@ async function cargarSolicitudes() {
                     confirmButtonColor: "#FF6B6B",
                 });
 
-                // Eliminar la solicitud aprobada del array y volver a renderizar
                 solicitudes = solicitudes.filter((solicitud) => solicitud.id_solicitud !== parseInt(id));
                 renderizarSolicitudes();
                 actualizarBotonesPaginacion();
@@ -326,7 +315,6 @@ async function cargarSolicitudes() {
                     confirmButtonColor: "#FF6B6B",
                 });
 
-                // Eliminar la solicitud rechazada del array y volver a renderizar
                 solicitudes = solicitudes.filter((solicitud) => solicitud.id_solicitud !== parseInt(id));
                 renderizarSolicitudes();
                 actualizarBotonesPaginacion();

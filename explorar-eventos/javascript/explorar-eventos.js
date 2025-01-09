@@ -16,11 +16,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   
     // Botones del footer
-    const inicioBtnFooter = document.querySelector('.menu-pie .enlace-login'); // Ajusta si el selector no coincide
+    const inicioBtnFooter = document.querySelector('.menu-pie .enlace-login'); 
     const registroBtnFooter = document.querySelector('.menu-pie .enlace-registrarse');
     const calendarioBtnFooter = document.querySelector('.menu-pie .enlace-calendario');
     const eventosBtnFooter = document.querySelector('.menu-pie .enlace-eventos');
-    const contactoBtnFooter = document.querySelector('.menu-pie .enlace-conocenos'); // Ahora será "Contacto"
+    const contactoBtnFooter = document.querySelector('.menu-pie .enlace-conocenos'); 
   
     // Botones principales del header
     if (registroBtn) {
@@ -61,7 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
   
     if (inicioBtnHeader) {
       inicioBtnHeader.addEventListener('click', () => {
-        window.location.href = '../inicio/inicio.html'; // Misma página
+        window.location.href = '../inicio/inicio.html'; 
       });
     }
   
@@ -75,7 +75,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Botones del footer
     if (inicioBtnFooter) {
       inicioBtnFooter.addEventListener('click', () => {
-        window.location.href = '../login/login.html'; // Misma página
+        window.location.href = '../login/login.html'; 
       });
     }
   
@@ -106,7 +106,7 @@ document.addEventListener('DOMContentLoaded', () => {
     //Botones gestionar eventos
 
     const verificarSesion = (rolRequerido, redirectUrl) => {
-      const rolUsuario = sessionStorage.getItem('rol'); // Obtener el rol del usuario
+      const rolUsuario = sessionStorage.getItem('rol');
       if (!rolUsuario) {
         Swal.fire({
           icon: 'warning',
@@ -119,7 +119,7 @@ document.addEventListener('DOMContentLoaded', () => {
           cancelButtonColor: '#B0BEC5',
         }).then((result) => {
           if (result.isConfirmed) {
-            window.location.href = '../login/login.html'; // Redirige al login si elige "Iniciar Sesión"
+            window.location.href = '../login/login.html'; 
           } else {
             Swal.fire({
               icon: 'info',
@@ -142,7 +142,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         return false;
       }
-      window.location.href = redirectUrl; // Redirige si cumple con los requisitos
+      window.location.href = redirectUrl; 
     };
   
     if (BtnSolicitudes_Admin) {
@@ -180,9 +180,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const flechaIzquierda = document.getElementById('flecha-izquierda');
     const flechaDerecha = document.getElementById('flecha-derecha');
 
-      // Función para verificar si hay sesión activa
+      
   const verificarSesionParaDetalles = () => {
-    const rolUsuario = sessionStorage.getItem('rol'); // Obtener el rol del usuario
+    const rolUsuario = sessionStorage.getItem('rol'); 
     if (!rolUsuario) {
       Swal.fire({
         icon: 'warning',
@@ -195,10 +195,10 @@ document.addEventListener('DOMContentLoaded', () => {
         cancelButtonColor: '#B0BEC5',
       }).then((result) => {
         if (result.isConfirmed) {
-          // Redirige al login si elige "Iniciar Sesión"
+          
           window.location.href = '../login/login.html';
         } else {
-          // Mostrar una alerta informativa si elige "No Iniciar"
+          
           Swal.fire({
             icon: 'info',
             title: 'Continuar sin Iniciar Sesión',
@@ -208,15 +208,15 @@ document.addEventListener('DOMContentLoaded', () => {
           });
         }
       });
-      return false; // Detener la acción del clic
+      return false;
     }
-    return true; // Continuar si hay sesión activa
+    return true;
   };
 
   
  // Función para renderizar una página de eventos
  const renderizarEventos = () => {
-  listaEventos.innerHTML = ''; // Limpiar eventos actuales
+  listaEventos.innerHTML = ''; 
 
   const inicio = paginaActual * eventosPorPagina;
   const fin = inicio + eventosPorPagina;
@@ -226,26 +226,26 @@ document.addEventListener('DOMContentLoaded', () => {
     const eventoDiv = document.createElement('div');
     eventoDiv.classList.add('evento');
   
-    // Generar contenido del evento
+    
     eventoDiv.innerHTML = `
       <div class="titulo-evento">${evento.titulo}</div>
       <div class="descripcion-evento">${evento.descripcion}</div>
       <div class="fecha-evento">Fecha: ${new Date(evento.fecha).toLocaleDateString()}</div>
     `;
   
-    // Si el estado del evento es "finalizado", añadir el estado destacado
+    
     if (evento.estado_temporal === 'finalizado') {
       const estadoDiv = document.createElement('div');
       estadoDiv.textContent = 'Evento Finalizado';
-      estadoDiv.classList.add('estado-evento'); // Clase CSS para resaltar el estado
+      estadoDiv.classList.add('estado-evento'); 
       eventoDiv.appendChild(estadoDiv);
     }
   
-    // Agregar manejador de clic para redirigir y guardar el título en sessionStorage
+ 
     eventoDiv.addEventListener('click', () => {
       if (verificarSesionParaDetalles()) {
-        sessionStorage.setItem('tituloEvento', evento.titulo); // Guardar el título del evento
-        window.location.href = `../detalles-eventos/detalles-eventos.html`; // Redirigir
+        sessionStorage.setItem('tituloEvento', evento.titulo); 
+        window.location.href = `../detalles-eventos/detalles-eventos.html`; 
       }
     });
   
@@ -253,7 +253,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   
 
-  // Habilitar o deshabilitar flechas según la página
+
   flechaIzquierda.disabled = paginaActual === 0;
   flechaDerecha.disabled = fin >= eventos.length;
 };
@@ -296,29 +296,29 @@ document.addEventListener('DOMContentLoaded', () => {
     const registroBtn = document.querySelector('.registro');
     const inicioSesionBtn = document.querySelector('.boton-inicio-sesion');
     const menuContainer = document.querySelector('.menu-container');
-    const bienvenidaDiv = document.createElement('div'); // Crear un contenedor para el mensaje de bienvenida
-    const cerrarSesionBtn = document.createElement('button'); // Crear un botón de cerrar sesión
-    const inicioBtnFooter = document.querySelector('.menu-pie .enlace-login'); // Ajusta si el selector no coincide
+    const bienvenidaDiv = document.createElement('div'); 
+    const cerrarSesionBtn = document.createElement('button'); 
+    const inicioBtnFooter = document.querySelector('.menu-pie .enlace-login'); 
     const registroBtnFooter = document.querySelector('.menu-pie .enlace-registrarse');
     const uneteAhoraBtn = document.querySelector('.unete-ahora');
   
-    // Obtener los datos del usuario desde sessionStorage
+
     const nombreCompleto = sessionStorage.getItem('nombre_completo');
     const tipoUsuario = sessionStorage.getItem('tipo_usuario');
     const rol = sessionStorage.getItem('rol')
 
-    // Si el usuario está logueado
+
     if (nombreCompleto && tipoUsuario) {
-      // Crear el mensaje de bienvenida
+
       bienvenidaDiv.classList.add('mensaje-bienvenida');
       bienvenidaDiv.textContent = `Bienvenido/a, ${nombreCompleto} (${tipoUsuario}) (${rol})`;;
   
-      // Estilo del botón de cerrar sesión
+
       cerrarSesionBtn.textContent = 'Cerrar Sesión';
       cerrarSesionBtn.classList.add('cerrar-sesion-btn');
       cerrarSesionBtn.style.marginLeft = '10px';
   
-      // Añadir el mensaje y el botón al contenedor
+
       const bienvenidaContainer = document.createElement('div');
       bienvenidaContainer.classList.add('bienvenida-container');
       bienvenidaContainer.appendChild(bienvenidaDiv);
@@ -326,7 +326,7 @@ document.addEventListener('DOMContentLoaded', () => {
   
       menuContainer.appendChild(bienvenidaContainer);
   
-      // Ocultar botones de "Registro" e "Iniciar Sesión"
+
       if (registroBtn) registroBtn.style.display = 'none';
       if (inicioSesionBtn) inicioSesionBtn.style.display = 'none';
       if (inicioBtnFooter) inicioBtnFooter.style.display = 'none';
@@ -335,7 +335,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const verificarSesion = (rolesPermitidos, redirectUrl) => {
-      const rolUsuario = sessionStorage.getItem('rol'); // Obtener el rol del usuario
+      const rolUsuario = sessionStorage.getItem('rol'); 
       
       if (!rolUsuario) {
         Swal.fire({
@@ -349,7 +349,7 @@ document.addEventListener('DOMContentLoaded', () => {
           cancelButtonColor: '#B0BEC5',
         }).then((result) => {
           if (result.isConfirmed) {
-            window.location.href = '../login/login.html'; // Redirige al login si elige "Iniciar Sesión"
+            window.location.href = '../login/login.html';
           } else {
             Swal.fire({
               icon: 'info',
@@ -363,7 +363,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return false;
       }
     
-      // Verificar si el rol del usuario está en los roles permitidos
+
       if (!rolesPermitidos.includes(rolUsuario)) {
         Swal.fire({
           icon: 'error',
@@ -375,7 +375,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return false;
       }
     
-      // Redirige si cumple con los requisitos
+
       window.location.href = redirectUrl;
     };
 
@@ -385,23 +385,23 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
   
-    // Acción del botón de cerrar sesión
+
     cerrarSesionBtn.addEventListener('click', () => {
-      // Eliminar datos del sessionStorage
+
       sessionStorage.clear();
   
-      // Redirigir al usuario a la página de inicio de sesión
+
       window.location.href = '../inicio/inicio.html';
     });
   });
 
   function iniciarCalendarioSemanal() {
-    let fechaActual = new Date(); // Fecha inicial para mostrar
+    let fechaActual = new Date();
 
     // Función principal para cargar el calendario semanal
     function cargarCalendarioSemanal(fecha) {
         const inicioSemana = new Date(fecha);
-        inicioSemana.setDate(fecha.getDate() - fecha.getDay() + 1); // Ajustar al lunes (inicio de la semana)
+        inicioSemana.setDate(fecha.getDate() - fecha.getDay() + 1);
 
         const semanaHeader = document.getElementById('semana-actual');
         const opcionesFecha = { day: 'numeric', month: 'long', year: 'numeric' };
@@ -410,39 +410,33 @@ document.addEventListener('DOMContentLoaded', () => {
         finSemana.setDate(inicioSemana.getDate() + 6);
         const finTexto = finSemana.toLocaleDateString('es-ES', opcionesFecha);
 
-        // Mostrar el rango de fechas de la semana
+
         semanaHeader.textContent = `${inicioTexto} - ${finTexto}`;
 
-        // Limpiar los días de la semana
         const weekDaysContainer = document.querySelector('.week-days');
         weekDaysContainer.innerHTML = '';
 
         const diasSemana = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
         const hoy = new Date();
 
-        // Crear los días de la semana
         for (let i = 0; i < 7; i++) {
             const dia = document.createElement('div');
             dia.classList.add('day');
 
-            // Calcular la fecha del día
             const fechaDia = new Date(inicioSemana);
             fechaDia.setDate(inicioSemana.getDate() + i);
 
-            // Añadir el nombre del día
             const diaNombre = document.createElement('span');
             diaNombre.classList.add('day-name');
             diaNombre.textContent = diasSemana[i];
             dia.appendChild(diaNombre);
 
-            // Añadir la fecha del día
             const diaFecha = document.createElement('span');
             diaFecha.classList.add('date');
             diaFecha.textContent = fechaDia.getDate();
             dia.setAttribute('data-date', fechaDia.toISOString().split('T')[0]);
             dia.appendChild(diaFecha);
 
-            // Resaltar el día actual
             if (
                 fechaDia.getDate() === hoy.getDate() &&
                 fechaDia.getMonth() === hoy.getMonth() &&
@@ -457,7 +451,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Función para cambiar la semana
     function cambiarSemana(offset) {
-        fechaActual.setDate(fechaActual.getDate() + offset * 7); // Cambia a la semana anterior o siguiente
+        fechaActual.setDate(fechaActual.getDate() + offset * 7);
         cargarCalendarioSemanal(fechaActual);
     }
 
@@ -473,21 +467,17 @@ document.addEventListener('DOMContentLoaded', () => {
 document.addEventListener('DOMContentLoaded', iniciarCalendarioSemanal);
 
 
-  // Obtener el rol y otros datos del usuario desde el sessionStorage
 const rolUsuario = sessionStorage.getItem("rol");
 
-// Seleccionar las secciones del HTML que deben mostrarse solo para usuarios Admin o cuando hay sesión activa
+
 const seccionGestionEventos = document.querySelector(".seccion-contenido-2");
 
-// Verificar si el usuario ha iniciado sesión
+
 if (!rolUsuario) {
-  // Si no hay sesión activa, ocultar la sección y redirigir al inicio de sesión
   seccionGestionEventos.style.display = "flex";
 } else if (rolUsuario !== "Admin") {
-  // Si el usuario ha iniciado sesión pero no es admin, ocultar la sección
   seccionGestionEventos.style.display = "none";
 } else {
-  // Mostrar la sección si el usuario es Admin
   seccionGestionEventos.style.display = "flex";
 }
 

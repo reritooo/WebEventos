@@ -1,0 +1,58 @@
+
+# Documentación del Proyecto: Centro de Notificaciones
+
+## Descripción General
+
+El Centro de Notificaciones proporciona a los usuarios un espacio centralizado para visualizar y gestionar mensajes relacionados con eventos y actividades relevantes en STEAM Connect.
+
+## Tecnologías Utilizadas
+
+1. **HTML**: Estructura de la página, incluyendo un panel de notificaciones y botones de navegación.
+2. **CSS**: Estilos personalizados para asegurar un diseño limpio, profesional y adaptativo.
+3. **JavaScript**:
+   - Gestión dinámica de notificaciones mediante `fetch`.
+   - Paginación para navegar entre notificaciones.
+   - Formateo de fechas para mostrar tiempos relativos (p. ej., "hace 2 días").
+
+## Características Principales
+
+1. **Panel de Notificaciones**:
+   - Visualización de notificaciones con título, contenido y tiempo de publicación.
+   - Estilo claro y organizado para facilitar la lectura.
+
+2. **Paginación**:
+   - Botones "Anterior" y "Siguiente" para navegar entre páginas de notificaciones.
+   - Actualización dinámica de contenido según la página seleccionada.
+
+3. **Conexión con API**:
+   - Endpoint `http://localhost:3000/notificaciones` para cargar notificaciones desde el servidor.
+
+4. **Interactividad del Usuario**:
+   - Botón de "Volver" para regresar a la página anterior.
+   - Mensajes en caso de error al cargar las notificaciones.
+
+5. **Diseño Responsivo**:
+   - Adaptación automática para dispositivos móviles y de escritorio.
+
+## Estructura de Archivos
+
+1. **HTML**:
+   - Estructura básica del panel de notificaciones y paginación.
+2. **CSS**:
+   - Estilos personalizados para el panel de notificaciones y botones.
+3. **JavaScript**:
+   - `notificaciones.js`: Manejo de carga, paginación y renderización de notificaciones.
+
+## Flujo de Trabajo
+
+1. **Inicio**:
+   - El usuario accede al Centro de Notificaciones desde el menú principal.
+
+2. **Interacción**:
+   - Visualiza las notificaciones en el panel.
+   - Navega entre páginas utilizando los botones de paginación.
+
+3. **Resultados**:
+   - Notificaciones cargadas exitosamente: Se muestran en el panel con paginación activa.
+   - Error en la carga: Mensaje informando al usuario sobre el problema.
+

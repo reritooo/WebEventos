@@ -1,15 +1,15 @@
-/* Estilo general para body */
+/*Seccion del header*/
+
 body {
   font-family: Arial, sans-serif;
   margin: 0;
   padding: 0;
   display: flex;
-  flex-direction: column; /* Asegura que el header, main y footer estén en columna */
-  min-height: 100vh; /* Ocupa toda la altura de la ventana */
+  flex-direction: column; 
+  min-height: 100vh;
   background-color: #ffffff;
 }
 
-/* Header */
 .encabezado {
   width: 100%;
   background: #f8f8f8;
@@ -20,18 +20,16 @@ body {
   padding: 20px 10px;
 }
 
-/* Barra de navegación superior */
 .menu-container {
   display: flex;
-  justify-content: space-between; /* Distribuye el logo y los botones */
-  align-items: center; /* Alinea verticalmente todos los elementos */
+  justify-content: space-between; 
+  align-items: center; 
   width: 90%;
   max-width: 1200px;
   margin: 0 auto;
   padding: 10px 0;
 }
 
-/* Logo */
 .logo {
   color: #FF7B7B;
   font-size: 20px;
@@ -39,12 +37,11 @@ body {
   margin-right: 20px;
 }
 
-/* Menú */
 .menu {
   display: flex;
-  justify-content: center; /* Centra los elementos del menú */
+  justify-content: center; 
   align-items: center;
-  gap: 20px; /* Espaciado entre elementos del menú */
+  gap: 20px; 
 }
 
 .menu div {
@@ -58,7 +55,7 @@ body {
   color: #FF7B7B;
 }
 
-/* Botones */
+/*  */
 .boton-inicio-sesion {
   background: #FF7B7B;
   color: white;
@@ -78,14 +75,13 @@ body {
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
-  margin-right: 20px; /* Espacio entre Registro e Iniciar Sesión */
+  margin-right: 20px; 
 }
 
 .registro:hover {
   color: #FF7B7B;
 }
 
-/* Contenido principal */
 .contenedor-texto {
   margin: 40px auto;
   text-align: center;
@@ -107,7 +103,6 @@ body {
   margin: 20px 0;
 }
 
-/* Botones principales */
 .contenedor-botones {
   display: flex;
   flex-direction: column;
@@ -146,7 +141,6 @@ body {
   text-decoration: underline;
 }
 
-/* Estilo del mensaje de bienvenida */
 .mensaje-bienvenida {
   font-size: 16px;
   font-weight: bold;
@@ -154,7 +148,6 @@ body {
   margin-right: 10px;
 }
 
-/* Estilo del contenedor de bienvenida */
 .bienvenida-container {
   display: flex;
   align-items: center;
@@ -162,7 +155,6 @@ body {
   margin-left: auto;
 }
 
-/* Botón de cerrar sesión */
 .cerrar-sesion-btn {
   background-color: #FF7B7B;
   color: white;
@@ -179,39 +171,39 @@ body {
   background-color: #e06666;
 }
 
-/* Responsividad */
+
 @media (max-width: 768px) {
   .menu-container {
     flex-wrap: wrap;
-    justify-content: center; /* Centra todos los elementos en pantallas medianas */
+    justify-content: center;
   }
 
   .logo {
-    margin-bottom: 10px; /* Espacio debajo del logo */
+    margin-bottom: 10px;
     text-align: center;
   }
 
   .menu {
-    flex-wrap: wrap; /* Permite que el menú se ajuste automáticamente */
+    flex-wrap: wrap; 
     gap: 10px;
   }
 
   .boton-inicio-sesion,
   .registro {
-    margin: 5px 0; /* Espaciado vertical en pantallas pequeñas */
+    margin: 5px 0; 
     justify-content: center;
   }
 }
 
 @media (max-width: 480px) {
   .menu-container {
-    flex-direction: column; /* Apila todos los elementos */
+    flex-direction: column; 
     text-align: center;
     gap: 10px;
   }
 
   .menu {
-    flex-direction: column; /* Apila los elementos del menú */
+    flex-direction: column;
     gap: 10px;
   }
 
@@ -231,8 +223,8 @@ body {
 
 .calendar {
   width: 90%;
-  max-width: 1200px; /* Tamaño máximo del calendario */
-  margin: 20px auto; /* Márgenes superior e inferior */
+  max-width: 1200px; 
+  margin: 20px auto;
   text-align: center;
   border: 1px solid #f2f2f2;
   border-radius: 15px;
@@ -244,22 +236,21 @@ body {
   flex-direction: column;
 }
 
-/* Título del mes */
 .month-year {
   margin-bottom: 30px;
 }
 
 .text-wrapper-2 {
-  font-size: 2.5em; /* Ajusta el tamaño si es necesario */
+  font-size: 2.5em; 
   font-weight: bold;
   color: #FF7B7B;
-  align-self: start; /* Alinea al inicio verticalmente */
-  justify-self: start; /* Alinea al inicio horizontalmente */
-  margin: 0; /* Elimina márgenes innecesarios */
-  padding: 0 10px; /* Opcional: espaciado dentro del título */
+  align-self: start; 
+  justify-self: start; 
+  margin: 0; 
+  padding: 0 10px; 
 }
 
-/* Botones de cerrar y encabezado */
+
 .big-fill {
   position: absolute;
   top: 20px;
@@ -293,7 +284,7 @@ body {
   text-transform: uppercase;
 }
 
-/* Días de la semana */
+
 .days-header {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
@@ -305,7 +296,7 @@ body {
   text-transform: uppercase;
 }
 
-/* Cuadrícula de los días */
+
 .calendar-grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
@@ -335,55 +326,51 @@ body {
   border: none;
 }
 
-/* Estilo base para los días con eventos */
 .evento-dia {
-  background-color: #FFCCCB; /* Color de fondo */
-  border: 2px solid #FF5733; /* Borde resaltado */
-  color: #333; /* Color del texto */
-  font-weight: bold; /* Negrita */
-  text-align: center; /* Centrar contenido */
-  transition: transform 0.2s ease, background-color 0.2s ease; /* Transición suave */
+  background-color: #FFCCCB; 
+  border: 2px solid #FF5733; 
+  color: #333; 
+  font-weight: bold; 
+  text-align: center; 
+  transition: transform 0.2s ease, background-color 0.2s ease; 
 }
 
-/* Cambiar el cursor al pasar el ratón */
 .evento-dia:hover {
-  background-color: #FF7B7B; /* Color más intenso al pasar el ratón */
-  color: white; /* Cambiar el texto a blanco para destacar */
-  transform: scale(1.05); /* Ampliar ligeramente */
-  cursor: pointer; /* Mostrar puntero */
+  background-color: #FF7B7B;
+  color: white; 
+  transform: scale(1.05);
+  cursor: pointer; 
 }
 
-/* Estilo base para los días con eventos finalizados */
 .evento-finalizado {
-  background-color: #FFF9C4; /* Fondo amarillo claro */
-  border: 2px solid #FDD835; /* Borde amarillo intenso */
-  color: #FBC02D; /* Texto en amarillo más oscuro */
-  font-weight: bold; /* Negrita */
-  text-align: center; /* Centrar contenido */
-  transition: transform 0.2s ease, background-color 0.2s ease; /* Transición suave */
+  background-color: #FFF9C4;
+  border: 2px solid #FDD835; 
+  color: #FBC02D; 
+  font-weight: bold; 
+  text-align: center;
+  transition: transform 0.2s ease, background-color 0.2s ease; 
 }
 
-/* Cambiar el cursor al pasar el ratón */
+
 .evento-finalizado:hover {
-  background-color: #FFEE58; /* Fondo amarillo más intenso al pasar el ratón */
-  color: white; /* Texto blanco para destacar */
-  transform: scale(1.05); /* Ampliar ligeramente */
-  cursor: pointer; /* Mostrar puntero */
+  background-color: #FFEE58; 
+  color: white; 
+  transform: scale(1.05); 
+  cursor: pointer;
 }
 
 
 
 
 
-/* Tooltip para los eventos */
 .evento-dia[title] {
   position: relative;
 }
 
 .evento-dia[title]::after {
-  content: attr(title); /* Mostrar contenido del atributo title */
+  content: attr(title); 
   position: absolute;
-  bottom: 110%; /* Posicionar encima del día */
+  bottom: 110%; 
   left: 50%;
   transform: translateX(-50%);
   background-color: #333;
@@ -407,54 +394,54 @@ body {
 
 #prev-month,
 #next-month {
-    background-color: #FF7B7B; /* Color de fondo */
-    color: white; /* Color del texto */
-    border: none; /* Sin bordes */
-    border-radius: 5px; /* Bordes redondeados */
-    padding: 10px 20px; /* Espaciado interno */
-    font-size: 16px; /* Tamaño de fuente */
-    cursor: pointer; /* Cambia el cursor al pasar */
-    transition: background-color 0.3s ease, transform 0.2s ease; /* Efecto suave */
-    margin: 10px; /* Espaciado entre botones */
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Sombra */
+    background-color: #FF7B7B; 
+    color: white; 
+    border: none; 
+    border-radius: 5px; 
+    padding: 10px 20px; 
+    font-size: 16px; 
+    cursor: pointer; 
+    transition: background-color 0.3s ease, transform 0.2s ease; 
+    margin: 10px; 
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
 }
 
 #prev-month:hover,
 #next-month:hover {
-    background-color: #FF7B7B; /* Color más oscuro al pasar el mouse */
-    transform: translateY(-2px); /* Elevar ligeramente al pasar el mouse */
+    background-color: #FF7B7B; 
+    transform: translateY(-2px); 
 }
 
 #prev-month:active,
 #next-month:active {
-    background-color: #FF7B7B; /* Color más oscuro al hacer clic */
-    transform: translateY(0); /* Restablecer la elevación al hacer clic */
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); /* Sombra reducida */
+    background-color: #FF7B7B;
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); 
 }
 
 #prev-month:focus,
 #next-month:focus {
-    outline: none; /* Sin borde de enfoque */
-    box-shadow: 0 0 0 3px rgba(255, 111, 97, 0.5); /* Resaltado con sombra */
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(255, 111, 97, 0.5); 
 }
 
-/* Estilo para resaltar el día actual en un verde pastel */
+
 .current-day {
-  background-color: #d5f5d5; /* Verde pastel */
-  border: 2px solid #73dd73; /* Verde suave para el borde */
-  border-radius: 10px; /* Bordes ligeramente redondeados */
-  color: #2f4f4f; /* Texto en verde oscuro (DarkSlateGray) */
-  font-weight: bold; /* Negrita para el texto */
-  box-shadow: 0 0 5px rgba(162, 213, 162, 0.5); /* Sombra suave */
-  transition: all 0.3s ease; /* Transición suave */
+  background-color: #d5f5d5; 
+  border: 2px solid #73dd73; 
+  border-radius: 10px; 
+  color: #2f4f4f; 
+  font-weight: bold; 
+  box-shadow: 0 0 5px rgba(162, 213, 162, 0.5); 
+  transition: all 0.3s ease; 
 }
 
-/* Efecto al pasar el mouse sobre el día actual */
+
 .current-day:hover {
-  background-color: #eafbe3; /* Verde pastel más claro al pasar el mouse */
-  border-color: #cde9cd; /* Verde más claro para el borde */
-  box-shadow: 0 0 10px rgba(205, 233, 205, 0.6); /* Sombra más intensa */
-  cursor: pointer; /* Mostrar que es interactivo */
+  background-color: #eafbe3; 
+  border-color: #cde9cd;
+  box-shadow: 0 0 10px rgba(205, 233, 205, 0.6); 
+  cursor: pointer; 
 }
 
 
@@ -462,11 +449,10 @@ body {
 
 
 
-/* Media query para pantallas pequeñas */
 @media (max-width: 768px) {
   .calendar {
     width: 95%;
-    height: 80vh; /* Ajustamos para pantallas pequeñas */
+    height: 80vh; 
     padding: 20px;
   }
 
@@ -493,7 +479,6 @@ body {
   }
 }
 
-/* Media query para pantallas muy pequeñas (como teléfonos móviles) */
 @media (max-width: 480px) {
   .calendar {
     width: 100%;
@@ -525,7 +510,7 @@ body {
 
 /* Footer */
 
-/* Contenedor principal del pie de página */
+
 .pie-pagina {
   width: 100%;
   background: white;
@@ -543,7 +528,6 @@ body {
   gap: 20px;
 }
 
-/* Redes sociales */
 .redes-sociales {
   display: flex;
   justify-content: center;
@@ -565,7 +549,6 @@ body {
   color: #FF4C4C;
 }
 
-/* Descripción */
 .descripcion-pie {
   font-size: 16px;
   font-family: "DM Sans", sans-serif;
@@ -576,7 +559,6 @@ body {
   max-width: 800px;
 }
 
-/* Línea divisora */
 .linea-divisora {
   width: 100%;
   height: 2px;
@@ -584,7 +566,6 @@ body {
   opacity: 0.5;
 }
 
-/* Título del pie */
 .titulo-pie {
   font-size: 24px;
   font-family: "DM Sans", sans-serif;
@@ -593,7 +574,7 @@ body {
   text-align: center;
 }
 
-/* Menú del pie */
+
 .menu-pie {
   display: flex;
   justify-content: center;
@@ -614,7 +595,6 @@ body {
   color: #FF4C4C;
 }
 
-/* Imagen del pie */
 .imagen-pie {
   display: flex;
   justify-content: center;
@@ -625,7 +605,7 @@ body {
   height: auto;
 }
 
-/* Responsividad */
+
 @media (max-width: 768px) {
   .redes-sociales {
     gap: 15px;
@@ -637,11 +617,11 @@ body {
 
   .menu-pie {
     gap: 20px;
-    flex-direction: column; /* Apila los enlaces */
+    flex-direction: column; 
   }
 
   .imagen-pie img {
-    max-width: 150px; /* Reduce el tamaño de la imagen */
+    max-width: 150px; 
   }
 }
 

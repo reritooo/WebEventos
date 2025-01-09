@@ -1,0 +1,64 @@
+
+# Documentación del Proyecto: Formulario de Añadir Evento
+
+## Descripción General
+
+Este componente tiene como objetivo proporcionar un formulario web funcional para la creación de eventos, dirigido a administradores y usuarios en roles específicos. El diseño es responsivo y asegura la correcta validación de datos antes de ser enviados al servidor.
+
+## Tecnologías Utilizadas
+
+1. **HTML**: Estructura del formulario y de los elementos interactivos.
+2. **CSS**: Estilización personalizada con clases para garantizar una experiencia de usuario moderna y responsiva.
+3. **JavaScript**:
+   - Manejo de eventos.
+   - Validación de datos.
+   - Comunicación con APIs mediante `fetch`.
+
+4. **Librerías externas**:
+   - **Font Awesome**: Íconos para elementos visuales como botones.
+   - **SweetAlert2**: Ventanas emergentes para mensajes de error o éxito.
+
+## Características Principales
+
+1. **Formulario de Eventos**:
+   - Campos para ingresar información básica: título, descripción, público objetivo, fecha, hora, ubicación, categoría y organizador.
+   - Validación en tiempo real (p. ej., fechas no válidas, campos requeridos).
+
+2. **Interacciones**:
+   - Botón de "Añadir" con validación previa.
+   - Botón de "Volver" para regresar a la página anterior.
+
+3. **Conexión con APIs**:
+   - Carga dinámica de categorías y organizadores desde un servidor local (`http://localhost:3000`).
+   - Envío de datos mediante solicitudes `POST` al servidor para guardar eventos o solicitudes de eventos.
+
+4. **Roles del Usuario**:
+   - **Admin**: Permite asignar un organizador al evento.
+   - **Usuario**: Genera una solicitud de evento con detalles adicionales.
+
+## Estructura de Archivos
+
+1. **HTML**:
+   - Archivo principal que contiene la estructura del formulario.
+
+2. **CSS**:
+   - Estilo moderno y responsivo, con un esquema de colores dominado por tonos cálidos como el rojo (#FF7B7B).
+   - Soporte para dispositivos móviles mediante consultas de medios (`@media`).
+
+3. **JavaScript**:
+   - Validación de campos y manejo de errores (por ejemplo, fechas no válidas).
+   - Funciones asíncronas para interactuar con APIs (`cargarCategorias`, `cargarOrganizadores`, `enviarEvento`).
+
+## Flujo de Trabajo
+
+1. **Inicio**:
+   - El usuario accede al formulario y puede ver un diseño limpio y estructurado.
+   - Se cargan dinámicamente las opciones de categorías y organizadores mediante APIs.
+
+2. **Interacción**:
+   - El usuario completa los campos necesarios.
+   - Los datos son validados y, si son correctos, se envían al servidor.
+
+3. **Resultados**:
+   - **Éxito**: Se muestra un mensaje de confirmación.
+   - **Error**: Se informa al usuario mediante un mensaje emergente (SweetAlert2).

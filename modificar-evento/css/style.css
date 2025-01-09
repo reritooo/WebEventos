@@ -8,11 +8,11 @@ body {
     min-height: 100vh;
 }
 
-/* Botón Back */
+
 .btn-back {
-    position: absolute; /* Posicionamiento absoluto */
-    top: 20px; /* Espaciado desde la parte superior */
-    right: 20px; /* Espaciado desde la parte derecha */
+    position: absolute; 
+    top: 20px; 
+    right: 20px; 
     display: inline-flex;
     align-items: center;
     padding: 10px 20px;
@@ -25,7 +25,7 @@ body {
     border-radius: 5px;
     cursor: pointer;
     transition: background-color 0.3s ease;
-    z-index: 1000; /* Asegura que se superpone a otros elementos */
+    z-index: 1000; 
 }
   
 .btn-back i {
@@ -33,12 +33,11 @@ body {
 }
   
 .btn-back:hover {
-    background-color: #e66a6a; /* Color más oscuro en hover */
+    background-color: #e66a6a; 
 }
   
-/* Ajuste del contenedor para que no afecte al botón */
 .formulario-anadir {
-    position: relative; /* Necesario para que el botón se posicione dentro de este contenedor */
+    position: relative; 
 }
 
 .formulario-anadir {
@@ -151,7 +150,7 @@ textarea:focus {
     color: #808080;
 }
 
-/* Estilo para Select */
+
 select {
     width: 100%;
     padding: 12px 15px;
@@ -162,7 +161,7 @@ select {
     background-color: white;
     box-sizing: border-box;
     font-family: 'DM Sans', sans-serif;
-    appearance: none; /* Elimina estilos nativos */
+    appearance: none;
     -webkit-appearance: none;
     -moz-appearance: none;
     background-image: url("data:image/svg+xml;utf8,<svg fill='%23808080' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
@@ -177,7 +176,6 @@ select:focus {
     outline: none;
 }
 
-/* Placeholder color para Select */
 select option[value=""] {
     color: #808080;
 }
@@ -211,7 +209,6 @@ select option[value=""] {
     line-height: 1;
 }
 
-/* Estilo para campos de Fecha y Hora */
 input[type="date"],
 input[type="time"] {
     width: 100%;
@@ -223,7 +220,7 @@ input[type="time"] {
     background-color: white;
     box-sizing: border-box;
     font-family: 'DM Sans', sans-serif;
-    appearance: none; /* Elimina estilos nativos */
+    appearance: none; 
     -webkit-appearance: none;
     -moz-appearance: none;
     cursor: pointer;
@@ -235,11 +232,10 @@ input[type="time"]:focus {
     outline: none;
 }
 
-/* Personalización del ícono de calendario y reloj */
 input[type="date"]::-webkit-calendar-picker-indicator,
 input[type="time"]::-webkit-calendar-picker-indicator {
     cursor: pointer;
-    filter: invert(0.5); /* Ajusta el color para que combine con el diseño */
+    filter: invert(0.5); 
     opacity: 0.6;
     transition: opacity 0.3s ease;
 }
@@ -249,7 +245,6 @@ input[type="time"]::-webkit-calendar-picker-indicator:hover {
     opacity: 1;
 }
 
-/* Botón Modificar */
 .boton-modificar button {
     width: 150px;
     height: 50px;
@@ -267,7 +262,6 @@ input[type="time"]::-webkit-calendar-picker-indicator:hover {
     background-color: #e66a6a;
 }
 
-/* Botón Cargar Evento */
 .boton-cargar {
     background-color: #FF7B7B;
     color: white;
@@ -285,7 +279,6 @@ input[type="time"]::-webkit-calendar-picker-indicator:hover {
     background-color: #e66a6a;
 }
 
-/* Etiqueta de texto para "Selecciona un evento" */
 .etiqueta-evento {
     font-size: 16px;
     font-weight: bold;
@@ -343,7 +336,7 @@ input[type="time"]::-webkit-calendar-picker-indicator:hover {
     }
 
     label {
-        font-size: 14px; /* Reduce el tamaño de etiquetas */
+        font-size: 14px; 
     }
 
     input[type="text"],
@@ -351,17 +344,17 @@ input[type="time"]::-webkit-calendar-picker-indicator:hover {
     input[type="date"],
     input[type="time"],
     select {
-        font-size: 12px; /* Ajusta tamaño de texto en campos */
+        font-size: 12px; 
         padding: 10px;
     }
 
     .boton-modificar .fondo-boton {
-        height: 50px; /* Ajusta el tamaño del botón */
+        height: 50px; 
         width: 100px;
     }
 
     .texto-boton {
-        font-size: 14px; /* Reduce el texto del botón */
+        font-size: 14px; 
     }
 }
 
