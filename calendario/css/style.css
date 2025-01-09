@@ -1,11 +1,12 @@
-
-/* Estilo general */
+/* Estilo general para body */
 body {
-  font-family: 'Poppins', sans-serif;
+  font-family: Arial, sans-serif;
   margin: 0;
   padding: 0;
+  display: flex;
+  flex-direction: column; /* Asegura que el header, main y footer estén en columna */
+  min-height: 100vh; /* Ocupa toda la altura de la ventana */
   background-color: #ffffff;
-  overflow-x: hidden;
 }
 
 /* Header */
@@ -178,7 +179,6 @@ body {
   background-color: #e06666;
 }
 
-
 /* Responsividad */
 @media (max-width: 768px) {
   .menu-container {
@@ -225,7 +225,9 @@ body {
   }
 }
 
-/* Seccion Calendario */
+
+/* Seccion Calendario*/
+
 
 .calendar {
   width: 90%;
@@ -248,10 +250,13 @@ body {
 }
 
 .text-wrapper-2 {
-  font-size: 3em;
+  font-size: 2.5em; /* Ajusta el tamaño si es necesario */
   font-weight: bold;
   color: #FF7B7B;
-  margin-top: 10px;
+  align-self: start; /* Alinea al inicio verticalmente */
+  justify-self: start; /* Alinea al inicio horizontalmente */
+  margin: 0; /* Elimina márgenes innecesarios */
+  padding: 0 10px; /* Opcional: espaciado dentro del título */
 }
 
 /* Botones de cerrar y encabezado */
@@ -456,98 +461,67 @@ body {
 
 
 
-/* Ajustes para pantallas pequeñas (≤ 768px) */
+
+/* Media query para pantallas pequeñas */
 @media (max-width: 768px) {
   .calendar {
-    width: 90%; /* Ajustamos el ancho */
-    padding: 15px; /* Reducimos el padding */
-    text-align: center; /* Aseguramos que todo esté centrado */
+    width: 95%;
+    height: 80vh; /* Ajustamos para pantallas pequeñas */
+    padding: 20px;
   }
 
   .text-wrapper-2 {
-    font-size: 2.2em; /* Ajustamos el tamaño del título */
-    margin-top: 5px;
-    margin-bottom: 15px; /* Separación del calendario */
+    font-size: 2em;
   }
 
   .startup {
-    font-size: 1.5em; /* Ajustamos el tamaño del encabezado */
-    text-align: center; /* Centramos el texto */
+    font-size: 1.5em;
   }
 
   .days-header {
-    font-size: 1em; /* Ajustamos el tamaño de los días de la semana */
-    gap: 5px; /* Reducimos el espacio entre columnas */
-  }
-
-  .calendar-grid {
-    grid-template-columns: repeat(7, 1fr); /* Mantenemos las 7 columnas */
-    gap: 8px; /* Ajustamos el espacio entre los días */
+    font-size: 1em;
   }
 
   .day-box {
-    height: 60px; /* Reducimos la altura */
-    font-size: 1em; /* Reducimos el tamaño de fuente */
-  }
-
-  #prev-month, #next-month {
-    font-size: 14px; /* Ajustamos el tamaño de los botones */
-    padding: 8px 12px; /* Ajustamos el padding */
-    margin: 10px 0; /* Espaciado entre botones */
+    height: 70px;
+    font-size: 1em;
   }
 
   .sign-up {
     font-size: 14px;
-    padding: 8px 12px;
+    padding: 8px 15px;
   }
 }
 
-/* Ajustes para pantallas muy pequeñas (≤ 480px) */
+/* Media query para pantallas muy pequeñas (como teléfonos móviles) */
 @media (max-width: 480px) {
   .calendar {
-    width: 95%; /* Ocupa casi todo el ancho disponible */
-    padding: 10px; /* Reducimos el padding aún más */
-    margin: 0 auto; /* Centramos el calendario */
+    width: 100%;
+    padding: 15px;
   }
 
   .text-wrapper-2 {
-    font-size: 1.8em; /* Ajustamos el tamaño del título */
-    margin-bottom: 10px; /* Reducimos la separación del calendario */
+    font-size: 1.8em;
+  }
+
+  .startup {
+    font-size: 1.2em;
   }
 
   .days-header {
-    font-size: 0.9em; /* Reducimos el tamaño de los días de la semana */
-    gap: 3px; /* Ajustamos el espacio entre columnas */
-  }
-
-  .calendar-grid {
-    grid-template-columns: repeat(7, 1fr); /* Mantenemos las 7 columnas */
-    gap: 5px; /* Reducimos el espacio entre los días */
+    font-size: 0.9em;
   }
 
   .day-box {
-    height: 50px; /* Reducimos la altura de las celdas */
-    font-size: 0.8em; /* Reducimos el tamaño de fuente */
-  }
-
-  #prev-month, #next-month {
-    font-size: 12px; /* Reducimos el tamaño de los botones */
-    padding: 6px 10px; /* Ajustamos el padding */
-    margin: 5px 0; /* Espaciado entre botones */
-  }
-
-  .big-fill {
-    top: 5px; /* Ajustamos la posición del botón de cerrar */
-    right: 5px;
-    font-size: 12px; /* Reducimos el tamaño del botón */
+    height: 60px;
+    font-size: 0.9em;
   }
 
   .sign-up {
     font-size: 12px;
-    padding: 5px 8px;
+    padding: 5px 10px;
   }
 }
-
 
 /* Footer */
 
@@ -650,73 +624,6 @@ body {
   max-width: 200px;
   height: auto;
 }
-
-.carrusel-contenedor {
-  text-align: center;
-  margin: 40px auto;
-  max-width: 1200px; /* Ancho máximo */
-}
-
-.carrusel-titulo {
-  font-size: 2rem;
-  font-weight: bold;
-  color: #FF7B7B;
-  margin-bottom: 10px;
-  text-transform: uppercase; /* Texto en mayúsculas */
-}
-
-.carrusel-descripcion {
-  font-size: 1rem;
-  color: #FF7B7B;
-  margin-bottom: 20px;
-  line-height: 1.5; /* Mejor espaciado entre líneas */
-}
-
-
-.carrusel {
-  position: relative;
-  width: 90%; /* Espacio a los lados */
-  max-width: 1200px; /* Ancho máximo del carrusel */
-  height: 500px; /* Altura ajustable */
-  margin: 20px auto; /* Centrado con espacio superior e inferior */
-  overflow: hidden;
-  border-radius: 15px; /* Bordes redondeados */
-  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2); /* Sombra para resaltar el carrusel */
-  background-color: transparent; /* Fondo transparente */
-}
-
-.carrusel-imagenes {
-  display: flex;
-  transition: transform 1s ease-in-out; /* Transición suave */
-  width: 100%; /* Asegura que las imágenes se alineen correctamente */
-  height: 100%; /* Ocupa toda la altura del carrusel */
-}
-
-.carrusel-imagenes img {
-  flex-shrink: 0; /* Evita que las imágenes se reduzcan de tamaño */
-  width: 100%; /* Asegura que cada imagen ocupe el 100% del ancho del carrusel */
-  height: 100%; /* Ajusta la imagen al alto del carrusel */
-  object-fit: cover; /* La imagen cubrirá todo el contenedor */
-  object-position: center; /* Centra la imagen en el contenedor */
-  display: block; /* Elimina cualquier espacio en línea adicional */
-  border-radius: 15px; /* Mantiene los bordes redondeados */
-}
-
-
-
-
-/* Estilo responsivo para pantallas más pequeñas */
-@media (max-width: 768px) {
-  .carrusel {
-    height: 300px; /* Ajusta la altura en dispositivos pequeños */
-  }
-
-  .carrusel-indicador {
-    width: 10px;
-    height: 10px;
-  }
-}
-
 
 /* Responsividad */
 @media (max-width: 768px) {
