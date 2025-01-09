@@ -87,7 +87,7 @@ document.addEventListener('DOMContentLoaded', () => {
       Swal.fire({
         icon: 'warning',
         title: 'Acceso Restringido',
-        text: 'Debe iniciar sesión para acceder a esta funcionalidad.',
+        text: 'Debe iniciar sesión (con un rol de administrador) para acceder a esta funcionalidad.',
         showCancelButton: true,
         confirmButtonText: 'Iniciar Sesión',
         cancelButtonText: 'No Iniciar',
@@ -294,12 +294,22 @@ document.addEventListener('DOMContentLoaded', async () => {
     eventosPagina.forEach(evento => {
       const eventoDiv = document.createElement('div');
       eventoDiv.classList.add('evento');
+    
+      // Generar contenido del evento
       eventoDiv.innerHTML = `
         <div class="titulo-evento">${evento.titulo}</div>
         <div class="descripcion-evento">${evento.descripcion}</div>
         <div class="fecha-evento">Fecha: ${new Date(evento.fecha).toLocaleDateString()}</div>
       `;
-
+    
+      // Si el estado del evento es "finalizado", añadir el estado destacado
+      if (evento.estado_temporal === 'finalizado') {
+        const estadoDiv = document.createElement('div');
+        estadoDiv.textContent = 'Evento Finalizado';
+        estadoDiv.classList.add('estado-evento'); // Clase CSS para resaltar el estado
+        eventoDiv.appendChild(estadoDiv);
+      }
+    
       // Agregar manejador de clic para redirigir y guardar el título en sessionStorage
       eventoDiv.addEventListener('click', () => {
         if (verificarSesionParaDetalles()) {
@@ -307,9 +317,10 @@ document.addEventListener('DOMContentLoaded', async () => {
           window.location.href = `../detalles-eventos/detalles-eventos.html`; // Redirigir
         }
       });
-
+    
       listaEventos.appendChild(eventoDiv);
     });
+    
 
     // Habilitar o deshabilitar flechas según la página
     flechaIzquierda.disabled = paginaActual === 0;
@@ -388,7 +399,7 @@ const btnIrEliminar = document.querySelector(".btn-ir-eliminar"); // Botón para
 // Verificar si el usuario ha iniciado sesión
 if (!rolUsuario) {
   // Si no hay sesión activa, ocultar la sección
-  seccionGestionEventos.style.display = "none";
+  seccionGestionEventos.style.display = "flex";
 } else if (rolUsuario === "User") {
   // Si el usuario tiene rol "User", mostrar la sección pero ocultar el botón de eliminar
   seccionGestionEventos.style.display = "flex";

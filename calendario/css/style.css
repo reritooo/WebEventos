@@ -347,6 +347,28 @@ body {
   cursor: pointer; /* Mostrar puntero */
 }
 
+/* Estilo base para los días con eventos finalizados */
+.evento-finalizado {
+  background-color: #FFF9C4; /* Fondo amarillo claro */
+  border: 2px solid #FDD835; /* Borde amarillo intenso */
+  color: #FBC02D; /* Texto en amarillo más oscuro */
+  font-weight: bold; /* Negrita */
+  text-align: center; /* Centrar contenido */
+  transition: transform 0.2s ease, background-color 0.2s ease; /* Transición suave */
+}
+
+/* Cambiar el cursor al pasar el ratón */
+.evento-finalizado:hover {
+  background-color: #FFEE58; /* Fondo amarillo más intenso al pasar el ratón */
+  color: white; /* Texto blanco para destacar */
+  transform: scale(1.05); /* Ampliar ligeramente */
+  cursor: pointer; /* Mostrar puntero */
+}
+
+
+
+
+
 /* Tooltip para los eventos */
 .evento-dia[title] {
   position: relative;

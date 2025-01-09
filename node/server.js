@@ -14,14 +14,32 @@ const db = mysql.createConnection({
     database: 'gestion_eventos'
 });
 
-// Conectar a la base de datos
 db.connect((err) => {
     if (err) {
         console.error('Error de conexión a la base de datos:', err.message);
         throw err;
     }
     console.log('Conectado a la base de datos MySQL');
+
+    // Actualizar el campo `estado_temporal` al iniciar el servidor
+    const actualizarEstadoQuery = `
+        UPDATE eventos
+        SET estado_temporal = 
+            CASE 
+                WHEN fecha < CURDATE() THEN 'finalizado'
+                ELSE 'por realizar'
+            END;
+    `;
+
+    db.query(actualizarEstadoQuery, (err, result) => {
+        if (err) {
+            console.error('Error al actualizar los estados de los eventos:', err.message);
+        } else {
+            console.log(`Estado de los eventos actualizado: ${result.affectedRows} filas modificadas.`);
+        }
+    });
 });
+
 
 // Middleware para asegurar una buena conexion
 app.use(cors({ origin: 'http://127.0.0.1:5501', credentials: true })); // Permitir solicitudes con credenciales
@@ -130,7 +148,7 @@ app.post('/registro', (req, res) => {
 
 // Endpoint para obtener la informacion de los eventos que tendremos en la bbdd
 app.get('/eventos-destacados', (req, res) => {
-    const query = 'SELECT titulo, descripcion, qr_registro, fecha FROM eventos WHERE estado = "aprobado" ORDER BY fecha ASC';
+    const query = 'SELECT titulo, descripcion, estado_temporal, fecha FROM eventos WHERE estado = "aprobado" ORDER BY fecha ASC';
 
     db.query(query, (err, results) => {
         if (err) {
@@ -677,6 +695,26 @@ app.put('/aprobar-solicitud/:id', (req, res) => {
                 });
             }
         );
+    });
+});
+
+
+// Endpoint para obtener eventos con estado_temporal = 'finalizado'
+app.get('/eventos-finalizados', (req, res) => {
+    const query = `
+        SELECT * 
+        FROM eventos
+        WHERE estado_temporal = 'finalizado'
+        ORDER BY fecha DESC; 
+    `;
+
+    db.query(query, (err, results) => {
+        if (err) {
+            console.error('Error al obtener los eventos finalizados:', err.message);
+            return res.status(500).json({ mensaje: 'Error al obtener los eventos finalizados' });
+        }
+
+        res.status(200).json(results);
     });
 });
 

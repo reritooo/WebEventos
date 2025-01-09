@@ -58,18 +58,42 @@ function asignarEventoClickADias() {
 }
 
 // Función para resaltar los días con eventos
-function resaltarDiasConEventos() {
+async function cargarEventosFinalizados() {
+    try {
+        const response = await fetch('http://localhost:3000/eventos-finalizados');
+        if (!response.ok) {
+            throw new Error('Error al obtener los eventos finalizados');
+        }
+        const eventosFinalizados = await response.json();
+        return eventosFinalizados;
+    } catch (error) {
+        console.error('Error al cargar los eventos finalizados:', error);
+        return [];
+    }
+}
+
+async function resaltarDiasConEventos() {
     const eventos = JSON.parse(sessionStorage.getItem('eventos')) || [];
     const fechasCalendario = JSON.parse(sessionStorage.getItem('fechasCalendario')) || [];
+
+    // Cargar los eventos finalizados desde el endpoint
+    const eventosFinalizados = await cargarEventosFinalizados();
 
     const diasDelCalendario = document.querySelectorAll('.calendar-grid .day-box:not(.empty-day)'); // Días válidos
 
     diasDelCalendario.forEach((dia, index) => {
         const fechaDia = fechasCalendario[index]; // Fecha en formato YYYY-MM-DD
         const evento = eventos.find(evento => new Date(evento.fecha).toLocaleDateString('en-CA') === fechaDia);
+        const eventoFinalizado = eventosFinalizados.find(evento => new Date(evento.fecha).toLocaleDateString('en-CA') === fechaDia);
 
-        if (evento) {
-            dia.classList.add('evento-dia'); // Resalta el día
+        if (eventoFinalizado) {
+            // Resaltar días con eventos finalizados
+            dia.classList.add('evento-finalizado'); // Clase especial para eventos finalizados
+            dia.title = `Finalizado: ${eventoFinalizado.titulo}`; // Información adicional
+            dia.dataset.fecha = fechaDia; // Guarda la fecha como dataset
+        } else if (evento) {
+            // Resaltar días con eventos activos
+            dia.classList.add('evento-dia'); // Clase para eventos activos
             dia.title = evento.titulo; 
             dia.dataset.fecha = fechaDia; // Guarda la fecha como dataset
         }
@@ -78,6 +102,7 @@ function resaltarDiasConEventos() {
     // Asignar evento de clic después de resaltar
     asignarEventoClickADias();
 }
+
 
 // Actualizar los eventos y resaltar
 async function actualizarEventosCalendario() {
