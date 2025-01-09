@@ -13,17 +13,36 @@ async function obtenerFechasEventos() {
     }
 }
 
+// Función para resaltar los días con eventos
+async function cargarEventosFinalizados() {
+    try {
+        const response = await fetch('http://localhost:3000/eventos-finalizados');
+        if (!response.ok) {
+            throw new Error('Error al obtener los eventos finalizados');
+        }
+        const eventosFinalizados = await response.json();
+        return eventosFinalizados;
+    } catch (error) {
+        console.error('Error al cargar los eventos finalizados:', error);
+        return [];
+    }
+}
+
+
 // Función para asignar clics a los días con eventos
 function asignarEventoClickADias() {
     const eventos = JSON.parse(sessionStorage.getItem('eventos')) || []; // Recuperamos eventos guardados
-    const diasConEventos = document.querySelectorAll('.calendar-grid .evento-dia'); // Días resaltados
+    const eventosFinalizados = JSON.parse(sessionStorage.getItem('eventosFinalizados')) || []; // Recuperamos eventos finalizados
+    const diasConEventos = document.querySelectorAll('.calendar-grid .day-box:not(.empty-day)'); // Días válidos
 
     diasConEventos.forEach((dia) => {
         const fechaDia = dia.dataset.fecha; // Recuperamos la fecha asignada como dataset
         const evento = eventos.find(evento => new Date(evento.fecha).toLocaleDateString('en-CA') === fechaDia);
+        const eventoFinalizado = eventosFinalizados.find(evento => new Date(evento.fecha).toLocaleDateString('en-CA') === fechaDia);
 
-        if (evento) {
+        if (evento || eventoFinalizado) {
             dia.style.cursor = 'pointer'; // Indicamos que el día es clicable
+
             dia.addEventListener('click', async () => {
                 // Verificar si el usuario ha iniciado sesión
                 const rolUsuario = sessionStorage.getItem('rol');
@@ -46,30 +65,18 @@ function asignarEventoClickADias() {
                     return; // Salir de la función si no hay sesión
                 }
 
+                // Determinar si el evento es activo o finalizado
+                const eventoSeleccionado = evento || eventoFinalizado;
+
                 // Guardar título y fecha en sessionStorage
-                sessionStorage.setItem('tituloEvento', evento.titulo);
+                sessionStorage.setItem('tituloEvento', eventoSeleccionado.titulo);
                 sessionStorage.setItem('fechaEvento', fechaDia);
 
-                // Redirigir a la página de detalles
+                // Redirigir a la página de detalles del evento
                 window.location.href = '../detalles-eventos/detalles-eventos.html';
             });
         }
     });
-}
-
-// Función para resaltar los días con eventos
-async function cargarEventosFinalizados() {
-    try {
-        const response = await fetch('http://localhost:3000/eventos-finalizados');
-        if (!response.ok) {
-            throw new Error('Error al obtener los eventos finalizados');
-        }
-        const eventosFinalizados = await response.json();
-        return eventosFinalizados;
-    } catch (error) {
-        console.error('Error al cargar los eventos finalizados:', error);
-        return [];
-    }
 }
 
 async function resaltarDiasConEventos() {
@@ -78,6 +85,7 @@ async function resaltarDiasConEventos() {
 
     // Cargar los eventos finalizados desde el endpoint
     const eventosFinalizados = await cargarEventosFinalizados();
+    sessionStorage.setItem('eventosFinalizados', JSON.stringify(eventosFinalizados)); // Guardar eventos finalizados en sessionStorage
 
     const diasDelCalendario = document.querySelectorAll('.calendar-grid .day-box:not(.empty-day)'); // Días válidos
 
@@ -102,7 +110,6 @@ async function resaltarDiasConEventos() {
     // Asignar evento de clic después de resaltar
     asignarEventoClickADias();
 }
-
 
 // Actualizar los eventos y resaltar
 async function actualizarEventosCalendario() {

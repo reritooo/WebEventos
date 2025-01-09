@@ -12,6 +12,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const categoriaEvento = document.getElementById('categoria-evento');
     const organizadorEvento = document.getElementById('organizador-evento');
     const qrCodigo = document.getElementById('qr-codigo');
+    const Estado_Temporal = document.getElementById('estado-evento');
 
     const obtenerEventos = async () => {
         try {
@@ -37,6 +38,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         publicoEvento.innerHTML = `<strong>Público Objetivo:</strong> ${evento.publico_objetivo}`;
         categoriaEvento.innerHTML = `<strong>Categoría:</strong> ${evento.categoria}`;
         organizadorEvento.innerHTML = `<strong>Organizador:</strong> ${evento.organizador}`;
+        Estado_Temporal.innerHTML = `<strong>Estado-Temporal:</strong> ${evento.estado_temporal}`;
 
         // Generar QR para el enlace del evento
         new QRCode(qrCodigo, {

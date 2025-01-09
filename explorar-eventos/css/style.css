@@ -300,6 +300,168 @@ body {
 
 /* Título */
 
+/* Contenedor contenido 2 */
+.seccion-contenido-2 {
+  display: flex; /* Utilizamos flexbox */
+  flex-direction: column; /* Alineación vertical */
+  justify-content: center; /* Centra el contenido verticalmente */
+  align-items: center; /* Centra el contenido horizontalmente */
+  padding: 50px 20px; /* Espaciado superior, inferior y lateral */
+  background-color: #fff;
+  width: 100%; /* Asegura que ocupe todo el ancho */
+  box-sizing: border-box; /* Incluye padding en el ancho */
+}
+
+/* Contenedor interno */
+.contenido-2 {
+  width: 100%;
+  max-width: 1200px; /* Ancho máximo */
+  text-align: center;
+  box-sizing: border-box; /* Asegura que el padding no desborde */
+  margin: 0 auto; /* Centra el contenedor internamente */
+}
+
+/* Título */
+.titulo-2 {
+  font-size: 32px;
+  font-family: "DM Sans", sans-serif;
+  font-weight: 700;
+  color: #FF7B7B;
+  margin-bottom: 40px;
+}
+
+/* Contenedor de Características */
+.caracteristicas-2 {
+  display: flex; /* Utilizamos flexbox para organizar las características */
+  flex-wrap: wrap; /* Permite que los elementos se ajusten automáticamente */
+  justify-content: center; /* Centra las características */
+  gap: 30px; /* Espaciado uniforme entre los elementos */
+  width: 100%; /* Asegura que ocupe todo el ancho */
+  box-sizing: border-box; /* Ajusta para que padding no desborde */
+  margin: 0 auto; /* Centra las tarjetas en el layout */
+}
+
+/* Característica genérica */
+.caracteristica {
+  text-align: center; /* Centra el contenido */
+  padding: 20px; /* Espaciado interno */
+  min-width: 200px; /* Ancho mínimo */
+  max-width: 350px; /* Ancho máximo */
+  background-color: #ffffff; /* Fondo blanco */
+  border-radius: 8px; /* Bordes redondeados */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Sombra ligera */
+  box-sizing: border-box; /* Asegura que el padding no desborde */
+}
+
+/* Subtítulos */
+.caracteristica .subtitulo {
+  color: #FF7B7B;
+  font-size: 16px;
+  font-family: "DM Sans", sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+/* Descripción */
+.caracteristica .descripcion {
+  color: rgba(21, 20, 56, 0.6);
+  font-size: 14px;
+  font-family: "DM Sans", sans-serif;
+  line-height: 1.6;
+  max-width: 250px;
+  margin: 0 auto;
+}
+
+/* Botón base */
+button[class^="btn-ir"] {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-family: "DM Sans", sans-serif;
+  font-weight: 600;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+/* Botón Añadir */
+.btn-ir-anadir {
+  background-color: #FF7B7B;
+}
+
+.btn-ir-anadir:hover {
+  background-color: #ff5a5a;
+}
+
+/* Botón Modificar */
+.btn-ir-modificar {
+  background-color: #FF7B7B;
+}
+
+.btn-ir-modificar:hover {
+  background-color: #ff5a5a;
+}
+
+/* Botón Eliminar */
+.btn-ir-eliminar {
+  background-color: #FF7B7B;
+}
+
+.btn-ir-eliminar:hover {
+  background-color: #ff5a5a;
+}
+
+
+
+
+/* Responsividad */
+@media (max-width: 768px) {
+  .seccion-contenido-2 {
+    padding: 40px 15px; /* Reduce el padding para pantallas medianas */
+  }
+
+  .titulo-2 {
+    font-size: 28px; /* Ajusta el tamaño del título */
+    margin-bottom: 30px; /* Reduce el margen inferior */
+  }
+
+  .caracteristicas-2 {
+    gap: 20px; /* Reduce el espacio entre las características */
+  }
+
+  .caracteristica {
+    min-width: 180px; /* Reduce el ancho mínimo */
+  }
+}
+
+@media (max-width: 480px) {
+  .titulo-2 {
+    font-size: 24px; /* Ajusta el tamaño del título */
+  }
+
+  .caracteristicas-2 {
+    flex-direction: column; /* Apila las características verticalmente */
+    gap: 15px; /* Reduce aún más el espacio */
+  }
+
+  .caracteristica {
+    width: 100%; /* Ocupa todo el ancho disponible */
+    max-width: none; /* Elimina el ancho máximo */
+  }
+
+  .caracteristica .subtitulo {
+    font-size: 14px; /* Ajusta el tamaño del subtítulo */
+  }
+
+  .caracteristica .descripcion {
+    font-size: 12px; /* Ajusta el tamaño de la descripción */
+  }
+}
+
 /* Sección de eventos destacados */
 .seccion-eventos-destacados {
   display: flex;
@@ -316,23 +478,6 @@ body {
   max-width: 1200px; /* Ancho máximo */
   text-align: center; /* Centra el título */
   margin: 0 auto;
-}
-
-.titulo-2 {
-  font-size: 32px;
-  font-family: "DM Sans", sans-serif;
-  font-weight: 700;
-  color: #FF7B7B;
-  margin-bottom: 40px;
-}
-
-.titulo-eventos {
-  text-align: center;
-  font-size: 2rem;
-  font-weight: bold;
-  color: #ff6f6f;
-  margin-bottom: 20px;
-  text-transform: uppercase;
 }
 
 .control-navegacion {
@@ -355,6 +500,8 @@ body {
   background-color: #cccccc;
   cursor: not-allowed;
 }
+
+
 /* Título */
 .titulo-eventos {
   font-size: 32px;
@@ -412,6 +559,21 @@ body {
   line-height: 1.6; /* Espaciado entre líneas */
 }
 
+.evento .estado-evento {
+  font-size: 16px; /* Incrementa el tamaño de la fuente */
+  font-family: "DM Sans", sans-serif;
+  font-weight: 700; /* Hace el texto más grueso */
+  color: #ffffff; /* Color blanco para el texto */
+  background-color: #FF6B6B; /* Fondo rojo llamativo */
+  padding: 8px 12px; /* Añade relleno interno */
+  border-radius: 8px; /* Bordes redondeados */
+  text-transform: uppercase; /* Convierte el texto a mayúsculas */
+  display: inline-block; /* Asegura que sea un bloque independiente */
+  margin-top: 10px; /* Añade espacio superior */
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); /* Sombra para destacar más */
+  animation: blink 1.5s infinite; /* Animación para captar más atención */
+}
+
 .fecha-evento {
   margin-top: 10px;
   font-weight: bold;
@@ -433,6 +595,58 @@ body {
 .qr-evento a:hover {
   color: #FF7B7B;
   text-decoration: underline;
+}
+
+/* Responsividad para pantallas medianas */
+@media (max-width: 768px) {
+  .seccion-eventos-destacados {
+    padding: 40px 15px; /* Reduce el padding */
+  }
+
+  .titulo-eventos {
+    font-size: 28px; /* Ajusta el tamaño del título */
+  }
+
+  .lista-eventos {
+    gap: 20px; /* Reduce el espacio entre eventos */
+  }
+
+  .evento {
+    padding: 15px; /* Reduce el espaciado interno */
+  }
+
+  .evento .titulo-evento {
+    font-size: 16px; /* Reduce el tamaño del título */
+  }
+
+  .evento .descripcion-evento {
+    font-size: 13px; /* Reduce el tamaño de la descripción */
+  }
+}
+
+/* Responsividad para pantallas pequeñas */
+@media (max-width: 480px) {
+  .titulo-eventos {
+    font-size: 24px; /* Ajusta el tamaño del título */
+    margin-bottom: 30px; /* Reduce el margen inferior */
+  }
+
+  .lista-eventos {
+    grid-template-columns: 1fr; /* Apila los eventos verticalmente */
+    gap: 15px; /* Reduce el espacio entre los eventos */
+  }
+
+  .evento {
+    padding: 10px; /* Reduce el espaciado interno */
+  }
+
+  .evento .titulo-evento {
+    font-size: 14px; /* Ajusta el tamaño del título */
+  }
+
+  .evento .descripcion-evento {
+    font-size: 12px; /* Ajusta el tamaño de la descripción */
+  }
 }
 
 
@@ -960,8 +1174,20 @@ body {
   visibility: visible;
 }
 
-
-
+.evento .estado-evento {
+  font-size: 16px; /* Incrementa el tamaño de la fuente */
+  font-family: "DM Sans", sans-serif;
+  font-weight: 700; /* Hace el texto más grueso */
+  color: #ffffff; /* Color blanco para el texto */
+  background-color: #FF6B6B; /* Fondo rojo llamativo */
+  padding: 8px 12px; /* Añade relleno interno */
+  border-radius: 8px; /* Bordes redondeados */
+  text-transform: uppercase; /* Convierte el texto a mayúsculas */
+  display: inline-block; /* Asegura que sea un bloque independiente */
+  margin-top: 10px; /* Añade espacio superior */
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); /* Sombra para destacar más */
+  animation: blink 1.5s infinite; /* Animación para captar más atención */
+}
 
   
   /* Media query para pantallas pequeñas */

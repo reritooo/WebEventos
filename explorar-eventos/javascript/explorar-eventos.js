@@ -214,38 +214,49 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   
-    // Función para renderizar una página de eventos
-    const renderizarEventos = () => {
-      listaEventos.innerHTML = ''; // Limpiar eventos actuales
+ // Función para renderizar una página de eventos
+ const renderizarEventos = () => {
+  listaEventos.innerHTML = ''; // Limpiar eventos actuales
+
+  const inicio = paginaActual * eventosPorPagina;
+  const fin = inicio + eventosPorPagina;
+  const eventosPagina = eventos.slice(inicio, fin);
+
+  eventosPagina.forEach(evento => {
+    const eventoDiv = document.createElement('div');
+    eventoDiv.classList.add('evento');
   
-      const inicio = paginaActual * eventosPorPagina;
-      const fin = inicio + eventosPorPagina;
-      const eventosPagina = eventos.slice(inicio, fin);
+    // Generar contenido del evento
+    eventoDiv.innerHTML = `
+      <div class="titulo-evento">${evento.titulo}</div>
+      <div class="descripcion-evento">${evento.descripcion}</div>
+      <div class="fecha-evento">Fecha: ${new Date(evento.fecha).toLocaleDateString()}</div>
+    `;
   
-      eventosPagina.forEach(evento => {
-        const eventoDiv = document.createElement('div');
-        eventoDiv.classList.add('evento');
-        eventoDiv.innerHTML = `
-          <div class="titulo-evento">${evento.titulo}</div>
-          <div class="descripcion-evento">${evento.descripcion}</div>
-          <div class="fecha-evento">Fecha: ${new Date(evento.fecha).toLocaleDateString()}</div>
-        `;
+    // Si el estado del evento es "finalizado", añadir el estado destacado
+    if (evento.estado_temporal === 'finalizado') {
+      const estadoDiv = document.createElement('div');
+      estadoDiv.textContent = 'Evento Finalizado';
+      estadoDiv.classList.add('estado-evento'); // Clase CSS para resaltar el estado
+      eventoDiv.appendChild(estadoDiv);
+    }
   
-        // Agregar manejador de clic para redirigir y guardar el título en sessionStorage
-        eventoDiv.addEventListener('click', () => {
-          if (verificarSesionParaDetalles()) {
-            sessionStorage.setItem('tituloEvento', evento.titulo); // Guardar el título del evento
-            window.location.href = `../detalles-eventos/detalles-eventos.html`; // Redirigir
-          }
-        });;
+    // Agregar manejador de clic para redirigir y guardar el título en sessionStorage
+    eventoDiv.addEventListener('click', () => {
+      if (verificarSesionParaDetalles()) {
+        sessionStorage.setItem('tituloEvento', evento.titulo); // Guardar el título del evento
+        window.location.href = `../detalles-eventos/detalles-eventos.html`; // Redirigir
+      }
+    });
   
-        listaEventos.appendChild(eventoDiv);
-      });
+    listaEventos.appendChild(eventoDiv);
+  });
   
-      // Habilitar o deshabilitar flechas según la página
-      flechaIzquierda.disabled = paginaActual === 0;
-      flechaDerecha.disabled = fin >= eventos.length;
-    };
+
+  // Habilitar o deshabilitar flechas según la página
+  flechaIzquierda.disabled = paginaActual === 0;
+  flechaDerecha.disabled = fin >= eventos.length;
+};
   
     // Cargar eventos desde el servidor
     const cargarEventos = async () => {

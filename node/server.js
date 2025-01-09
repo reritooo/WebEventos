@@ -160,11 +160,11 @@ app.get('/eventos-destacados', (req, res) => {
     });
 });
 
-// Endpoint para manejar la informacion de todos los eventos
 app.get('/todos-eventos', (req, res) => {
     const query = `
         SELECT e.id_evento, e.titulo, e.imagen, e.descripcion, e.publico_objetivo, 
                e.fecha, e.hora, e.ubicacion, e.estado, 
+               e.estado_temporal,
                c.nombre_categoria AS categoria, 
                u.nombre_usuario AS organizador, 
                e.qr_registro
@@ -184,6 +184,7 @@ app.get('/todos-eventos', (req, res) => {
         res.status(200).json(results);
     });
 });
+
 
 // Endpoint para obtener toda la informacion de las categorías
 app.get('/categorias', (req, res) => {

@@ -42,6 +42,11 @@ document.addEventListener("DOMContentLoaded", function () {
     const nombreDemandante = sessionStorage.getItem("nombre_completo"); // Nombre del usuario desde sessionStorage
     const titulacionDemandante = sessionStorage.getItem("titulacion"); // Titulación del usuario desde sessionStorage
 
+    // Obtener el input de fecha y configurar la fecha mínima
+    const inputFecha = document.querySelector(".grupo-fecha input");
+    const hoy = new Date().toISOString().split("T")[0]; // Fecha actual en formato YYYY-MM-DD
+    inputFecha.setAttribute("min", hoy);
+
     // Función para validar campos vacíos
     function validarCampos() {
         const titulo = document.querySelector(".grupo-titulo input").value.trim();
@@ -52,6 +57,18 @@ document.addEventListener("DOMContentLoaded", function () {
         const ubicacion = document.querySelector(".grupo-ubicacion select").value;
         const idCategoria = document.querySelector(".grupo-categoria select").value;
         const idOrganizador = document.querySelector(".grupo-organizador select").value;
+
+        // Validar fecha
+        if (fecha < hoy) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Fecha inválida',
+                text: 'La fecha del evento debe ser a partir del día actual.',
+                confirmButtonText: 'Entendido',
+                confirmButtonColor: '#FF6B6B',
+            });
+            return false;
+        }
 
         if (!titulo || !descripcion || !publicoObjetivo || !fecha || !hora || !ubicacion || !idCategoria) {
             alert("Por favor, completa todos los campos antes de continuar.");
@@ -160,5 +177,6 @@ document.addEventListener("DOMContentLoaded", function () {
     cargarCategorias();
     cargarOrganizadores();
 });
+
 
 
