@@ -105,8 +105,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     //Botones gestionar eventos
 
-    const verificarSesion = (rolRequerido, redirectUrl) => {
-      const rolUsuario = sessionStorage.getItem('rol');
+    const verificarSesion = (rolesPermitidos, redirectUrl) => {
+      const rolUsuario = sessionStorage.getItem('rol'); 
+      
       if (!rolUsuario) {
         Swal.fire({
           icon: 'warning',
@@ -132,7 +133,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         return false;
       }
-      if (rolRequerido && rolUsuario !== rolRequerido) {
+    
+   
+      if (!rolesPermitidos.includes(rolUsuario)) {
         Swal.fire({
           icon: 'error',
           title: 'Permiso Denegado',
@@ -142,7 +145,8 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         return false;
       }
-      window.location.href = redirectUrl; 
+    
+      window.location.href = redirectUrl;
     };
   
     if (BtnSolicitudes_Admin) {
@@ -292,7 +296,6 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   document.addEventListener('DOMContentLoaded', () => {
-    // Seleccionar elementos del DOM
     const registroBtn = document.querySelector('.registro');
     const inicioSesionBtn = document.querySelector('.boton-inicio-sesion');
     const menuContainer = document.querySelector('.menu-container');
@@ -302,23 +305,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const registroBtnFooter = document.querySelector('.menu-pie .enlace-registrarse');
     const uneteAhoraBtn = document.querySelector('.unete-ahora');
   
-
     const nombreCompleto = sessionStorage.getItem('nombre_completo');
     const tipoUsuario = sessionStorage.getItem('tipo_usuario');
     const rol = sessionStorage.getItem('rol')
-
-
-    if (nombreCompleto && tipoUsuario) {
-
-      bienvenidaDiv.classList.add('mensaje-bienvenida');
-      bienvenidaDiv.textContent = `Bienvenido/a, ${nombreCompleto} (${tipoUsuario}) (${rol})`;;
   
-
+    if (nombreCompleto && tipoUsuario) {
+      bienvenidaDiv.classList.add('mensaje-bienvenida');
+      bienvenidaDiv.textContent = `Bienvenido/a, ${nombreCompleto} (${tipoUsuario}) (${rol})`;
+  
       cerrarSesionBtn.textContent = 'Cerrar Sesión';
       cerrarSesionBtn.classList.add('cerrar-sesion-btn');
       cerrarSesionBtn.style.marginLeft = '10px';
   
-
       const bienvenidaContainer = document.createElement('div');
       bienvenidaContainer.classList.add('bienvenida-container');
       bienvenidaContainer.appendChild(bienvenidaDiv);
@@ -326,71 +324,16 @@ document.addEventListener('DOMContentLoaded', () => {
   
       menuContainer.appendChild(bienvenidaContainer);
   
-
       if (registroBtn) registroBtn.style.display = 'none';
       if (inicioSesionBtn) inicioSesionBtn.style.display = 'none';
       if (inicioBtnFooter) inicioBtnFooter.style.display = 'none';
       if (registroBtnFooter) registroBtnFooter.style.display = 'none';
       if (uneteAhoraBtn) uneteAhoraBtn.style.display = 'none';
     }
-
-    const verificarSesion = (rolesPermitidos, redirectUrl) => {
-      const rolUsuario = sessionStorage.getItem('rol'); 
-      
-      if (!rolUsuario) {
-        Swal.fire({
-          icon: 'warning',
-          title: 'Acceso Restringido',
-          text: 'Debe iniciar sesión para acceder a esta funcionalidad.',
-          showCancelButton: true,
-          confirmButtonText: 'Iniciar Sesión',
-          cancelButtonText: 'No Iniciar',
-          confirmButtonColor: '#FF6B6B',
-          cancelButtonColor: '#B0BEC5',
-        }).then((result) => {
-          if (result.isConfirmed) {
-            window.location.href = '../login/login.html';
-          } else {
-            Swal.fire({
-              icon: 'info',
-              title: 'Continuar sin Iniciar Sesión',
-              text: 'Puedes explorar otras secciones, pero algunas funcionalidades estarán restringidas.',
-              confirmButtonText: 'Entendido',
-              confirmButtonColor: '#FF6B6B',
-            });
-          }
-        });
-        return false;
-      }
-    
-
-      if (!rolesPermitidos.includes(rolUsuario)) {
-        Swal.fire({
-          icon: 'error',
-          title: 'Permiso Denegado',
-          text: 'No tiene permisos para acceder a esta funcionalidad.',
-          confirmButtonText: 'Entendido',
-          confirmButtonColor: '#FF6B6B',
-        });
-        return false;
-      }
-    
-
-      window.location.href = redirectUrl;
-    };
-
-    if (BtnSolicitudes_Admin) {
-      BtnSolicitudes_Admin.addEventListener('click', () => {
-        verificarSesion(['Admin'], '../solicitudes-admin/Solicitudes-admin.html');
-      });
-    }
   
-
     cerrarSesionBtn.addEventListener('click', () => {
-
       sessionStorage.clear();
   
-
       window.location.href = '../inicio/inicio.html';
     });
   });

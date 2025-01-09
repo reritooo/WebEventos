@@ -720,6 +720,76 @@ app.get('/eventos-finalizados', (req, res) => {
 });
 
 
+app.delete('/eliminar-evento', (req, res) => {
+    const { titulo } = req.body;
+
+    if (!titulo) {
+        return res.status(400).json({ mensaje: 'El título del evento es obligatorio para eliminarlo' });
+    }
+
+    // Consulta para obtener el ID del evento basado en el título
+    const obtenerIdEventoQuery = `SELECT id_evento FROM eventos WHERE titulo = ?`;
+
+    db.query(obtenerIdEventoQuery, [titulo], (err, results) => {
+        if (err) {
+            console.error('Error al obtener el ID del evento:', err);
+            return res.status(500).json({ mensaje: 'Error al obtener el evento' });
+        }
+
+        if (results.length === 0) {
+            return res.status(404).json({ mensaje: 'Evento no encontrado' });
+        }
+
+        const idEvento = results[0].id_evento;
+
+        // Eliminar notificaciones asociadas al evento
+        const eliminarNotificacionesQuery = `DELETE FROM notificaciones WHERE id_evento = ?`;
+
+        db.query(eliminarNotificacionesQuery, [idEvento], (err) => {
+            if (err) {
+                console.error('Error al eliminar notificaciones:', err);
+                return res.status(500).json({ mensaje: 'Error al eliminar las notificaciones del evento' });
+            }
+
+            // Eliminar el evento
+            const eliminarEventoQuery = `DELETE FROM eventos WHERE id_evento = ?`;
+
+            db.query(eliminarEventoQuery, [idEvento], (err, result) => {
+                if (err) {
+                    console.error('Error al eliminar el evento:', err);
+                    return res.status(500).json({ mensaje: 'Error al eliminar el evento' });
+                }
+
+                if (result.affectedRows === 0) {
+                    return res.status(404).json({ mensaje: 'Evento no encontrado' });
+                }
+
+                // Agregar una nueva notificación indicando que el evento fue eliminado
+                const agregarNotificacionQuery = `
+                    INSERT INTO notificaciones (id_evento, id_usuario, contenido, fecha_publicacion, titulo)
+                    VALUES (NULL, NULL, ?, NOW(), 'Evento Eliminado')
+                `;
+
+                const contenido = `Se ha eliminado el evento: "${titulo}"`;
+
+                db.query(agregarNotificacionQuery, [contenido], (err) => {
+                    if (err) {
+                        console.error('Error al agregar la notificación:', err);
+                        return res.status(500).json({ mensaje: 'Error al registrar la notificación de eliminación' });
+                    }
+
+                    res.status(200).json({
+                        mensaje: 'Evento eliminado y notificación registrada',
+                        redireccion: '../inicio/inicio.html',
+                    });
+                });
+            });
+        });
+    });
+});
+
+
+
 
 // Iniciar el servidor
 app.listen(3000, () => {
